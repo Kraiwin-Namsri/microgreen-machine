@@ -30,6 +30,17 @@ Prices, shops and who ordered what are left out on purpose.
 | Female disconnect lug 0.5-1.5 mm², 6.3x0.8 mm, insulated | 5 | For the C14 inlet tabs (incl. spares) |
 | Ring cable lug 0.5-1.5 mm², M4 | 2 | PE to the metal frame; not insulated, add heat-shrink |
 
+## Load cells and vibration motor (earlier orders)
+
+| Part | Qty | Specification / use |
+| --- | ---: | --- |
+| Load cell, 1 kg (bar) | 5 | Weighing buckets (2 in the first order, 3 in the second) |
+| Load cell, 50 kg | 1 | Crate weighing |
+| HX711 load-cell amplifier | 2 | First order, for the first weighing-bucket tests |
+| Vibration motor, 24 V DC, 0.35 A | 1 | Divider vibration |
+| Motor controller PWM, 6-28 V, 3 A | 1 | Speed control of the vibration motor |
+| DC socket 5.5 x 2.1 mm to screw terminal | 1 | Power input of the motor controller |
+
 ## Mechanical
 
 | Part | Qty | Specification / use |

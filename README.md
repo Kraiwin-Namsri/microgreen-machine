@@ -33,11 +33,15 @@ Hand-packed trays vary in weight and need rework.
 ## Repository layout
 
 - `docs/` - requirements, design specifications, decisions, research, test plans, figures and the parts list (`docs/bom.md`).
-  The design history and research notes come from the team's Notion workspace and are in Dutch.
+  The design history, research and meeting notes come from the team's Notion workspace and shared drive and are in Dutch.
 - `hardware/` - Fusion 360 sources (`.f3d`), specifications and verification data per module:
   - `hardware/weighing-bucket/` - weighing bucket: specification (`SPEC.md`), test frame, phase A and C work, design decisions, V2, the V2 round-heads release and earlier generations.
   - `hardware/divider/` - Da Vinci Y-branch and its tests.
   - `hardware/phase2-assembly/` - assembly with four buckets and the segmented divider.
+  - `hardware/fusion-models.md` - the shared Fusion models, exported as `.f3d` and `.step`.
+- `docs/presentations/` - proposal, stand-up and midterm presentations (PDF), and the poster text.
+- `docs/planning/` - project planning. The planning in the midterm presentation (`docs/presentations/midterm-presentation.pdf`) is the current, leading version.
+- `docs/meetings/` - meeting notes (team member names left out).
 
 CAD sources are stored with Git LFS. Run `git lfs install` before cloning.
 Only editable sources (`.f3d`, and `.step` where available) are kept in the repository; print meshes (`.stl`, `.3mf`) and G-code are generated from them and are not included.
