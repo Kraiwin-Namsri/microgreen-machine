@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portioneermachine met productspecifieke ramp</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #231f20;
+    --muted: #6b6560;
+    --forest: #244230;
+    --leaf: #2f5b47;
+    --sprout: #7fae47;
+    --cream: #f5f4f0;
+    --paper: #fbfaf7;
+    --sand: #eddfca;
+    --clay: #9b4b3e;
+    --orange: #fc9947;
+    --blue: #46597f;
+    --line: rgba(35, 31, 32, .14);
+    --nav-h: 60px;
+  }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--cream); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; }
+
+  .deck { position: fixed; inset: 0 0 var(--nav-h) 0; }
+  .slide {
+    position: absolute; inset: 0;
+    padding: clamp(22px, 3.6vh, 48px) clamp(24px, 4.5vw, 72px) clamp(16px, 2.4vh, 28px);
+    opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s;
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(14px, 2.4vh, 28px);
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; font-weight: 700; color: var(--leaf); }
+  .slide-head h2 { font-size: clamp(1.7rem, 3.3vw, 2.9rem); line-height: 1.08; margin-top: 6px; max-width: 30ch; }
+  .slide-head .lede { margin-top: 10px; color: var(--muted); font-size: clamp(.95rem, 1.2vw, 1.12rem); max-width: 70ch; line-height: 1.45; }
+
+  /* 3D stages */
+  .stage { position: relative; min-width: 0; min-height: 0; border-radius: 22px; overflow: hidden; background: #efe9df; border: 1px solid var(--line); }
+  .stage canvas { display: block; }
+  .stage-hint { position: absolute; left: 14px; bottom: 12px; font-size: .74rem; color: var(--muted); background: rgba(251, 250, 247, .85); padding: 5px 10px; border-radius: 99px; pointer-events: none; }
+  .with-panel { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 25vw, 360px); gap: clamp(14px, 1.6vw, 24px); min-height: 0; }
+  .panel { min-width: 0; min-height: 0; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .panel h3 { font-size: 1.15rem; }
+  .panel .note { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn { border: 1px solid var(--line); background: white; border-radius: 99px; padding: 7px 13px; font-size: .84rem; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .chip-btn:hover { border-color: var(--forest); }
+  .chip-btn.on { background: var(--forest); color: white; border-color: var(--forest); }
+  .chip-btn.primary { background: var(--orange); border-color: var(--orange); color: var(--ink); font-weight: 600; }
+
+  /* live bins */
+  .bins { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; }
+  .bin { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+  .bin-tube { position: relative; width: 100%; height: 120px; background: #f1ece3; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .bin-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sprout); transition: background .2s; }
+  .bin-tube.picked .bin-fill { background: var(--orange); }
+  .bin-mark { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(35, 31, 32, .45); }
+  .bin-mark span { position: absolute; right: 3px; top: -15px; font-size: .62rem; color: var(--muted); }
+  .bin-val { font-size: .74rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bin-name { font-size: .66rem; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+  .stat b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; color: var(--muted); }
+
+  /* labels in 3D */
+  .lbl { font-size: 12px; font-weight: 600; background: rgba(251, 250, 247, .94); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px 4px 8px; white-space: nowrap; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(36, 66, 48, .12); }
+  .lbl i { width: 8px; height: 8px; border-radius: 50%; background: var(--sprout); display: inline-block; }
+  .lbl.active-part i { background: var(--orange); }
+  .lbl em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .tray-tag { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 99px; color: white; background: var(--leaf); font-variant-numeric: tabular-nums; }
+  .tray-tag.bad { background: var(--clay); }
+  .hide-labels .lbl { display: none; }
+
+  /* slide 1 hero */
+  .hero { padding: 0; display: block; }
+  .hero .stage { position: absolute; inset: 0; border-radius: 0; border: 0; }
+  .hero-copy { position: absolute; left: 0; top: 0; bottom: 0; width: min(620px, 52vw); padding: clamp(28px, 7vh, 90px) clamp(24px, 5vw, 80px); background: linear-gradient(90deg, rgba(245, 244, 240, .97) 55%, rgba(245, 244, 240, 0)); display: flex; flex-direction: column; justify-content: center; gap: 22px; pointer-events: none; }
+  .hero-copy h1 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); line-height: 1.02; }
+  .hero-copy h1 em { font-style: italic; color: var(--leaf); }
+  .hero-copy p { font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-meta span { font-size: .8rem; border: 1px solid var(--line); background: rgba(255, 255, 255, .7); border-radius: 99px; padding: 5px 11px; }
+  .disclaimer { font-size: .78rem !important; color: var(--muted); border-left: 3px solid var(--orange); padding-left: 10px; }
+
+  /* slide 2 problem */
+  .problem { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 48px); min-height: 0; }
+  .big-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+  .big-stat { background: var(--forest); color: white; border-radius: 22px; padding: clamp(16px, 2.4vh, 26px) 22px; min-width: 0; }
+  .big-stat.light { background: var(--sand); color: var(--ink); }
+  .big-stat b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1; }
+  .big-stat span { display: block; margin-top: 10px; font-size: .95rem; line-height: 1.4; opacity: .9; }
+  .lessons { display: flex; flex-direction: column; gap: 12px; }
+  .lesson { border: 1px solid var(--line); background: var(--paper); border-radius: 18px; padding: 14px 18px; }
+  .lesson h3 { font-size: 1.12rem; margin-bottom: 5px; }
+  .lesson p { font-size: .92rem; line-height: 1.45; color: var(--muted); }
+  .wishes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .wishes span { background: #dbe9df; color: var(--forest); border-radius: 99px; padding: 5px 12px; font-size: .84rem; font-weight: 600; }
+
+  /* slide 3 concept */
+  .concept { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 18px; min-height: 0; }
+  .flow-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; display: grid; place-items: center; padding: 18px; min-height: 0; overflow: hidden; }
+  .flow-wrap .mermaid { width: 100%; display: flex; justify-content: center; }
+  .flow-wrap svg { max-width: 100% !important; height: auto; max-height: 100%; }
+  .legend { display: flex; gap: 18px; font-size: .84rem; color: var(--muted); margin-top: 8px; justify-content: center; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1.5px solid; }
+  .callouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .callout { border-radius: 18px; padding: 14px 18px; background: var(--sand); min-width: 0; }
+  .callout b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 1.15rem; margin-bottom: 4px; }
+  .callout span { font-size: .9rem; line-height: 1.45; color: #4a4440; }
+
+  /* slide 5 erosion */
+  .range-row { display: flex; flex-direction: column; gap: 6px; }
+  .range-row label { font-size: .82rem; display: flex; justify-content: space-between; }
+  .range-row input { width: 100%; accent-color: var(--forest); }
+  .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.45; }
+  .tool-line { font-size: .8rem; line-height: 1.45; background: #dbe9df; color: var(--forest); padding: 10px 12px; border-radius: 12px; }
+
+  /* charts */
+  .chart { width: 100%; display: block; }
+  .variant-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .74rem; color: var(--muted); }
+  .variant-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+  /* slide 7 weigher */
+  .weigher { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(16px, 2.4vw, 36px); min-height: 0; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+  .card h3 { font-size: 1.2rem; }
+  .card p { font-size: .92rem; line-height: 1.5; color: var(--muted); }
+  .card .bin-tube { height: clamp(120px, 22vh, 220px); }
+  .combo-best { font-family: Georgia, serif; font-size: 1.35rem; }
+  .combo-best small { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .8rem; color: var(--muted); display: block; margin-top: 3px; }
+  .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .why div { border-radius: 14px; padding: 12px 14px; font-size: .86rem; line-height: 1.45; min-width: 0; }
+  .why .bad { background: #f7e2d9; color: #663936; }
+  .why .good { background: #dbe9df; color: var(--forest); }
+  .why b { display: block; margin-bottom: 3px; }
+
+  /* slide 8 biology */
+  .bio { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; min-height: 0; }
+  .bio-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; overflow: auto; }
+  .bio-card svg { width: 100%; height: clamp(90px, 16vh, 150px); background: #f1ece3; border-radius: 14px; }
+  .bio-card h3 { font-size: 1.2rem; }
+  .bio-card p { font-size: .88rem; line-height: 1.45; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: .72rem; font-weight: 700; border-radius: 99px; padding: 3px 9px; background: #dbe9df; color: var(--forest); }
+  .tag.warn { background: #f7e2d9; color: #663936; }
+  .tag.neutral { background: var(--sand); color: #5a4a36; }
+  .bio-card.dim { opacity: .72; }
+  .fit { margin-top: auto; font-size: .82rem; font-weight: 600; color: var(--forest); border-top: 1px solid var(--line); padding-top: 8px; }
+  .bio-card.dim .fit { color: var(--clay); }
+
+  /* slide 9 measure */
+  .measure { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); min-height: 0; }
+  .criteria { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .criterion { border-radius: 20px; padding: 16px 20px; }
+  .criterion.poc { background: var(--forest); color: white; }
+  .criterion.proj { background: var(--sand); }
+  .criterion small { letter-spacing: .12em; text-transform: uppercase; font-size: .7rem; font-weight: 700; opacity: .8; }
+  .criterion b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.25; margin-top: 6px; }
+  .points { display: flex; flex-direction: column; gap: 10px; }
+  .point { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .9rem; line-height: 1.45; }
+  .point i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; font-weight: 700; }
+  .point span { color: var(--muted); }
+  .point b { color: var(--ink); }
+
+  /* slide 10 next */
+  .next { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 36px); min-height: 0; }
+  .q-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; min-height: 0; overflow: auto; }
+  .q { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+  .q b { display: block; font-size: .92rem; margin-bottom: 4px; }
+  .q span { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+  .todo { background: var(--forest); color: white; border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .todo h3 { font-size: 1.5rem; }
+  .todo ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; line-height: 1.45; }
+  .todo li span { display: block; font-size: .84rem; opacity: .75; }
+
+  /* nav */
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav-h); display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 3vw, 40px); border-top: 1px solid var(--line); background: rgba(245, 244, 240, .96); z-index: 10; }
+  .nav .brand { font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  .dots { display: flex; gap: 6px; }
+  .dots button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: rgba(35, 31, 32, .2); cursor: pointer; transition: width .25s, background .25s; }
+  .dots button.on { width: 26px; background: var(--forest); }
+  .nav .count { font-size: .82rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 44px; text-align: center; }
+  .nav-btn { border: 1px solid var(--line); background: white; border-radius: 99px; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; }
+  .nav-btn:hover { border-color: var(--forest); }
+  .nav .keys { font-size: .74rem; color: var(--muted); white-space: nowrap; flex: 1; text-align: right; }
+
+  @media (max-width: 900px) {
+    .with-panel, .problem, .weigher, .measure, .next { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+    .bio { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: auto; }
+    .callouts { grid-template-columns: minmax(0, 1fr); }
+    .nav .keys { display: none; }
+  }
+  /* fill the slide height */
+  .flow-wrap > div { width: 100%; }
+  .flow-wrap svg { width: 100% !important; max-width: 1400px !important; display: block; margin: 0 auto; }
+  .big-stats { grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+  .big-stat { display: flex; flex-direction: column; justify-content: flex-end; }
+  .big-stat span { font-size: clamp(.95rem, 1.2vw, 1.15rem); }
+  .lessons .lesson { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .lesson h3 { font-size: clamp(1.12rem, 1.5vw, 1.4rem); }
+  .lesson p { font-size: clamp(.92rem, 1.1vw, 1.05rem); }
+  .card .bins { flex: 1; min-height: 0; }
+  .card .bin { height: 100%; }
+  .card .bin-tube { flex: 1; height: auto; min-height: 120px; }
+  .card .bin-val { font-size: .9rem; }
+  .card .why { margin-top: auto; }
+  .chart.grow { flex: 1 1 0; min-height: 160px; height: 0; }
+  .bio-card svg { flex: 1; min-height: 110px; height: auto; max-height: 260px; }
+  .bio-card h3 { font-size: clamp(1.2rem, 1.5vw, 1.45rem); }
+  .bio-card p { font-size: clamp(.88rem, 1vw, 1rem); }
+  .q-list { grid-auto-rows: minmax(0, 1fr); }
+  .q { display: flex; flex-direction: column; justify-content: center; }
+  .q b { font-size: clamp(.95rem, 1.15vw, 1.1rem); }
+  .q span { font-size: clamp(.84rem, 1vw, .98rem); }
+  .todo h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .todo ol { font-size: clamp(1rem, 1.3vw, 1.25rem); gap: clamp(12px, 3vh, 30px); }
+  .todo li span { font-size: clamp(.84rem, 1vw, .98rem); }
+  .criteria .points { margin-top: 6px; }
+  .point { font-size: clamp(.9rem, 1.05vw, 1.02rem); }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide hero" data-title="Titel">
+    <div class="stage" data-view="hero"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">Minor Biomimicry · Growy</div>
+      <h1>Eén generieke machine, <em>een ramp per product</em></h1>
+      <p>Een portioneermachine voor microgreens die niet grijpt, maar het product over een trillende, door erosie gevormde ramp laat verdelen.</p>
+      <div class="hero-meta"><span>Brainstorm 29 september</span><span>Referentieproduct: alfalfa</span></div>
+      <p class="disclaimer">Alles wat je hier ziet is een verwachting, geen ontwerp: een vereenvoudigde simulatie om het idee tastbaar te maken.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-title="Probleem">
+    <div class="slide-head">
+      <div class="eyebrow">Het probleem bij Growy</div>
+      <h2>Portioneren gebeurt met de hand, en een op de vijf bakjes moet opnieuw</h2>
+    </div>
+    <div class="problem">
+      <div class="big-stats">
+        <div class="big-stat"><b>11 g</b><span>minimaal per bakje, want dat gewicht staat op de verpakking</span></div>
+        <div class="big-stat light"><b>~20%</b><span>van de bakjes wordt nagewerkt, vooral door afwijkend gewicht en uitstekende takjes</span></div>
+        <div class="big-stat light"><b>1500</b><span>bakjes peterselie in één partij, allemaal handwerk</span></div>
+        <div class="big-stat"><b>15 g</b><span>maximaal per bakje, anders geef je product weg</span></div>
+      </div>
+      <div class="lessons">
+        <div class="lesson"><h3>Een eerder project strandde</h3><p>Duur, veel onderdelen die getraind moesten worden (camera vision, robotbewegingen) en daardoor niet zelfstandig. Een robotarm plette bakjes die niet precies op hun plek stonden.</p></div>
+        <div class="lesson"><h3>Grijpers schalen niet</h3><p>Bestaande robots voor basilicum en microgreens grijpen het product. Extra snelheid betekent extra grijpers, en dat schaalt slecht.</p></div>
+        <div class="lesson"><h3>Wat Growy wil</h3>
+          <div class="wishes"><span>Simpel en robuust</span><span>Lang meegaan</span><span>Weinig energie</span><span>Zo min mogelijk AI</span><span>Ethische onderdelen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-title="Concept">
+    <div class="slide-head">
+      <div class="eyebrow">Het concept</div>
+      <h2>Alleen de ramp is productspecifiek, de rest van de machine blijft gelijk</h2>
+    </div>
+    <div class="concept">
+      <div class="flow-wrap">
+        <div>
+<pre class="mermaid">
+flowchart LR
+  A["<b>Invoer</b><br/>krat uit de oogst"] --> B["<b>Ontwarren</b><br/>optioneel"]
+  B --> C["<b>Aanvoer</b><br/>trilgoot"]
+  C --> D["<b>Verdelen</b><br/>passieve ramp"]
+  D --> E["<b>Wegen</b><br/>combinatieweger"]
+  E --> F["<b>Lossen</b><br/>trechter in bakje"]
+  E -. "weegdata stuurt volgende ramp" .-> D
+  classDef passive fill:#dbe9df,stroke:#244230,stroke-width:1.5px,color:#231f20
+  classDef active fill:#fde3cc,stroke:#c46a1f,stroke-width:1.5px,color:#231f20
+  classDef optional fill:#fbfaf7,stroke:#6b6560,stroke-width:1.5px,stroke-dasharray:5 4,color:#231f20
+  classDef key fill:#244230,stroke:#244230,color:#ffffff
+  class A,C,F passive
+  class B optional
+  class D key
+  class E active
+</pre>
+          <div class="legend">
+            <span><i style="background:#244230;border-color:#244230"></i>Productspecifiek wisselstuk</span>
+            <span><i style="background:#dbe9df;border-color:#244230"></i>Passief (zwaartekracht, trillen)</span>
+            <span><i style="background:#fde3cc;border-color:#c46a1f"></i>Enige actieve, elektronische deel</span>
+            <span><i style="background:#fbfaf7;border-color:#6b6560;border-style:dashed"></i>Misschien niet nodig</span>
+          </div>
+        </div>
+      </div>
+      <div class="callouts">
+        <div class="callout"><b>Niet grijpen, maar laten stromen</b><span>Zwaartekracht en een constante trilling doen het werk. Sneller wordt breder, niet ingewikkelder.</span></div>
+        <div class="callout"><b>Bewust niet uniform</b><span>De ramp vult de weegbakjes ongelijk, zodat er altijd combinaties zijn die samen 11 tot 15 gram wegen.</span></div>
+        <div class="callout"><b>De weger meet mee</b><span>De weegcellen laten per bakje zien hoe snel het vult. Die data gebruiken we om de volgende ramp te ontwerpen.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-title="Machine in 3D">
+    <div class="slide-head">
+      <div class="eyebrow">Zo zou het eruit kunnen zien</div>
+      <h2>De machine in 3D, live gesimuleerd</h2>
+    </div>
+    <div class="with-panel">
+      <div class="stage" data-view="machine"><div class="stage-hint">Slepen om te draaien, scrollen om te zoomen</div></div>
+      <aside class="panel">
+        <div>
+          <h3>Weegbakjes</h3>
+          <p class="note">Oranje: de combinatie die de weger net koos.</p>
+        </div>
+        <div class="bins" data-bins></div>
+        <div class="stats">
+          <div class="stat"><b data-stat="trays">0</b><span>bakjes gevuld</span></div>
+          <div class="stat"><b data-stat="mean">-</b><span>gemiddeld gewicht</span></div>
+          <div class="stat"><b data-stat="ok">-</b><span>binnen 11 tot 15 g</span></div>
+          <div class="stat"><b data-stat="recirc">0 g</b><span>terug naar de invoer</span></div>
+        </div>
+        <div class="ctrl-row">
+          <button class="chip-btn on" data-speed="1">1x</button>
+          <button class="chip-btn" data-speed="2">2x</button>
+          <button class="chip-btn" data-speed="4">4x</button>
+          <button class="chip-btn" data-labels>Labels uit</button>
+        </div>
+        <p class="note">De simulatie modelleert alleen gewicht. Uitstekende takjes en beschadiging moeten we in het echt beoordelen.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-title="Erosie">
+    <div class="slide-head">
+      <div class="eyebrow">De ramp ontwerpen</div>
+      <h2>Erosie als ontwerpmethode: laat water de geulen uitslijten</h2>
+    </div>
+    <div class="with-panel">
+      <div class="stage" data-view="ramp"><div class="stage-hint">Slepen om te draaien</div></div>
+      <aside class="panel">
+        <div class="ctrl-row"><button class="chip-btn primary" data-erode-play>Speel erosie af</button></div>
+        <div class="range-row">
+          <label><span>Erosie-iteraties</span><b data-erode-count>0</b></label>
+          <input type="range" min="0" max="60" step="1" value="30" data-erode-range>
+        </div>
+        <ol class="steps">
+          <li>We beginnen met een puinwaaier: een kegel die vanaf het invoerpunt naar alle kanten afloopt.</li>
+          <li>Regenwater stroomt steeds naar het steilste lagere punt. Waar veel water samenkomt, slijt de geul dieper uit.</li>
+          <li>Na tientallen iteraties ontstaat vanzelf een vertakt geulennetwerk, zoals op een berghelling.</li>
+          <li>Die geulen verdelen straks het product over de weegbakjes.</li>
+        </ol>
+        <p class="tool-line">In het echte ontwerp: erosie in Gaea of Houdini, de inzetplaat afwerken in Blender, daarna 3D-printen en in een vast frame klikken.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-title="Vorm stuurt vulling">
+    <div class="slide-head">
+      <div class="eyebrow">De kern van het proof of concept</div>
+      <h2>De vorm van de ramp bepaalt hoe de weegbakjes vullen</h2>
+    </div>
+    <div class="with-panel">
+      <div class="stage" data-view="variants"><div class="stage-hint">Kies een ramp en kijk hoe de stroom verandert</div></div>
+      <aside class="panel">
+        <div class="ctrl-row" data-variant-btns></div>
+        <p class="note" data-variant-desc></p>
+        <div>
+          <h3>Aandeel per weegbakje</h3>
+          <p class="note">Gesimuleerd, 3 minuten per rampvariant, dezelfde invoer in het midden.</p>
+        </div>
+        <canvas class="chart" data-chart="shares" height="190"></canvas>
+        <div class="variant-key" data-variant-key></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-title="Combinatieweger">
+    <div class="slide-head">
+      <div class="eyebrow">Wegen</div>
+      <h2>De combinatieweger zoekt de bakjes die samen tussen 11 en 15 gram wegen</h2>
+    </div>
+    <div class="weigher">
+      <div class="card">
+        <h3>Nu in de machine</h3>
+        <div class="bins" data-bins></div>
+        <div class="combo-best" data-combo-best>-</div>
+      </div>
+      <div class="card">
+        <h3>Alle combinaties van 2 of 3 bakjes (35 stuks)</h3>
+        <canvas class="chart grow" data-chart="combos" height="170"></canvas>
+        <p>Elke stip is een combinatie. Groen valt in het venster van 11 tot 15 gram, de oranje stip geeft het minste product weg.</p>
+        <div class="why">
+          <div class="bad"><b>Uniform vullen werkt niet</b>Als alle bakjes tegelijk vol zijn, moeten ze ook tegelijk open. Er is dan niets te kiezen.</div>
+          <div class="good"><b>Ongelijk vullen wel</b>Verschillende deelgewichten geven veel combinaties dicht bij 11 gram. Een kiepbak kan dat niet: die kiept bij 11 gram of bij 13.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-title="Biologie">
+    <div class="slide-head">
+      <div class="eyebrow">Biologische modellen voor de verdeling</div>
+      <h2>Welk levend voorbeeld verdeelt een stroom over veel uitgangen?</h2>
+      <p class="lede">Voor doseren is negatieve terugkoppeling nodig: een bijna vol bakje moet minder toevoer krijgen. Deze opties willen we eerst verder verkennen.</p>
+    </div>
+    <div class="bio">
+      <div class="bio-card">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <g fill="none" stroke="#9b4b3e" stroke-linecap="round">
+            <path d="M100 8 C98 30 90 44 70 60 S40 90 30 112" stroke-width="3"/>
+            <path d="M100 8 C102 34 112 50 130 64 S160 92 172 112" stroke-width="3"/>
+            <path d="M70 60 C76 80 80 96 84 112" stroke-width="2"/>
+            <path d="M130 64 C124 84 118 98 116 112" stroke-width="2"/>
+            <path d="M50 80 C48 92 50 104 56 112" stroke-width="1.4"/>
+            <path d="M150 84 C152 96 148 106 144 112" stroke-width="1.4"/>
+            <path d="M84 96 C90 104 98 108 100 112" stroke-width="1.1"/>
+          </g>
+        </svg>
+        <h3>Erosiepatronen</h3>
+        <div class="tags"><span class="tag neutral">Geologisch</span><span class="tag">Passieve vorm</span></div>
+        <p>Geen biologie, maar wel een sterke ontwerpmethode: geulen die zich vanzelf vormen en een stroom over een helling verdelen.</p>
+        <div class="fit">Ontwerpmethode voor de ramp</div>
+      </div>
+      <div class="bio-card">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <g fill="none" stroke="#46597f" stroke-linecap="round">
+            <path d="M100 6 L100 40" stroke-width="10"/>
+            <path d="M100 40 L58 78" stroke-width="8.2"/>
+            <path d="M100 40 L144 76" stroke-width="6.4"/>
+            <path d="M58 78 L34 112 M58 78 L60 112 M58 78 L80 112" stroke-width="4"/>
+            <path d="M144 76 L126 112 M144 76 L166 112" stroke-width="4.4"/>
+          </g>
+          <text x="112" y="24" font-size="10" fill="#46597f" font-family="Georgia">r³ = r₁³ + r₂³</text>
+        </svg>
+        <h3>Wet van Murray</h3>
+        <div class="tags"><span class="tag">Passieve vorm</span><span class="tag neutral">Bloedvaten, bladnerven</span></div>
+        <p>De straal van vertakkingen verdeelt de stroom. Vaatverwijding bij een tekort is de actieve, lokale terugkoppeling daarbovenop.</p>
+        <div class="fit">Vertakte ramp met gekozen kanaalbreedtes</div>
+      </div>
+      <div class="bio-card">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <path d="M20 60 C60 10 140 10 180 60" fill="none" stroke="#c9b89b" stroke-width="14" stroke-linecap="round"/>
+          <path d="M20 60 C60 110 140 110 180 60" fill="none" stroke="#c9b89b" stroke-width="14" stroke-linecap="round"/>
+          <g fill="#231f20">
+            <circle cx="40" cy="41" r="3.4"/><circle cx="56" cy="31" r="3.4"/><circle cx="70" cy="25" r="3.4"/><circle cx="84" cy="22" r="3.4"/><circle cx="98" cy="21" r="3.4"/><circle cx="112" cy="22" r="3.4"/><circle cx="126" cy="25" r="3.4"/><circle cx="142" cy="31" r="3.4"/><circle cx="158" cy="41" r="3.4"/>
+            <circle cx="60" cy="90" r="3.4"/><circle cx="100" cy="97" r="3.4"/><circle cx="140" cy="90" r="3.4"/>
+          </g>
+          <circle cx="20" cy="60" r="7" fill="#244230"/><circle cx="180" cy="60" r="7" fill="#244230"/>
+        </svg>
+        <h3>Verdringing bij mieren</h3>
+        <div class="tags"><span class="tag">Negatieve terugkoppeling</span><span class="tag neutral">Dussutour et al., 2004</span></div>
+        <p>Bij een vol pad wijken mieren uit naar een ander pad. Vertaald: een overloopcascade, of wissels die naar het bakje met het grootste tekort sturen.</p>
+        <div class="fit">Overloop naar een buurbakje</div>
+      </div>
+      <div class="bio-card dim">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <g fill="none" stroke="#b58b3c" stroke-linecap="round">
+            <path d="M30 30 L80 50 L140 28 L175 70 L120 95 L60 92 L30 30" stroke-width="2"/>
+            <path d="M80 50 L120 95 M80 50 L60 92 M140 28 L120 95" stroke-width="1.2"/>
+            <path d="M30 30 L80 50 L120 95 L175 70" stroke-width="6"/>
+          </g>
+          <g fill="#b58b3c"><circle cx="30" cy="30" r="6"/><circle cx="140" cy="28" r="6"/><circle cx="175" cy="70" r="6"/><circle cx="60" cy="92" r="6"/></g>
+        </svg>
+        <h3>Slijmzwam (Physarum)</h3>
+        <div class="tags"><span class="tag warn">Positieve terugkoppeling</span><span class="tag neutral">Tero et al., 2010</span></div>
+        <p>Een adaptief netwerk dat drukke routes versterkt. Handig voor efficiënte netwerken, maar voor doseren werkt het precies verkeerd om.</p>
+        <div class="fit">Waarschijnlijk minder geschikt</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-title="Meten">
+    <div class="slide-head">
+      <div class="eyebrow">Wanneer is het gelukt?</div>
+      <h2>We meten alleen wat eruit komt, niet hoe een onderdeel het doet</h2>
+    </div>
+    <div class="measure">
+      <div class="card">
+        <h3>Hoofdmeetpunt: vulling per weegbakje over de tijd</h3>
+        <p>Live uit de simulatie, voor de ramp die nu draait. Een steilere lijn betekent een bakje dat sneller vult. Sprongen zijn grote kluitjes.</p>
+        <canvas class="chart grow" data-chart="series" height="250"></canvas>
+        <div class="variant-key" data-bin-key></div>
+      </div>
+      <div class="criteria">
+        <div class="criterion poc"><small>Succes proof of concept</small><b>Verschillende rampvarianten geven meetbaar verschillende, voorspelbare vulpatronen.</b></div>
+        <div class="criterion proj"><small>Succes project</small><b>Minimaal 80% van de bakjes in één keer goed, net zo goed als handwerk.</b></div>
+        <div class="points">
+          <div class="point"><i>1</i><div><b>Weegcellen van de combinatieweger.</b> <span>Vulsnelheid per bakje per rampvariant. Het meetpunt bestaat al en kost niets extra.</span></div></div>
+          <div class="point"><i>2</i><div><b>Het gevulde verpakkingsbakje.</b> <span>Eindgewicht tussen 11 en 15 gram, uitstekende takjes en beschadiging.</span></div></div>
+          <div class="point"><i>3</i><div><b>Simulatie naast meting.</b> <span>Klopt het gemeten vulpatroon met de voorspelling, dan werkt de ontwerpmethode.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-title="Open vragen">
+    <div class="slide-head">
+      <div class="eyebrow">Wat nog open staat</div>
+      <h2>Open vragen en volgende stappen</h2>
+    </div>
+    <div class="next">
+      <div class="q-list">
+        <div class="q"><b>Biologisch model</b><span>Erosie, Murray, verdringing bij mieren, of een combinatie?</span></div>
+        <div class="q"><b>Hoeveel ontwarren?</b><span>Voorstel: eerst testen zonder aparte module en kijken of kluitjes op de ramp uit elkaar vallen.</span></div>
+        <div class="q"><b>Te volle weegbakjes</b><span>Terug naar de invoer, een klepje per bakje, of passieve overloop naar een buurbakje?</span></div>
+        <div class="q"><b>Aantal weegbakjes</b><span>4, 6 of 8? Met 6 zijn er al 35 combinaties van 2 of 3 bakjes.</span></div>
+        <div class="q"><b>Wisselbare ramp</b><span>Hele ramp wisselen, 3D-geprinte inzetplaten in een vast frame, of verstelbare pinnen?</span></div>
+        <div class="q"><b>Van weegbakje naar verpakking</b><span>Een centrale trechter, eventueel met een trilmoment of aandrukker tegen uitstekende takjes.</span></div>
+        <div class="q"><b>Testomvang</b><span>Hoeveel bakjes per testrun zijn nodig voor een betrouwbaar percentage?</span></div>
+        <div class="q"><b>Invoer bij Growy</b><span>Hoe verstrengeld is het materiaal uit de oogstkratten?</span></div>
+      </div>
+      <div class="todo">
+        <h3>Volgende stappen</h3>
+        <ol>
+          <li>Bezoek Growy<span>Invoer, verstrengeling, sealmachine, afmetingen van de bakjes en testmateriaal.</span></li>
+          <li>Proof of concept ramp uitwerken<span>Vast frame met verwisselbare, 3D-geprinte inzetplaten.</span></li>
+          <li>Drie rampvarianten printen<span>Bijvoorbeeld erosie, vertakking en vlak als referentie.</span></li>
+          <li>Vulsnelheid per weegbakje meten<span>En vergelijken met de simulatie.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <div class="brand">Portioneermachine met productspecifieke ramp · Growy</div>
+  <button class="nav-btn" data-prev aria-label="Vorige slide">&#8592;</button>
+  <div class="dots" data-dots></div>
+  <div class="count" data-count></div>
+  <button class="nav-btn" data-next aria-label="Volgende slide">&#8594;</button>
+  <div class="keys">Pijltjestoetsen om te bladeren, F voor volledig scherm</div>
+</nav>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: { fontFamily: "Helvetica Neue, Arial, sans-serif", fontSize: "17px", lineColor: "#6b6560", primaryColor: "#ffffff", primaryBorderColor: "#244230", primaryTextColor: "#231f20", edgeLabelBackground: "#fbfaf7" },
+    flowchart: { curve: "basis", nodeSpacing: 36, rankSpacing: 46, padding: 14 },
+  });
+  mermaid.run({ nodes: document.querySelectorAll(".mermaid") });
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+
+// ---------- geometry of the machine (units: cm) ----------
+const W = 36, L = 40, CELL = 0.5;
+const NX = Math.round(W / CELL) + 1, NV = Math.round(L / CELL) + 1;
+const S = 0.35, Y_TOP = 40, Z_TOP = -20;
+const BINS = 6, BIN_W = 6;
+const BIN_TOP = 24.5, BIN_BOTTOM = 18.5, BIN_Z = 23;
+const binX = (b) => -W / 2 + BIN_W * (b + 0.5);
+const plane = (v) => S * (L - v);
+const worldY = (v, r) => Y_TOP - S * v + r;
+const fmt = (x, d = 1) => x.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeNoise(seed) {
+  const r = mulberry32(seed), g = new Float32Array(256 * 256);
+  for (let i = 0; i < g.length; i++) g[i] = r() * 2 - 1;
+  const at = (x, y) => g[((y & 255) << 8) + (x & 255)];
+  const n = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+    const a = at(xi, yi), b = at(xi + 1, yi), c = at(xi, yi + 1), d = at(xi + 1, yi + 1);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  };
+  return (x, y) => n(x, y) + 0.5 * n(x * 2.03, y * 2.03) + 0.25 * n(x * 4.1, y * 4.1);
+}
+
+// ---------- ramps ----------
+function makeRamp(key, relief) {
+  const ramp = { key, relief, gu: new Float32Array(NX * NV), gv: new Float32Array(NX * NV), lap: new Float32Array(NX * NV) };
+  deriveRamp(ramp);
+  return ramp;
+}
+function deriveRamp(ramp) {
+  const { relief: r, gu, gv, lap } = ramp;
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) {
+    const k = j * NX + i;
+    const il = Math.max(0, i - 1), ir = Math.min(NX - 1, i + 1), jd = Math.max(0, j - 1), ju = Math.min(NV - 1, j + 1);
+    gu[k] = (r[j * NX + ir] - r[j * NX + il]) / ((ir - il) * CELL);
+    gv[k] = (r[ju * NX + i] - r[jd * NX + i]) / ((ju - jd) * CELL);
+    lap[k] = r[j * NX + il] + r[j * NX + ir] + r[jd * NX + i] + r[ju * NX + i] - 4 * r[k];
+  }
+}
+function sample(arr, u, v) {
+  const gi = Math.min(NX - 1.001, Math.max(0, (u + W / 2) / CELL));
+  const gj = Math.min(NV - 1.001, Math.max(0, v / CELL));
+  const i = gi | 0, j = gj | 0, fx = gi - i, fy = gj - j, k = j * NX + i;
+  return (arr[k] * (1 - fx) + arr[k + 1] * fx) * (1 - fy) + (arr[k + NX] * (1 - fx) + arr[k + NX + 1] * fx) * fy;
+}
+function eachNode(fn) {
+  const out = new Float32Array(NX * NV);
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) out[j * NX + i] = fn(-W / 2 + i * CELL, j * CELL);
+  return out;
+}
+
+function flatRelief() { return new Float32Array(NX * NV); }
+
+function pinRelief() {
+  const pins = [];
+  let row = 0;
+  for (let v = 7; v <= 35; v += 3.5, row++) {
+    const off = row % 2 ? 2 : 0;
+    for (let x = -16 + off; x <= 16; x += 4) pins.push([x, v]);
+  }
+  return eachNode((u, v) => {
+    let h = 0;
+    for (const [px, pv] of pins) { const d2 = (u - px) ** 2 + (v - pv) ** 2; if (d2 < 9) h += 1.3 * Math.exp(-d2 / (2 * 0.62 * 0.62)); }
+    return h;
+  });
+}
+
+function murrayRelief() {
+  // Murray: r_parent^3 = sum r_child^3, deliberately asymmetric so the bins fill unevenly
+  const r1l = 0.87, r1r = Math.cbrt(1 - r1l ** 3);
+  const lc = [0.5, 0.62], rc = [0.55, 0.45];
+  lc.push(Math.cbrt(r1l ** 3 - lc[0] ** 3 - lc[1] ** 3));
+  rc.push(Math.cbrt(r1r ** 3 - rc[0] ** 3 - rc[1] ** 3));
+  const segs = [[0, -2, 0, 9, 1], [0, 9, -9, 20, r1l], [0, 9, 9, 20, r1r]];
+  [-15, -9, -3].forEach((x, n) => { segs.push([-9, 20, x, 32, lc[n]]); segs.push([x, 32, x, 41, lc[n]]); });
+  [3, 9, 15].forEach((x, n) => { segs.push([9, 20, x, 32, rc[n]]); segs.push([x, 32, x, 41, rc[n]]); });
+  return eachNode((u, v) => {
+    let h = 0.35;
+    for (const [ax, av, bx, bv, r] of segs) {
+      const dx = bx - ax, dv = bv - av, t = Math.max(0, Math.min(1, ((u - ax) * dx + (v - av) * dv) / (dx * dx + dv * dv)));
+      const d = Math.hypot(u - (ax + t * dx), v - (av + t * dv)), w = 2.1 * r;
+      h = Math.min(h, 0.35 - 1.5 * Math.sqrt(r) * Math.exp(-((d / w) ** 2)));
+    }
+    return h;
+  });
+}
+
+// hydraulic droplet erosion on an alluvial fan
+const fanNoise = makeNoise(11);
+function erosionBase() {
+  return eachNode((u, v) => plane(v) - 0.9 * S * (Math.hypot(u, v + 4) - (v + 4)) + 0.7 * fanNoise(u * 0.16 + 3, v * 0.16 + 7));
+}
+// stream power erosion: water flows to the steepest lower neighbour, gullies deepen with sqrt(upstream area) * slope
+const erosionState = { terrain: null, base: erosionBase(), done: 0 };
+function erosionReset() { erosionState.terrain = erosionState.base.slice(); erosionState.done = 0; }
+const NB = [[-1, 0, 1], [1, 0, 1], [0, -1, 1], [0, 1, 1], [-1, -1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [1, 1, Math.SQRT2]];
+function erode(iterations) {
+  const T = erosionState.terrain, n = NX * NV;
+  const rec = new Int32Array(n), slope = new Float32Array(n), area = new Float32Array(n), order = new Int32Array(n), lapTmp = new Float32Array(n);
+  for (let it = 0; it < iterations; it++) {
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) {
+      const k = j * NX + i; rec[k] = -1; slope[k] = 0;
+      if (j === NV - 1) continue;
+      for (const [dx, dy, d] of NB) {
+        const x = i + dx, y = j + dy;
+        if (x < 0 || y < 0 || x >= NX || y >= NV) continue;
+        const sl = (T[k] - T[y * NX + x]) / d;
+        if (sl > slope[k]) { slope[k] = sl; rec[k] = y * NX + x; }
+      }
+    }
+    for (let k = 0; k < n; k++) { order[k] = k; area[k] = 1; }
+    order.sort((a, b) => T[b] - T[a]);
+    for (const k of order) if (rec[k] >= 0) area[rec[k]] += area[k];
+    for (const k of order) {
+      const r = rec[k]; if (r < 0) continue;
+      const carve = Math.min(0.03 * Math.sqrt(area[k]) * slope[k], Math.max(0, T[k] - T[r] - 0.002));
+      T[k] -= carve;
+    }
+    for (let j = 1; j < NV - 1; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; lapTmp[k] = T[k - 1] + T[k + 1] + T[k - NX] + T[k + NX] - 4 * T[k]; }
+    for (let k = 0; k < n; k++) T[k] += 0.03 * lapTmp[k];
+  }
+  erosionState.done += iterations;
+}
+// scale the carved depth so the deepest gullies stay about 1.8 cm, a printable insert plate
+function erosionRelief(into) {
+  const T = erosionState.terrain, B = erosionState.base, n = T.length;
+  const deltas = new Float32Array(n);
+  for (let k = 0; k < n; k++) deltas[k] = T[k] - B[k];
+  for (let pass = 0; pass < 2; pass++) {
+    const src = Float32Array.from(deltas);
+    for (let j = 1; j < NV - 1; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; deltas[k] = (4 * src[k] + src[k - 1] + src[k + 1] + src[k - NX] + src[k + NX]) / 8; }
+  }
+  const sorted = Float32Array.from(deltas).sort();
+  const deep = -sorted[Math.floor(n * 0.01)];
+  const k0 = deep > 2.2 ? 2.2 / deep : 1;
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) {
+    const k = j * NX + i;
+    const fade = Math.min(1, Math.max(0, (j * CELL - 4) / 10)), f = fade * fade * (3 - 2 * fade);
+    into[k] = B[k] - plane(j * CELL) + f * Math.max(-2.6, Math.min(0.6, deltas[k] * k0));
+  }
+  return into;
+}
+
+const VARIANTS = {
+  erosie: { name: "Erosiewaaier", color: "#9b4b3e", desc: "Een puinwaaier met door erosie uitgesleten geulen. Het product waaiert vanaf het invoerpunt uit en volgt de geulen, ongelijk maar voorspelbaar." },
+  murray: { name: "Murray-vertakking", color: "#46597f", desc: "Kanalen die zich vertakken volgens de wet van Murray. De kanaalbreedte bepaalt welk deel van de stroom elk weegbakje krijgt." },
+  pinnen: { name: "Plinko-pinnen", color: "#fc9947", desc: "Een regelmatig pinnenveld zoals bij Plinko. De stroom wordt vrijwel gelijk verdeeld, en dat is juist niet wat de combinatieweger nodig heeft." },
+  vlak: { name: "Vlakke ramp", color: "#b8b0a6", desc: "Referentie zonder vorm. Alles stroomt recht naar beneden in de twee middelste bakjes. Zonder vorm geen verdeling." },
+};
+erosionReset(); erode(30);
+const ramps = {
+  erosie: makeRamp("erosie", erosionRelief(new Float32Array(NX * NV))),
+  murray: makeRamp("murray", murrayRelief()),
+  pinnen: makeRamp("pinnen", pinRelief()),
+  vlak: makeRamp("vlak", flatRelief()),
+};
+
+// ---------- particle simulation ----------
+const MAXP = 1600;
+class Sim {
+  constructor(ramp, seed) {
+    this.ramp = ramp; this.rng = mulberry32(seed);
+    this.phase = new Uint8Array(MAXP);
+    for (const k of ["u", "v", "vu", "vv", "x", "y", "z", "vx", "vy", "vz", "m", "t", "dur", "age", "jx", "jz"]) this[k] = new Float32Array(MAXP);
+    this.bin = new Uint8Array(MAXP); this.col = new Uint8Array(MAXP);
+    this.free = []; for (let i = MAXP - 1; i >= 0; i--) this.free.push(i);
+    this.bins = Array.from({ length: BINS }, () => ({ mass: 0, shown: 0, flap: 0, open: 0 }));
+    this.feedRate = 3.6; this.feedAcc = 0; this.nextMass = this.drawMass();
+    this.resetStats();
+    this.tray = { x: 0, mass: 0, state: "ready" };
+    this.inFlight = 0; this.weighTimer = 0; this.lastCombo = 0; this.lastResult = null;
+  }
+  resetStats() { this.inflow = new Float64Array(BINS); this.series = []; this.seriesTimer = 0; this.statTime = 0; this.results = []; this.recirc = 0; }
+  setRamp(r) { this.ramp = r; this.resetStats(); }
+  drawMass() { const r = this.rng(); return r < 0.1 ? 0.8 + this.rng() * 0.9 : 0.12 + this.rng() * 0.26; }
+  gauss() { return Math.sqrt(-2 * Math.log(this.rng() + 1e-9)) * Math.cos(6.2832 * this.rng()); }
+  alloc() { return this.free.length ? this.free.pop() : -1; }
+  release(i) { this.phase[i] = 0; this.free.push(i); }
+  binSurface(b) { return BIN_BOTTOM + 0.2 + 5.4 * Math.min(1, this.bins[b].mass / 17); }
+  step(dt) {
+    const { rng, ramp } = this;
+    this.statTime += dt;
+    // feed from the vibrating trough, a narrow stream in the middle
+    this.feedAcc += this.feedRate * dt;
+    while (this.feedAcc >= this.nextMass) {
+      const i = this.alloc(); if (i < 0) break;
+      this.feedAcc -= this.nextMass;
+      this.phase[i] = 1; this.m[i] = this.nextMass; this.col[i] = this.nextMass > 0.7 ? 4 : (rng() * 4) | 0;
+      this.x[i] = (rng() - 0.5) * 3; this.y[i] = 45.6; this.z[i] = Z_TOP - 1.2; this.vy[i] = 0; this.vz[i] = 3.5 + rng();
+      this.nextMass = this.drawMass();
+    }
+    const K = 40, C = 2.4, SIG = 3.2, sq = Math.sqrt(dt);
+    for (let i = 0; i < MAXP; i++) {
+      const ph = this.phase[i];
+      if (!ph) continue;
+      if (ph === 1) {
+        this.vy[i] -= 60 * dt; this.y[i] += this.vy[i] * dt; this.z[i] += this.vz[i] * dt;
+        const v = Math.max(0.2, this.z[i] - Z_TOP);
+        if (this.z[i] > Z_TOP && this.y[i] <= worldY(v, sample(ramp.relief, this.x[i], v)) + 0.25) {
+          this.phase[i] = 2; this.u[i] = this.x[i]; this.v[i] = v; this.vu[i] = 0; this.vv[i] = this.vz[i] * 0.5; this.age[i] = 0;
+        }
+      } else if (ph === 2) {
+        const u = this.u[i], v = this.v[i];
+        const gu = sample(ramp.gu, u, v), gv = sample(ramp.gv, u, v);
+        this.vu[i] += (-K * gu - C * this.vu[i]) * dt + this.gauss() * SIG * sq;
+        this.vv[i] += (K * (S - gv) - C * this.vv[i]) * dt + this.gauss() * SIG * sq;
+        this.age[i] += dt;
+        if (this.age[i] > 12) this.vv[i] += 30 * dt;
+        let nu = u + this.vu[i] * dt, nv = v + this.vv[i] * dt;
+        const lim = W / 2 - 0.4;
+        if (nu < -lim) { nu = -lim; this.vu[i] = Math.abs(this.vu[i]) * 0.3; }
+        if (nu > lim) { nu = lim; this.vu[i] = -Math.abs(this.vu[i]) * 0.3; }
+        if (nv < 0) { nv = 0; this.vv[i] = Math.abs(this.vv[i]) * 0.3; }
+        this.u[i] = nu; this.v[i] = nv;
+        if (nv >= L) {
+          const b = Math.max(0, Math.min(BINS - 1, Math.floor((nu + W / 2) / BIN_W)));
+          this.phase[i] = 3; this.bin[i] = b;
+          this.x[i] = nu; this.y[i] = worldY(L, sample(ramp.relief, nu, L)); this.z[i] = Z_TOP + L;
+          this.vx[i] = this.vu[i] * 0.3; this.vy[i] = 0; this.vz[i] = Math.max(3, this.vv[i] * 0.6);
+        }
+      } else if (ph === 3) {
+        const b = this.bin[i], cx = binX(b);
+        this.vy[i] -= 60 * dt; this.y[i] += this.vy[i] * dt;
+        this.x[i] = Math.max(cx - 2.2, Math.min(cx + 2.2, this.x[i] + this.vx[i] * dt));
+        this.z[i] = Math.min(BIN_Z + 2, this.z[i] + this.vz[i] * dt);
+        if (this.y[i] <= this.binSurface(b)) { this.bins[b].mass += this.m[i]; this.inflow[b] += this.m[i]; this.release(i); }
+      } else if (ph === 4) {
+        this.t[i] += dt;
+        const s = this.t[i] / this.dur[i];
+        if (s >= 1) { this.tray.mass += this.m[i]; this.inFlight--; this.release(i); continue; }
+        if (s < 0) continue;
+        const b = this.bin[i], x0 = binX(b) + this.jx[i], jz = this.jz[i];
+        if (s < 0.72) { const e = (s / 0.72) ** 2; this.x[i] = x0 + (this.jx[i] * 0.2 - x0) * e; this.y[i] = BIN_BOTTOM - 0.4 + (9.5 - BIN_BOTTOM + 0.4) * e; this.z[i] = BIN_Z + jz * (1 - 0.7 * e); }
+        else { const e = (s - 0.72) / 0.28; this.x[i] = this.jx[i] * 0.2; this.y[i] = 9.5 - 4.8 * e; this.z[i] = BIN_Z + jz * 0.3; }
+      }
+    }
+    for (const b of this.bins) { if (b.open > 0) b.open -= dt; b.flap += ((b.open > 0 ? 1 : 0) - b.flap) * Math.min(1, dt * 12); b.shown += (b.mass - b.shown) * Math.min(1, dt * 14); }
+    this.weigh(dt);
+    this.moveTray(dt);
+    this.seriesTimer += dt;
+    if (this.seriesTimer >= 0.5) { this.seriesTimer = 0; this.series.push({ t: this.statTime, v: Array.from(this.inflow) }); if (this.series.length > 360) this.series.shift(); }
+  }
+  weigh(dt) {
+    this.weighTimer += dt;
+    if (this.weighTimer < 0.2) return;
+    this.weighTimer = 0;
+    if (this.tray.state !== "ready" || this.inFlight > 0) return;
+    let best = 0, bestScore = Infinity;
+    for (let mask = 1; mask < 1 << BINS; mask++) {
+      let n = 0, sum = 0;
+      for (let b = 0; b < BINS; b++) if (mask & (1 << b)) { n++; sum += this.bins[b].mass; }
+      if (n > 4 || sum < 11 || sum > 15) continue;
+      const score = sum - 11 + n * 0.01;
+      if (score < bestScore) { bestScore = score; best = mask; }
+    }
+    if (best) {
+      this.lastCombo = best;
+      for (let b = 0; b < BINS; b++) {
+        if (!(best & (1 << b))) continue;
+        const m = this.bins[b].mass, n = Math.max(4, Math.min(16, Math.round(m / 0.45)));
+        for (let k = 0; k < n; k++) {
+          const i = this.alloc();
+          if (i < 0) { this.tray.mass += m / n; continue; }
+          this.phase[i] = 4; this.bin[i] = b; this.m[i] = m / n; this.col[i] = (this.rng() * 4) | 0;
+          this.t[i] = -this.rng() * 0.25; this.dur[i] = 0.75; this.jx[i] = (this.rng() - 0.5) * 3.6; this.jz[i] = (this.rng() - 0.5) * 3.2;
+          this.x[i] = binX(b); this.y[i] = BIN_BOTTOM; this.z[i] = BIN_Z;
+          this.inFlight++;
+        }
+        this.bins[b].mass = 0; this.bins[b].open = 0.55;
+      }
+      this.tray.state = "filling";
+    } else {
+      for (const b of this.bins) if (b.mass > 15) { this.recirc += b.mass; b.mass = 0; b.open = 0.45; }
+    }
+  }
+  moveTray(dt) {
+    const t = this.tray;
+    if (t.state === "filling" && this.inFlight === 0) {
+      this.lastResult = t.mass; this.results.push(t.mass); if (this.results.length > 400) this.results.shift();
+      t.state = "leaving";
+    } else if (t.state === "leaving") {
+      t.x += 70 * dt; if (t.x > 45) { t.x = -45; t.mass = 0; t.state = "arriving"; }
+    } else if (t.state === "arriving") {
+      t.x += 70 * dt; if (t.x >= 0) { t.x = 0; t.state = "ready"; }
+    }
+  }
+}
+
+// long offline runs per variant for the comparison chart
+const shares = {};
+function precompute(key) {
+  const sim = new Sim(ramps[key], 99);
+  for (let n = 0; n < 180 * 60; n++) sim.step(1 / 60);
+  const total = sim.inflow.reduce((a, b) => a + b, 0) || 1;
+  shares[key] = Array.from(sim.inflow, (m) => m / total);
+}
+for (const k of Object.keys(VARIANTS)) precompute(k);
+
+let variant = "erosie";
+const sim = new Sim(ramps[variant], 7);
+for (let n = 0; n < 60 * 8; n++) sim.step(1 / 60);
+sim.resetStats();
+
+// ---------- three.js scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: "absolute", left: "0", top: "0", pointerEvents: "none" });
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#efe9df");
+scene.fog = new THREE.Fog("#efe9df", 220, 420);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 800);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 25; controls.maxDistance = 260;
+
+scene.add(new THREE.HemisphereLight("#fffaf0", "#b8a98f", 1.4));
+const sun = new THREE.DirectionalLight("#fff6e6", 2.3);
+sun.position.set(60, 110, 70); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 300 });
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.MeshStandardMaterial({ color: "#e7e0d3", roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const mat = {
+  steel: new THREE.MeshStandardMaterial({ color: "#c7cbd0", metalness: 0.55, roughness: 0.32 }),
+  alu: new THREE.MeshStandardMaterial({ color: "#aeb3b8", metalness: 0.5, roughness: 0.4 }),
+  dark: new THREE.MeshStandardMaterial({ color: "#3a3c3f", roughness: 0.6 }),
+  belt: new THREE.MeshStandardMaterial({ color: "#2d3031", roughness: 0.9 }),
+  kraft: new THREE.MeshStandardMaterial({ color: "#c9a574", roughness: 0.9 }),
+  green: new THREE.MeshStandardMaterial({ color: "#86b24c", roughness: 0.85 }),
+  skirt: new THREE.MeshStandardMaterial({ color: "#d8c7a8", roughness: 0.9 }),
+  funnel: new THREE.MeshStandardMaterial({ color: "#c7cbd0", metalness: 0.5, roughness: 0.3, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false }),
+  hopper: new THREE.MeshStandardMaterial({ color: "#c7cbd0", metalness: 0.5, roughness: 0.35, side: THREE.DoubleSide }),
+};
+function box(w, h, d, m, x, y, z, parent = scene) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; parent.add(b); return b;
+}
+function post(x, z, y0, y1, m = mat.alu, r = 0.55) {
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 12), m);
+  c.position.set(x, (y0 + y1) / 2, z); c.castShadow = true; scene.add(c); return c;
+}
+
+// ramp surface + skirt
+const rampGroup = new THREE.Group(); scene.add(rampGroup);
+const rampGeo = new THREE.BufferGeometry();
+rampGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(NX * NV * 3), 3));
+rampGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(NX * NV * 3), 3));
+{
+  const idx = [];
+  for (let j = 0; j < NV - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i; idx.push(a, a + NX, a + 1, a + 1, a + NX, a + NX + 1); }
+  rampGeo.setIndex(idx);
+}
+const rampMesh = new THREE.Mesh(rampGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }));
+rampMesh.castShadow = true; rampMesh.receiveShadow = true; rampGroup.add(rampMesh);
+const BASE = -6;
+const edges = [
+  Array.from({ length: NX }, (_, i) => i),
+  Array.from({ length: NX }, (_, i) => (NV - 1) * NX + (NX - 1 - i)),
+];
+const skirtGeo = new THREE.BufferGeometry();
+const skirtN = edges.reduce((a, e) => a + e.length, 0);
+skirtGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(skirtN * 2 * 3), 3));
+{
+  const idx = []; let o = 0;
+  for (const e of edges) { for (let n = 0; n < e.length - 1; n++) { const a = o + n * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } o += e.length * 2; }
+  skirtGeo.setIndex(idx);
+}
+const skirt = new THREE.Mesh(skirtGeo, new THREE.MeshStandardMaterial({ color: "#d8c7a8", roughness: 0.9, side: THREE.DoubleSide }));
+skirt.castShadow = true; rampGroup.add(skirt);
+
+const cSand = new THREE.Color("#eadcc2"), cHigh = new THREE.Color("#f6eedd"), cLow = new THREE.Color("#a0654c");
+function updateRampMesh(ramp) {
+  const pos = rampGeo.attributes.position.array, col = rampGeo.attributes.color.array, r = ramp.relief;
+  const sorted = Array.from(ramp.lap, Math.abs).sort((a, b) => a - b);
+  const scale = sorted[Math.floor(sorted.length * 0.9)] || 1;
+  const c = new THREE.Color();
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) {
+    const k = j * NX + i, v = j * CELL;
+    pos[k * 3] = -W / 2 + i * CELL; pos[k * 3 + 1] = worldY(v, r[k]); pos[k * 3 + 2] = Z_TOP + v;
+    const l = Math.max(-1, Math.min(1, ramp.lap[k] / scale));
+    if (l > 0) c.copy(cSand).lerp(cLow, l * 0.85); else c.copy(cSand).lerp(cHigh, -l * 0.9);
+    col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b;
+  }
+  rampGeo.attributes.position.needsUpdate = true; rampGeo.attributes.color.needsUpdate = true;
+  rampGeo.computeVertexNormals(); rampGeo.computeBoundingSphere();
+  const sp = skirtGeo.attributes.position.array; let o = 0;
+  for (const e of edges) for (const k of e) {
+    const i = k % NX, j = (k / NX) | 0, v = j * CELL, x = -W / 2 + i * CELL;
+    sp.set([x, worldY(v, r[k]), Z_TOP + v, x, worldY(v, BASE), Z_TOP + v], o); o += 6;
+  }
+  skirtGeo.attributes.position.needsUpdate = true; skirtGeo.computeVertexNormals(); skirtGeo.computeBoundingSphere();
+}
+updateRampMesh(ramps[variant]);
+
+// ramp walls, base plate, vibration motor
+const tilt = Math.atan(S), rampLen = Math.hypot(L, S * L);
+for (const sx of [-1, 1]) {
+  const wall = box(0.6, 8.2, rampLen, mat.steel, sx * (W / 2 + 0.3), worldY(L / 2, -2), Z_TOP + L / 2, rampGroup);
+  wall.rotation.x = tilt;
+}
+const basePlate = box(W + 1.2, 0.8, rampLen, mat.steel, 0, worldY(L / 2, BASE - 0.4), Z_TOP + L / 2, rampGroup);
+basePlate.rotation.x = tilt;
+box(8, 2.4, 6, mat.dark, 0, worldY(L / 2, BASE - 2), Z_TOP + L / 2);
+for (const sx of [-1, 1]) {
+  post(sx * (W / 2 + 0.3), Z_TOP + 2, 0, worldY(2, BASE));
+  post(sx * (W / 2 + 0.3), Z_TOP + L - 2, 0, worldY(L - 2, BASE));
+}
+
+// hopper and vibrating trough
+const hopper = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 2.2, 10, 4, 1, true), mat.hopper);
+hopper.rotation.y = Math.PI / 4; hopper.position.set(0, 52, -33); hopper.castShadow = true; scene.add(hopper);
+const heap = new THREE.Mesh(new THREE.SphereGeometry(5.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.green);
+heap.scale.set(1, 0.55, 1); heap.position.set(0, 55.2, -33); scene.add(heap);
+const trough = new THREE.Group(); scene.add(trough);
+box(4.4, 0.35, 13, mat.steel, 0, 45.2, -27.5, trough);
+box(0.3, 1.4, 13, mat.steel, -2.2, 45.8, -27.5, trough);
+box(0.3, 1.4, 13, mat.steel, 2.2, 45.8, -27.5, trough);
+for (let n = 0; n < 26; n++) {
+  const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), mat.green);
+  s.position.set((Math.random() - 0.5) * 3.2, 45.6, -33 + Math.random() * 11); trough.add(s);
+}
+box(3, 2.2, 3, mat.dark, 0, 43.2, -28);
+for (const sx of [-1, 1]) for (const sz of [-1, 1]) post(sx * 5.5, -33 + sz * 5.5, 0, 47.5);
+post(0, -28, 0, 42.1, mat.alu, 0.5);
+
+// weigh hoppers with flaps, load cells and a beam
+const binMeshes = [];
+box(W + 4, 1.6, 1.6, mat.alu, 0, 21.5, BIN_Z + 3.6);
+for (const sx of [-1, 1]) post(sx * (W / 2 + 2), BIN_Z + 3.6, 0, 22.3);
+for (let b = 0; b < BINS; b++) {
+  const g = new THREE.Group(); g.position.set(binX(b), 0, BIN_Z); scene.add(g);
+  const h = BIN_TOP - BIN_BOTTOM, cy = (BIN_TOP + BIN_BOTTOM) / 2;
+  box(5.4, h, 0.25, mat.steel, 0, cy, -2.6, g); box(5.4, h, 0.25, mat.steel, 0, cy, 2.6, g);
+  box(0.25, h, 5.4, mat.steel, -2.6, cy, 0, g); box(0.25, h, 5.4, mat.steel, 2.6, cy, 0, g);
+  box(2.2, 1.6, 1.2, mat.dark, 0, 21.5, 3.2, g);
+  const fill = box(4.9, 1, 4.9, mat.green, 0, BIN_BOTTOM, 0, g); fill.castShadow = false;
+  const hinge = new THREE.Group(); hinge.position.set(0, BIN_BOTTOM, 2.6); g.add(hinge);
+  box(5.2, 0.25, 5.2, mat.steel, 0, 0, -2.6, hinge);
+  binMeshes.push({ fill, hinge });
+}
+
+// funnel, chute, conveyor, tray
+{
+  const t = 16.8, bt = 9.6;
+  const top = [[-W / 2 - 1, BIN_Z - 3], [W / 2 + 1, BIN_Z - 3], [W / 2 + 1, BIN_Z + 3], [-W / 2 - 1, BIN_Z + 3]];
+  const bot = [[-2, BIN_Z - 2], [2, BIN_Z - 2], [2, BIN_Z + 2], [-2, BIN_Z + 2]];
+  const p = [];
+  for (let n = 0; n < 4; n++) {
+    const a = top[n], b = top[(n + 1) % 4], c = bot[(n + 1) % 4], d = bot[n];
+    p.push(a[0], t, a[1], b[0], t, b[1], c[0], bt, c[1], a[0], t, a[1], c[0], bt, c[1], d[0], bt, d[1]);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, mat.funnel));
+  const chute = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 3, 4, 1, true), mat.funnel);
+  chute.rotation.y = Math.PI / 4; chute.position.set(0, 8.1, BIN_Z); scene.add(chute);
+  for (const sx of [-1, 1]) box(0.5, 0.5, 6.4, mat.alu, sx * (W / 2 + 1), t, BIN_Z);
+}
+box(90, 1.2, 7, mat.belt, 0, 2.6, BIN_Z);
+for (let x = -44; x <= 44; x += 22) for (const sz of [-1, 1]) post(x, BIN_Z + sz * 3, 0, 2, mat.alu, 0.35);
+const tray = new THREE.Group(); scene.add(tray);
+box(8, 0.2, 5.6, mat.kraft, 0, 3.3, 0, tray);
+box(8, 2.6, 0.2, mat.kraft, 0, 4.5, -2.8, tray); box(8, 2.6, 0.2, mat.kraft, 0, 4.5, 2.8, tray);
+box(0.2, 2.6, 5.6, mat.kraft, -4, 4.5, 0, tray); box(0.2, 2.6, 5.6, mat.kraft, 4, 4.5, 0, tray);
+const trayFill = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.green);
+trayFill.position.y = 3.4; tray.add(trayFill);
+tray.position.z = BIN_Z;
+
+// particles
+const pGeo = new THREE.IcosahedronGeometry(0.34, 0);
+const particles = new THREE.InstancedMesh(pGeo, new THREE.MeshStandardMaterial({ roughness: 0.75 }), MAXP);
+particles.castShadow = true; particles.frustumCulled = false; scene.add(particles);
+const pColors = ["#8fbf4a", "#a9cf62", "#739f3c", "#dfe8b8", "#5d8a33"].map((c) => new THREE.Color(c));
+particles.setColorAt(0, pColors[0]);
+const dummy = new THREE.Object3D();
+function syncParticles() {
+  let n = 0;
+  for (let i = 0; i < MAXP; i++) {
+    const ph = sim.phase[i];
+    if (!ph || (ph === 4 && sim.t[i] < 0)) continue;
+    const s = Math.cbrt(sim.m[i] / 0.25);
+    if (ph === 2) { const v = sim.v[i]; dummy.position.set(sim.u[i], worldY(v, sample(sim.ramp.relief, sim.u[i], v)) + 0.3 * s, Z_TOP + v); }
+    else dummy.position.set(sim.x[i], sim.y[i], sim.z[i]);
+    dummy.scale.set(s, s * 0.8, s); dummy.rotation.set(i, i * 1.7, 0); dummy.updateMatrix();
+    particles.setMatrixAt(n, dummy.matrix); particles.setColorAt(n, pColors[sim.col[i]]); n++;
+  }
+  particles.count = n;
+  particles.instanceMatrix.needsUpdate = true; if (particles.instanceColor) particles.instanceColor.needsUpdate = true;
+}
+
+// labels
+const labelDefs = [
+  ["Invoer", "doseerbak", [0, 60, -33]],
+  ["Aanvoer", "trilgoot", [10, 48, -25]],
+  ["Verdelen", "passieve ramp, wisselstuk", [-26, 41, -6], true],
+  ["Wegen", "6 bakjes op weegcellen", [28, 27, BIN_Z]],
+  ["Lossen", "trechter", [-24, 13, BIN_Z]],
+  ["Verpakkingsbakje", "11 tot 15 g", [14, 8, BIN_Z]],
+];
+const partLabels = labelDefs.map(([a, b, p, key]) => {
+  const el = document.createElement("div"); el.className = "lbl" + (key ? " active-part" : "");
+  el.innerHTML = `<i></i>${a} <em>${b}</em>`;
+  const o = new CSS2DObject(el); o.position.set(...p); scene.add(o); return o;
+});
+const trayTagEl = document.createElement("div"); trayTagEl.className = "tray-tag";
+const trayTag = new CSS2DObject(trayTagEl); trayTag.position.set(0, 9.5, 0); tray.add(trayTag);
+
+// ---------- views and stages ----------
+const VIEWS = {
+  hero: { pos: [62, 50, 82], target: [-14, 26, 0], auto: true, labels: false },
+  machine: { pos: [74, 58, 88], target: [0, 26, 0], auto: false, labels: true },
+  ramp: { pos: [0, 70, 58], target: [0, 31, -1], auto: false, labels: false },
+  variants: { pos: [-40, 64, 66], target: [0, 28, 6], auto: false, labels: false },
+};
+let currentStage = null, currentView = null, camTween = null, labelsOn = true;
+function attachStage(stage) {
+  if (!stage) { currentStage = null; return; }
+  const view = VIEWS[stage.dataset.view];
+  stage.prepend(renderer.domElement); stage.appendChild(labelRenderer.domElement);
+  currentStage = stage; currentView = stage.dataset.view;
+  resize();
+  const from = { pos: camera.position.clone(), target: controls.target.clone() };
+  const firstTime = camTween === null && from.pos.lengthSq() === 0;
+  camTween = { from, to: { pos: new THREE.Vector3(...view.pos), target: new THREE.Vector3(...view.target) }, t: firstTime ? 1 : 0 };
+  if (firstTime) { camera.position.copy(camTween.to.pos); controls.target.copy(camTween.to.target); }
+  controls.autoRotate = view.auto; controls.autoRotateSpeed = 0.6;
+  const showLabels = view.labels && labelsOn;
+  partLabels.forEach((o) => (o.visible = showLabels));
+  trayTag.visible = view.labels || currentView === "hero";
+}
+function resize() {
+  if (!currentStage) return;
+  const w = currentStage.clientWidth, h = currentStage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(document.body);
+
+// ---------- panels and charts ----------
+function buildBins(container) {
+  container.innerHTML = "";
+  const tubes = [];
+  for (let b = 0; b < BINS; b++) {
+    const el = document.createElement("div"); el.className = "bin";
+    el.innerHTML = `<div class="bin-val">0,0 g</div><div class="bin-tube"><div class="bin-fill"></div><div class="bin-mark" style="bottom:${(11 / 17) * 100}%"><span>11</span></div><div class="bin-mark" style="bottom:${(15 / 17) * 100}%"><span>15</span></div></div><div class="bin-name">bakje ${b + 1}</div>`;
+    container.appendChild(el);
+    tubes.push({ val: el.querySelector(".bin-val"), tube: el.querySelector(".bin-tube"), fill: el.querySelector(".bin-fill") });
+  }
+  return tubes;
+}
+const binPanels = [...document.querySelectorAll("[data-bins]")].map(buildBins);
+let comboFlash = 0, lastComboSeen = 0;
+function updateBins() {
+  if (sim.lastCombo !== lastComboSeen) { lastComboSeen = sim.lastCombo; comboFlash = performance.now(); }
+  const flash = performance.now() - comboFlash < 900 ? lastComboSeen : 0;
+  for (const tubes of binPanels) tubes.forEach((t, b) => {
+    const m = sim.bins[b].shown;
+    t.fill.style.height = Math.min(100, (m / 17) * 100) + "%";
+    t.val.textContent = fmt(Math.max(0, m)) + " g";
+    t.tube.classList.toggle("picked", !!(flash & (1 << b)));
+  });
+  const r = sim.results;
+  document.querySelector('[data-stat="trays"]').textContent = r.length;
+  document.querySelector('[data-stat="mean"]').textContent = r.length ? fmt(r.reduce((a, b) => a + b, 0) / r.length) + " g" : "-";
+  document.querySelector('[data-stat="ok"]').textContent = r.length ? Math.round((100 * r.filter((m) => m >= 11 && m <= 15).length) / r.length) + "%" : "-";
+  document.querySelector('[data-stat="recirc"]').textContent = fmt(sim.recirc, 0) + " g";
+}
+
+function prepCanvas(cv) {
+  const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight || +cv.getAttribute("height");
+  if (!w || !h) return { ctx: cv.getContext("2d"), w: 0, h: 0 };
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  ctx.font = "11px Helvetica Neue, Arial, sans-serif"; return { ctx, w, h };
+}
+document.querySelectorAll("canvas.chart:not(.grow)").forEach((c) => (c.style.height = c.getAttribute("height") + "px"));
+
+function drawShares() {
+  const cv = document.querySelector('[data-chart="shares"]'); const { ctx, w, h } = prepCanvas(cv);
+  const keys = Object.keys(VARIANTS), padL = 30, padB = 20, gw = (w - padL) / BINS;
+  const max = Math.max(0.5, ...keys.flatMap((k) => shares[k]));
+  ctx.strokeStyle = "rgba(35,31,32,.12)"; ctx.fillStyle = "#6b6560";
+  for (let p = 0; p <= max + 1e-6; p += 0.25) { const y = h - padB - (p / max) * (h - padB - 8); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w, y); ctx.stroke(); ctx.fillText(Math.round(p * 100) + "%", 0, y + 4); }
+  for (let b = 0; b < BINS; b++) {
+    const x0 = padL + b * gw + 4, bw = (gw - 8) / keys.length;
+    keys.forEach((k, n) => {
+      const bh = (shares[k][b] / max) * (h - padB - 8);
+      ctx.globalAlpha = k === variant ? 1 : 0.35; ctx.fillStyle = VARIANTS[k].color;
+      ctx.fillRect(x0 + n * bw, h - padB - bh, bw - 1.5, bh);
+    });
+    ctx.globalAlpha = 1; ctx.fillStyle = "#6b6560"; ctx.textAlign = "center"; ctx.fillText(b + 1, x0 + (gw - 8) / 2, h - 5); ctx.textAlign = "left";
+  }
+}
+const BIN_COLORS = ["#244230", "#46597f", "#7fae47", "#fc9947", "#9b4b3e", "#b58b3c"];
+function drawSeries() {
+  const cv = document.querySelector('[data-chart="series"]'); const { ctx, w, h } = prepCanvas(cv);
+  const s = sim.series, padL = 42, padB = 22;
+  if (s.length < 2) { ctx.fillStyle = "#6b6560"; ctx.fillText("Meting start...", padL, 20); return; }
+  const t0 = s[0].t, t1 = s[s.length - 1].t, maxV = Math.max(10, ...s[s.length - 1].v.map((x, b) => x - s[0].v[b]));
+  const X = (t) => padL + ((t - t0) / Math.max(1, t1 - t0)) * (w - padL - 8), Y = (m) => h - padB - (m / maxV) * (h - padB - 10);
+  ctx.strokeStyle = "rgba(35,31,32,.12)"; ctx.fillStyle = "#6b6560";
+  const step = maxV > 400 ? 200 : maxV > 150 ? 50 : maxV > 60 ? 20 : 10;
+  for (let m = 0; m <= maxV; m += step) { ctx.beginPath(); ctx.moveTo(padL, Y(m)); ctx.lineTo(w, Y(m)); ctx.stroke(); ctx.fillText(m + " g", 0, Y(m) + 4); }
+  ctx.fillText(Math.round(t1 - t0) + " s", w - 34, h - 5);
+  ctx.lineWidth = 2.2;
+  for (let b = 0; b < BINS; b++) {
+    ctx.strokeStyle = BIN_COLORS[b]; ctx.beginPath();
+    s.forEach((p, n) => { const x = X(p.t), y = Y(p.v[b] - s[0].v[b]); n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+  }
+  ctx.lineWidth = 1;
+}
+document.querySelector("[data-bin-key]").innerHTML = BIN_COLORS.map((c, b) => `<span><i style="background:${c}"></i>bakje ${b + 1}</span>`).join("");
+
+function drawCombos() {
+  const cv = document.querySelector('[data-chart="combos"]'); const { ctx, w, h } = prepCanvas(cv);
+  const m = sim.bins.map((b) => b.mass), combos = [];
+  for (let a = 0; a < BINS; a++) for (let b = a + 1; b < BINS; b++) { combos.push([m[a] + m[b], [a, b]]); for (let c = b + 1; c < BINS; c++) combos.push([m[a] + m[b] + m[c], [a, b, c]]); }
+  const maxG = 30, padL = 10, X = (g) => padL + (Math.min(g, maxG) / maxG) * (w - padL * 2), axisY = h - 26;
+  ctx.fillStyle = "rgba(127,174,71,.18)"; ctx.fillRect(X(11), 8, X(15) - X(11), axisY - 8);
+  ctx.strokeStyle = "#6b6560"; ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padL, axisY); ctx.stroke();
+  ctx.fillStyle = "#6b6560"; ctx.textAlign = "center";
+  for (let g = 0; g <= maxG; g += 5) { ctx.fillText(g + " g", X(g), h - 8); ctx.beginPath(); ctx.moveTo(X(g), axisY); ctx.lineTo(X(g), axisY + 4); ctx.stroke(); }
+  ctx.fillStyle = "#2f5b47"; ctx.fillText("venster 11 tot 15 g", (X(11) + X(15)) / 2, 22); ctx.textAlign = "left";
+  let best = null;
+  for (const c of combos) if (c[0] >= 11 && c[0] <= 15 && (!best || c[0] < best[0])) best = c;
+  const bucket = {};
+  combos.sort((a, b) => a[0] - b[0]).forEach((c) => {
+    const key = Math.round(X(c[0]) / 9); bucket[key] = (bucket[key] || 0) + 1;
+    const y = axisY - 10 - (bucket[key] - 1) * 12, inRange = c[0] >= 11 && c[0] <= 15;
+    ctx.beginPath(); ctx.arc(X(c[0]), Math.max(12, y), c === best ? 6.5 : 4.5, 0, 6.2832);
+    ctx.fillStyle = c === best ? "#fc9947" : inRange ? "#2f5b47" : "rgba(35,31,32,.28)"; ctx.fill();
+  });
+  const el = document.querySelector("[data-combo-best]");
+  const inRange = combos.filter((c) => c[0] >= 11 && c[0] <= 15).length;
+  el.innerHTML = best
+    ? `Bakje ${best[1].map((b) => b + 1).join(" + ")} = ${fmt(best[0])} g<small>${inRange} van de 35 combinaties passen, deze geeft het minste weg</small>`
+    : `Nog geen passende combinatie<small>De bakjes vullen verder tot er een combinatie tussen 11 en 15 gram is</small>`;
+}
+
+// variant buttons
+const vBtns = document.querySelector("[data-variant-btns]");
+vBtns.innerHTML = Object.entries(VARIANTS).map(([k, v]) => `<button class="chip-btn" data-variant="${k}">${v.name}</button>`).join("");
+document.querySelector("[data-variant-key]").innerHTML = Object.values(VARIANTS).map((v) => `<span><i style="background:${v.color}"></i>${v.name}</span>`).join("");
+function setVariant(k) {
+  variant = k; sim.setRamp(ramps[k]); updateRampMesh(ramps[k]);
+  vBtns.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.variant === k));
+  document.querySelector("[data-variant-desc]").textContent = VARIANTS[k].desc;
+  drawShares();
+}
+vBtns.addEventListener("click", (e) => { const b = e.target.closest("[data-variant]"); if (b) setVariant(b.dataset.variant); });
+setVariant("erosie");
+
+// speed and labels
+let speed = 1;
+document.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => {
+  speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b));
+}));
+document.querySelector("[data-labels]").addEventListener("click", (e) => {
+  labelsOn = !labelsOn; e.target.textContent = labelsOn ? "Labels uit" : "Labels aan";
+  partLabels.forEach((o) => (o.visible = labelsOn && currentView === "machine"));
+});
+
+// erosion controls
+const erodeRange = document.querySelector("[data-erode-range]"), erodeCount = document.querySelector("[data-erode-count]");
+let erodeTarget = +erodeRange.value, erodePlaying = false, erodeTick = 0;
+const showErodeCount = () => (erodeCount.textContent = erosionState.done.toLocaleString("nl-NL"));
+showErodeCount();
+function applyErosion(final) {
+  erosionRelief(ramps.erosie.relief); deriveRamp(ramps.erosie);
+  if (variant !== "erosie") setVariant("erosie"); else updateRampMesh(ramps.erosie);
+  showErodeCount();
+  if (final) { precompute("erosie"); drawShares(); }
+}
+erodeRange.addEventListener("input", () => (erodeCount.textContent = (+erodeRange.value).toLocaleString("nl-NL")));
+erodeRange.addEventListener("change", () => { erodePlaying = false; erodeTarget = +erodeRange.value; erosionReset(); erode(erodeTarget); applyErosion(true); });
+document.querySelector("[data-erode-play]").addEventListener("click", () => { erodeTarget = +erodeRange.value || 30; erosionReset(); erodePlaying = true; applyErosion(false); });
+
+// ---------- slides ----------
+const slides = [...document.querySelectorAll(".slide")];
+const dots = document.querySelector("[data-dots]");
+dots.innerHTML = slides.map((s, n) => `<button aria-label="${s.dataset.title}" title="${s.dataset.title}" data-go="${n}"></button>`).join("");
+let current = -1;
+function go(n) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (n === current) return;
+  current = n;
+  slides.forEach((s, i) => s.classList.toggle("active", i === n));
+  dots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === n));
+  document.querySelector("[data-count]").textContent = `${n + 1} / ${slides.length}`;
+  history.replaceState(null, "", "#" + (n + 1));
+  const stage = slides[n].querySelector(".stage");
+  if (stage?.dataset.view === "ramp" && variant !== "erosie") setVariant("erosie");
+  attachStage(stage);
+  if (slides[n].querySelector('[data-chart="shares"]')) drawShares();
+}
+dots.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
+document.querySelector("[data-prev]").addEventListener("click", () => go(current - 1));
+document.querySelector("[data-next]").addEventListener("click", () => go(current + 1));
+addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select")) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
+  else if (e.key === "Home") go(0);
+  else if (e.key === "End") go(slides.length - 1);
+  else if (e.key.toLowerCase() === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+
+// ---------- loop ----------
+let last = performance.now(), panelTimer = 0, time = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  let rem = dt * speed; while (rem > 1e-6) { const h = Math.min(1 / 60, rem); sim.step(h); rem -= h; }
+  if (erodePlaying && (erodeTick += dt) > 0.08) {
+    erodeTick = 0;
+    erode(1);
+    const done = erosionState.done >= erodeTarget;
+    applyErosion(done); if (done) erodePlaying = false;
+  }
+  panelTimer += dt;
+  if (panelTimer > 0.12) {
+    panelTimer = 0; updateBins();
+    const sl = slides[current];
+    if (sl.querySelector('[data-chart="series"]')) drawSeries();
+    if (sl.querySelector('[data-chart="combos"]')) drawCombos();
+  }
+  if (currentStage) {
+    if (camTween && camTween.t < 1) {
+      camTween.t = Math.min(1, camTween.t + dt / 1.1);
+      const e = 1 - Math.pow(1 - camTween.t, 3);
+      camera.position.lerpVectors(camTween.from.pos, camTween.to.pos, e);
+      controls.target.lerpVectors(camTween.from.target, camTween.to.target, e);
+    }
+    rampGroup.position.y = Math.sin(time * 70) * 0.05;
+    trough.position.z = Math.sin(time * 60) * 0.08;
+    binMeshes.forEach(({ fill, hinge }, b) => {
+      const m = sim.bins[b].shown, hgt = Math.max(0.05, 5.4 * Math.min(1, m / 17));
+      fill.scale.y = hgt; fill.position.y = BIN_BOTTOM + 0.15 + hgt / 2; fill.visible = m > 0.05;
+      hinge.rotation.x = sim.bins[b].flap * 1.1;
+    });
+    tray.position.x = sim.tray.x;
+    const tm = sim.tray.mass; trayFill.visible = tm > 0.1;
+    trayFill.scale.set(3.4, Math.min(2.8, 0.4 + tm * 0.16), 2.3);
+    const res = sim.tray.state === "leaving" ? sim.lastResult : null;
+    trayTagEl.style.display = res ? "" : "none";
+    if (res) { trayTagEl.textContent = fmt(res) + " g"; trayTagEl.classList.toggle("bad", res < 11 || res > 15); }
+    syncParticles();
+    controls.update();
+    renderer.render(scene, camera); labelRenderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__sim = { sim, shares, ramps, erosionState };
+</script>
+</body>
+</html>

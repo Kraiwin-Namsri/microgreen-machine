@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portioneermachine met slurf, cycloon en Murray-verdeling</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #231f20;
+    --muted: #6b6560;
+    --forest: #244230;
+    --leaf: #2f5b47;
+    --sprout: #7fae47;
+    --cream: #f5f4f0;
+    --paper: #fbfaf7;
+    --sand: #eddfca;
+    --clay: #9b4b3e;
+    --orange: #fc9947;
+    --blue: #46597f;
+    --air: #7fa3c9;
+    --line: rgba(35, 31, 32, .14);
+  }
+  html { background: var(--cream); }
+  body { margin: 0; color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.45; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(18px, 3.5vw, 56px); }
+  section.block { padding: clamp(40px, 6vh, 72px) 0 0; }
+  section.block:last-of-type { padding-bottom: 80px; }
+  .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; font-weight: 700; color: var(--leaf); }
+  .block-head { display: grid; gap: 8px; margin-bottom: 22px; }
+  .block-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.1; max-width: 32ch; }
+  .block-head .lede { color: var(--muted); font-size: 1.02rem; max-width: 78ch; }
+
+  /* hero */
+  .hero { padding: clamp(36px, 7vh, 80px) 0 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+  .hero h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.02; margin-top: 10px; }
+  .hero .lede { margin-top: 16px; color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chain span { background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: .86rem; white-space: nowrap; }
+  .chain span.hot { background: var(--forest); color: white; border-color: var(--forest); }
+  .chain b { color: var(--muted); font-weight: 400; }
+  .source { font-size: .8rem; color: var(--muted); margin-top: 12px; }
+
+  /* 3D machine */
+  .machine { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 380px); gap: clamp(14px, 1.6vw, 22px); }
+  .stage { position: relative; min-width: 0; height: clamp(520px, 74vh, 820px); border-radius: 22px; overflow: hidden; background: #efe9df; border: 1px solid var(--line); }
+  .stage canvas { display: block; }
+  .stage-hint { position: absolute; left: 14px; bottom: 12px; font-size: .74rem; color: var(--muted); background: rgba(251, 250, 247, .88); padding: 5px 10px; border-radius: 99px; pointer-events: none; }
+  .stage-bar { position: absolute; left: 14px; top: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+  .stage-bar > * { pointer-events: auto; }
+  .panel { min-width: 0; height: clamp(520px, 74vh, 820px); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .panel h3 { font-size: 1.1rem; }
+  .panel .note { font-size: .8rem; color: var(--muted); }
+  .grp { display: grid; gap: 8px; }
+  .grp-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn { border: 1px solid var(--line); background: white; border-radius: 99px; padding: 6px 12px; font-size: .82rem; cursor: pointer; transition: background .15s, color .15s, border-color .15s; white-space: nowrap; }
+  .chip-btn:hover { border-color: var(--forest); }
+  .chip-btn.on { background: var(--forest); color: white; border-color: var(--forest); }
+  .chip-btn.primary { background: var(--orange); border-color: var(--orange); color: var(--ink); font-weight: 600; }
+  .slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; font-size: .82rem; }
+  .slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--forest); }
+  .slider output { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .bins { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; align-items: end; }
+  .bin { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .bin-tube { position: relative; width: 100%; height: 86px; background: #f1ece3; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .bins.dense .bin-tube { height: 56px; }
+  .bin-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sprout); }
+  .bin-tube.wait .bin-fill { background: var(--orange); }
+  .bin-tube.dump .bin-fill { background: var(--forest); }
+  .bin-mark { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(35, 31, 32, .45); }
+  .bin-val { font-size: .66rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; min-width: 0; }
+  .stat b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat span { font-size: .7rem; color: var(--muted); }
+  .stat.good b { color: var(--leaf); }
+  .stat.bad b { color: var(--clay); }
+  .suction { height: 8px; border-radius: 99px; background: #eee6da; overflow: hidden; }
+  .suction i { display: block; height: 100%; background: var(--air); transition: width .2s; }
+  .hist svg { width: 100%; height: auto; display: block; }
+  .disclaimer { font-size: .76rem; color: var(--muted); border-left: 3px solid var(--orange); padding-left: 10px; }
+
+  /* 3D labels */
+  .lbl { font-size: 12px; font-weight: 600; background: rgba(251, 250, 247, .94); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px 4px 8px; white-space: nowrap; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(36, 66, 48, .12); }
+  .lbl i { width: 8px; height: 8px; border-radius: 50%; background: var(--sprout); display: inline-block; }
+  .lbl.air i { background: var(--air); }
+  .lbl.q i { background: var(--orange); }
+  .lbl em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .pack-tag { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: white; border: 1px solid var(--line); font-variant-numeric: tabular-nums; transition: opacity .4s; }
+  .pack-tag.ok { color: var(--leaf); }
+  .pack-tag.over { color: white; background: var(--clay); border-color: var(--clay); }
+  .labels-off .lbl { display: none; }
+
+  /* cards */
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; min-width: 0; display: grid; gap: 12px; align-content: start; }
+  .card h3 { font-size: 1.3rem; }
+  .card p, .card li { font-size: .92rem; }
+  .card ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+  .card .sub { font-size: .8rem; color: var(--muted); }
+  .figure { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 10px; min-width: 0; }
+  .figure svg { width: 100%; height: auto; display: block; }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: var(--sand); color: var(--ink); }
+  .pill.open { background: #fde3cc; color: #8a4a12; }
+  .pill.green { background: #e1ecd3; color: var(--leaf); }
+  .procon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .procon h4 { margin: 0 0 6px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .formula { font-family: Georgia, serif; font-size: 1.5rem; text-align: center; padding: 14px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+  .formula small { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+  table.radii { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  table.radii th, table.radii td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  table.radii th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .count-table td:last-child { font-weight: 600; }
+  .fit-yes { color: var(--leaf); }
+  .fit-no { color: var(--clay); }
+
+  .cyc-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
+  .callouts { display: grid; gap: 10px; }
+  .callout { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .callout .num { width: 28px; height: 28px; border-radius: 50%; background: var(--forest); color: white; display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+  .callout.q .num { background: var(--orange); color: var(--ink); }
+  .callout h4 { margin: 0 0 2px; font-size: .95rem; }
+  .callout p { font-size: .86rem; color: var(--muted); }
+
+  .flow-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow-x: auto; }
+  .flow-wrap .mermaid { display: flex; justify-content: center; }
+  .flow-wrap svg { max-width: 100%; height: auto; }
+
+  .q-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .q-card { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+  .q-card h4 { margin: 0 0 4px; font-size: .95rem; }
+  .q-card p { font-size: .86rem; color: var(--muted); }
+
+  @media (max-width: 1100px) {
+    .hero, .machine, .cyc-grid, .grid2 { grid-template-columns: minmax(0, 1fr); }
+    .grid3, .q-list { grid-template-columns: minmax(0, 1fr); }
+    .panel { height: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Growy portioneermachine - brainstorm 30 september</div>
+      <h1>Slurf, cycloon en Murray-verdeling</h1>
+      <p class="lede">Een hele krat microgreens gaat in één keer naar gevulde bakjes, zonder het product te grijpen. De cycloon scheidt het product van de zuiglucht, een vertakte verdeelbak verdeelt het gelijk over de weegbakjes, en de vorm van de machine (achthoek of vierkant) is nog open.</p>
+    </div>
+    <div>
+      <div class="chain">
+        <span>Krat</span><b>&rarr;</b><span>Slurf</span><b>&rarr;</b><span class="hot">Cycloon</span><b>&rarr;</b><span class="hot">Verdeelbak</span><b>&rarr;</b><span>Weegbakjes</span><b>&rarr;</b><span>Verpakkingsbakjes</span>
+      </div>
+      <p class="source">Bron: Notion, "Brainstormsessie 30 september: protype, post meeting" en "Spec: portioneermachine met slurf, cycloon en Murray-verdeling".</p>
+    </div>
+  </header>
+
+  <!-- ============ 3D ============ -->
+  <section class="block" id="machine">
+    <div class="block-head">
+      <div class="eyebrow">De machine in 3D</div>
+      <h2>Wissel tussen achthoek en vierkant en kijk wat er met de bakjes gebeurt</h2>
+      <p class="lede">Groene kluitjes worden opgezogen, draaien rond in de cycloon en vallen door de Murray-boom naar een weegbakje. Zodra een weegbakje 11 gram haalt, gaat het klepje open. De weegcellen sturen de zuigkracht van de slurf terug.</p>
+    </div>
+    <div class="machine">
+      <div class="stage" id="stage">
+        <div class="stage-bar">
+          <button class="chip-btn on" data-layout="oct-direct">Achthoek, bakje per weegbakje</button>
+          <button class="chip-btn" data-layout="oct-combine">Achthoek, centrale trechter</button>
+          <button class="chip-btn" data-layout="sq-2x4">Vierkant 2x4</button>
+          <button class="chip-btn" data-layout="sq-4x4">Vierkant 4x4</button>
+        </div>
+        <div class="stage-hint">Slepen om te draaien, scrollen om te zoomen</div>
+      </div>
+      <aside class="panel">
+        <div class="grp">
+          <div class="ctrl-row">
+            <button class="chip-btn primary" id="play">Pauze</button>
+            <button class="chip-btn" id="reset">Opnieuw</button>
+            <button class="chip-btn" id="labels">Labels uit</button>
+          </div>
+          <div class="ctrl-row" id="speed">
+            <button class="chip-btn on" data-speed="1">1x</button>
+            <button class="chip-btn" data-speed="3">3x</button>
+            <button class="chip-btn" data-speed="8">8x</button>
+          </div>
+        </div>
+        <div class="grp">
+          <label class="slider">Typische kluitgrootte na cycloon <output id="clumpOut"></output>
+            <input type="range" id="clump" min="0.2" max="3" step="0.1" value="0.8"></label>
+          <label class="slider">Wisseltijd operator per bakje <output id="swapOut"></output>
+            <input type="range" id="swap" min="0.5" max="8" step="0.5" value="2"></label>
+        </div>
+        <div class="grp">
+          <div class="grp-label">Weegbakjes (live)</div>
+          <div class="bins" id="bins"></div>
+          <div class="note" id="binNote"></div>
+        </div>
+        <div class="grp">
+          <div class="grp-label">Zuigkracht slurf <span id="suctionTxt"></span></div>
+          <div class="suction"><i id="suctionBar" style="width:100%"></i></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sFilled">0</b><span>bakjes gevuld</span></div>
+          <div class="stat" id="sOkBox"><b id="sOk">-</b><span>goedgekeurd (11 tot 15 g)</span></div>
+          <div class="stat"><b id="sAvg">-</b><span>gemiddeld gewicht</span></div>
+          <div class="stat"><b id="sSpread">-</b><span>spreiding tussen weegbakjes</span></div>
+        </div>
+        <div class="grp hist">
+          <div class="grp-label">Gewicht per verpakkingsbakje</div>
+          <svg id="hist" viewBox="0 0 320 120"></svg>
+        </div>
+        <p class="disclaimer">Illustratieve simulatie. Kluitgewichten, debiet en de kleine afwijking per vertakking zijn aannames, geen meetdata. Uitstekende takjes en beschadiging worden niet gesimuleerd.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ keten ============ -->
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">De keten</div>
+      <h2>Product en lucht gaan in de cycloon uit elkaar</h2>
+      <p class="lede">De slurf krijgt geen eigen sensor. De weegcellen bepalen hoe hard hij zuigt: raken de weegbakjes vol, dan zuigt hij minder of stopt hij.</p>
+    </div>
+    <div class="flow-wrap">
+      <pre class="mermaid">
+flowchart LR
+  K["Krat met losse,<br/>geoogste microgreens"] --> S["Slurf<br/>zuigt en beweegt<br/>over de krat"]
+  S -->|"product + lucht"| C["Cycloon<br/>scheidt product en lucht,<br/>trekt kluitjes los?"]
+  C -->|"lucht, warmte"| F["Luchtuitlaat<br/>met filter"]
+  C -->|"product"| V["Verdeelbak<br/>Murray-vertakking<br/>2, 4, 8 of 16 uitgangen"]
+  V --> W["Weegbakjes<br/>weegcel + klepje"]
+  W -->|"11 tot 15 g"| P["Verpakkingsbakjes"]
+  W -.->|"terugkoppeling:<br/>minder zuigen of stoppen"| S
+  classDef hot fill:#244230,color:#fff,stroke:#244230;
+  classDef air fill:#e6eef7,stroke:#7fa3c9,color:#231f20;
+  class C,V hot;
+  class F air;
+      </pre>
+    </div>
+  </section>
+
+  <!-- ============ cycloon ============ -->
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Cycloon (vortexfilter)</div>
+      <h2>Vier zorgen uit de brainstorm komen samen in de cycloon</h2>
+      <p class="lede">De brainstorm noemde voor de slurf: hitte van de zuigende lucht, plakken aan de binnenkant, product dat in het filter blijft hangen en lucht die weg moet kunnen. Een cycloon pakt de laatste twee direct aan, omdat het product het filter niet meer bereikt.</p>
+    </div>
+    <div class="cyc-grid">
+      <div class="figure">
+        <svg viewBox="0 0 560 640" id="cycSvg" aria-label="Doorsnede van de cycloon">
+          <defs>
+            <marker id="arG" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e8f33"/></marker>
+            <marker id="arB" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7fa3c9"/></marker>
+            <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#e9efe9"/><stop offset=".5" stop-color="#fbfdfb"/><stop offset="1" stop-color="#e4ebe4"/></linearGradient>
+          </defs>
+          <!-- air outlet -->
+          <path d="M250 150 V60 Q250 40 270 40 H420" fill="none" stroke="#b7c7d8" stroke-width="44" stroke-linejoin="round"/>
+          <rect x="420" y="14" width="56" height="52" rx="6" fill="#dfe7ef" stroke="#7fa3c9" stroke-width="2"/>
+          <path d="M428 22 v36 M436 22 v36 M444 22 v36 M452 22 v36 M460 22 v36 M468 22 v36" stroke="#7fa3c9" stroke-width="1.5"/>
+          <circle cx="508" cy="40" r="22" fill="#fff" stroke="#46597f" stroke-width="2"/>
+          <path d="M508 40 l12 -8 M508 40 l-4 14 M508 40 l-10 -8" stroke="#46597f" stroke-width="3" stroke-linecap="round"/>
+          <!-- body -->
+          <path d="M160 150 H380 V300 L300 520 H240 L160 300 Z" fill="url(#glass)" stroke="#244230" stroke-width="3"/>
+          <!-- vortex finder -->
+          <rect x="228" y="130" width="44" height="120" fill="#fbfdfb" stroke="#244230" stroke-width="2.5"/>
+          <!-- inlet -->
+          <path d="M20 176 H160 M20 216 H160" stroke="#244230" stroke-width="3"/>
+          <rect x="20" y="176" width="140" height="40" fill="#f3f0e7"/>
+          <path d="M20 176 H160 M20 216 H160" stroke="#244230" stroke-width="3"/>
+          <circle cx="58" cy="196" r="6" fill="#7fae47"/><circle cx="92" cy="190" r="4" fill="#7fae47"/><circle cx="118" cy="202" r="7" fill="#5e8f33"/>
+          <!-- outer vortex, product down -->
+          <path d="M170 200 C 250 230, 370 215, 370 240 C 370 265, 190 262, 185 290 C 180 318, 350 310, 345 335 C 340 360, 215 365, 215 390 C 215 415, 320 410, 318 432 C 315 455, 250 460, 262 480" fill="none" stroke="#5e8f33" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arG)"/>
+          <circle cx="300" cy="226" r="5" fill="#7fae47"/><circle cx="210" cy="276" r="6" fill="#5e8f33"/><circle cx="330" cy="330" r="4" fill="#7fae47"/><circle cx="240" cy="400" r="5" fill="#7fae47"/><circle cx="300" cy="442" r="4" fill="#5e8f33"/>
+          <!-- inner vortex, air up -->
+          <path d="M270 470 C 285 440, 245 420, 262 395 C 280 370, 240 350, 256 325 C 272 300, 238 280, 250 255 L 250 140" fill="none" stroke="#7fa3c9" stroke-width="3" stroke-dasharray="4 5" marker-end="url(#arB)"/>
+          <path d="M300 40 H 400" stroke="#7fa3c9" stroke-width="3" stroke-dasharray="4 5" marker-end="url(#arB)"/>
+          <!-- sluice -->
+          <rect x="232" y="520" width="76" height="46" rx="6" fill="#fde3cc" stroke="#c7772a" stroke-width="2"/>
+          <path d="M244 536 L270 546 M296 536 L270 546" stroke="#c7772a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M270 566 V620" stroke="#244230" stroke-width="3" marker-end="url(#arG)"/>
+          <text x="284" y="612" font-size="15" fill="#231f20">naar verdeelbak</text>
+          <!-- numbers -->
+          <g font-family="Helvetica Neue, Arial" font-weight="700" font-size="14" text-anchor="middle">
+            <circle cx="90" cy="150" r="15" fill="#244230"/><text x="90" y="155" fill="#fff">1</text>
+            <circle cx="410" cy="250" r="15" fill="#244230"/><text x="410" y="255" fill="#fff">2</text>
+            <circle cx="392" cy="92" r="15" fill="#244230"/><text x="392" y="97" fill="#fff">3</text>
+            <circle cx="200" cy="96" r="15" fill="#244230"/><text x="200" y="101" fill="#fff">4</text>
+            <circle cx="400" cy="400" r="15" fill="#fc9947"/><text x="400" y="405" fill="#231f20">5</text>
+            <circle cx="350" cy="543" r="15" fill="#fc9947"/><text x="350" y="548" fill="#231f20">6</text>
+          </g>
+          <g font-size="14" fill="#6b6560" font-family="Helvetica Neue, Arial">
+            <text x="20" y="240">van de slurf,</text><text x="20" y="258">tangentieel</text>
+            <text x="480" y="84" text-anchor="middle">filter</text>
+            <text x="508" y="80" text-anchor="middle">fan</text>
+          </g>
+        </svg>
+      </div>
+      <div class="callouts">
+        <div class="callout"><div class="num">1</div><div><h4>Tangentiële inlaat</h4><p>Product en lucht komen langs de wand binnen, zodat een wervel ontstaat. De kluitjes worden tegen de wand geslingerd en spiralen naar beneden.</p></div></div>
+        <div class="callout"><div class="num">2</div><div><h4>Gladde wand tegen plakken</h4><p>Plakken aan de binnenkant was een brainstormzorg. Het product raakt hier de wand, dus het materiaal en de afwerking van de wand tellen mee.</p></div></div>
+        <div class="callout"><div class="num">3</div><div><h4>Filter blijft schoon</h4><p>Kiemgroente die vast blijft zitten in het filter: het filter zit hier alleen in de luchtstroom. Het product komt er niet meer, alleen losse blaadjes en stof.</p></div></div>
+        <div class="callout"><div class="num">4</div><div><h4>Lucht en warmte eruit</h4><p>De lucht draait in een binnenste wervel omhoog door de vortex finder naar buiten. Daarmee verlaat ook de warmte van de zuiglucht het systeem, weg van het product.</p></div></div>
+        <div class="callout q"><div class="num">5</div><div><h4>Ontwarren: te testen</h4><p>Trekt de wervel (of het zuigen zelf) de kluitjes genoeg uit elkaar? Bij direct storten mag het zwaarste kluitje ongeveer 2 gram zijn. Test: kluitjes opvangen en wegen.</p></div></div>
+        <div class="callout q"><div class="num">6</div><div><h4>Uitlaat onder vacuüm: nog niet besproken</h4><p>De onderkant van de cycloon staat onder onderdruk. Het product moet eruit zonder dat er lucht binnenlekt, bijvoorbeeld met een klepsluis of cellenradsluis. Dit staat nog niet in de spec.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Murray ============ -->
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Verdeelbak</div>
+      <h2>Murray-vertakking: gelijk verdelen via gelijke takken</h2>
+      <p class="lede">Bij de wet van Murray is de stroom door een vat evenredig met r³. Symmetrische vertakkingen verdelen dus gelijk. Een binaire boom geeft vanzelf 2, 4, 8 of 16 uitgangen.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="pill green">Biologisch model</span>
+        <div class="formula">r<sub>0</sub>³ = r<sub>1</sub>³ + r<sub>2</sub>³<small>Q ∝ r³, dus bij r<sub>1</sub> = r<sub>2</sub> gaat de stroom 50/50</small></div>
+        <p>Murray minimaliseert pompenergie plus de energie om het bloedvolume in stand te houden. Voor een symmetrische splitsing geldt r<sub>kind</sub> = r<sub>ouder</sub> / ∛2.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Voorbeeld met r<sub>0</sub> = 15 mm</span>
+        <table class="radii">
+          <thead><tr><th>Niveau</th><th>Takken</th><th>Straal</th></tr></thead>
+          <tbody id="radiiBody"></tbody>
+        </table>
+        <p class="sub">Maten zijn een rekenvoorbeeld, geen ontwerpkeuze.</p>
+      </div>
+      <div class="card">
+        <span class="pill open">Nog onderzoeken</span>
+        <ul>
+          <li>Murray is afgeleid voor vloeistof (Poiseuille). Microgreens gedragen zich als granulair materiaal, dus hier is het een ontwerpprincipe en geen natuurwet.</li>
+          <li>Transport na de cycloon: trillen lijkt het meest geschikt, maar het team is het nog niet eens.</li>
+          <li>Eventueel vorm genereren met een evolutionair algoritme. Hoe ziet de fitnessfunctie eruit (gelijkheid, geen verstopping, compactheid)?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Achthoek vs vierkant ============ -->
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Vorm van de machine - open vraag</div>
+      <h2>Achthoek of vierkant: de vorm volgt hoe Growy de bakjes aanlevert</h2>
+      <p class="lede">Beide opties blijven open. Bovenaanzichten hieronder: dezelfde Murray-boom, anders uitgerold. De dikte van de lijnen volgt de Murray-stralen.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Achthoek of ring</h3><span class="pill">8 weegbakjes</span></div>
+        <div class="figure"><svg id="topOct" viewBox="-60 -60 120 120"></svg></div>
+        <p class="sub">Radiale boom: 1 &rarr; 2 &rarr; 4 &rarr; 8. Alle takken even lang, dus symmetrie is makkelijk.</p>
+        <div class="procon">
+          <div><h4>Past bij</h4><ul><li>Eén centrale trechter onder de ring, met combineren</li><li>Of een verpakkingsbakje per weegbakje rond de machine</li><li>Combinatieweger (zoals in de spec van 29 september)</li></ul></div>
+          <div><h4>Let op</h4><ul><li>Bakjes rondom zijn lastiger te wisselen dan één tray</li><li>Aantal ligt vast op 8 (of 16 in een grotere ring)</li><li>Centrale trechter vraagt ruimte midden onder de boom</li></ul></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Vierkant grid</h3><span class="pill">2x4 of 4x4</span></div>
+        <div class="figure"><svg id="topSq" viewBox="-60 -60 120 120"></svg></div>
+        <p class="sub">H-boom: elke splitsing halveert het grid. Ook hier zijn beide takken van een splitsing even lang.</p>
+        <div class="procon">
+          <div><h4>Past bij</h4><ul><li>Een tray met verpakkingsbakjes direct onder de weegbakjes</li><li>Direct storten, geen combinatieweger nodig</li><li>Modulair: 2x4 kan groeien naar 4x4</li></ul></div>
+          <div><h4>Let op</h4><ul><li>3x3 past niet in een binaire boom</li><li>Bij 4x4 worden de laatste takken dun (zie tabel)</li><li>Geen combineren, dus kluitgrootte telt zwaarder</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Welke aantallen passen bij een binaire Murray-boom?</h3>
+      <table class="radii count-table">
+        <thead><tr><th>Opstelling</th><th>Weegbakjes</th><th>Vorm</th><th>Binaire boom</th></tr></thead>
+        <tbody>
+          <tr><td>8 in een ring</td><td>8</td><td>Achthoek</td><td class="fit-yes">Past, 3 niveaus</td></tr>
+          <tr><td>2x4</td><td>8</td><td>Vierkant</td><td class="fit-yes">Past, 3 niveaus</td></tr>
+          <tr><td>4x4</td><td>16</td><td>Vierkant</td><td class="fit-yes">Past, 4 niveaus</td></tr>
+          <tr><td>3x3</td><td>9</td><td>Vierkant</td><td class="fit-no">Past niet, vraagt een ongelijke splitsing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Open vragen ============ -->
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Open vragen rond dit concept</div>
+      <h2>Wat de simulatie niet beantwoordt</h2>
+    </div>
+    <div class="q-list">
+      <div class="q-card"><h4>Combineren of direct storten</h4><p>Loggen we het gewicht per weegbakje, dan kan combineren achteraf met dezelfde data worden gesimuleerd.</p></div>
+      <div class="q-card"><h4>Maximale kluitgrootte</h4><p>Van net onder 11 naar hooguit 15 gram: het laatste kluitje plus wat nog valt mag samen ongeveer 4 gram zijn.</p></div>
+      <div class="q-card"><h4>Moment van storten</h4><p>Klepje open, storten, dicht, en het weegbakje buffert de volgende portie? En stopt de slurf als er geen nieuw bakje klaarstaat?</p></div>
+      <div class="q-card"><h4>Beweging van de slurf</h4><p>Muscular hydrostat, slang, of een XY-portaal met zuigslang waarbij het zuigen het biomimicry-element is.</p></div>
+      <div class="q-card"><h4>Volgorde van ontwikkelen</h4><p>De slurf komt als laatste. De prioriteit van cycloon, verdeelbak en weegbakjes moet nog worden besproken.</p></div>
+      <div class="q-card"><h4>Vragen voor Growy</h4><p>Hoe komen de verpakkingsbakjes aan (bepaalt de vorm), hoe groot zijn de kratten, en hoe verstrengeld is het product?</p></div>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: { fontFamily: "Helvetica Neue, Arial, sans-serif", fontSize: "16px", lineColor: "#6b6560", primaryColor: "#ffffff", primaryBorderColor: "#244230", primaryTextColor: "#231f20", edgeLabelBackground: "#fbfaf7" },
+    flowchart: { curve: "basis", nodeSpacing: 34, rankSpacing: 50, padding: 14 },
+  });
+  mermaid.run({ nodes: document.querySelectorAll(".mermaid") });
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+
+const fmt = (x, d = 1) => x.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const MURRAY = Math.cbrt(2);
+
+// ---------- Murray tree layouts (units: cm) ----------
+const ROOT_Y = 47, LEAF_Y = 25, BIN_TOP = 22, BIN_BOT = 14, BIN_W = 7;
+const PACK_Y = 4;
+
+function leavesFor(id) {
+  if (id.startsWith("oct")) {
+    const R = 27;
+    return Array.from({ length: 8 }, (_, k) => {
+      const a = (k + 0.5) * Math.PI / 4;
+      return { x: R * Math.cos(a), z: R * Math.sin(a), a };
+    });
+  }
+  const [rows, cols, pitch] = id === "sq-2x4" ? [2, 4, 14] : [4, 4, 12];
+  const out = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+    out.push({ x: (c - (cols - 1) / 2) * pitch, z: (r - (rows - 1) / 2) * pitch });
+  return out;
+}
+
+// builds a binary tree; node = { pos, level, children, leaf, bias }
+function buildTree(id, rand) {
+  const leaves = leavesFor(id);
+  const depth = Math.log2(leaves.length);
+  const dy = (ROOT_Y - LEAF_Y) / depth;
+  const oct = id.startsWith("oct");
+  const octR = [0, 10, 19, 27];
+  function make(list, level) {
+    let x = 0, z = 0;
+    list.forEach((l) => { x += l.x; z += l.z; });
+    x /= list.length; z /= list.length;
+    if (oct && level > 0) { const a = Math.atan2(z, x); x = octR[level] * Math.cos(a); z = octR[level] * Math.sin(a); }
+    const node = { pos: V(x, ROOT_Y - level * dy, z), level, children: [], leaf: -1, bias: 0.5 + (rand() - 0.5) * 0.06 };
+    if (list.length === 1) { node.leaf = leaves.indexOf(list[0]); return node; }
+    let sorted;
+    if (oct) sorted = list;
+    else {
+      const xs = list.map((l) => l.x), zs = list.map((l) => l.z);
+      const byX = Math.max(...xs) - Math.min(...xs) >= Math.max(...zs) - Math.min(...zs);
+      sorted = [...list].sort((a, b) => byX ? a.x - b.x : a.z - b.z);
+    }
+    const h = sorted.length / 2;
+    node.children = [make(sorted.slice(0, h), level + 1), make(sorted.slice(h), level + 1)];
+    return node;
+  }
+  return { root: make(leaves, 0), leaves, depth };
+}
+
+function edgeCurve(a, b) {
+  const d = (a.y - b.y) * 0.55;
+  return new THREE.CubicBezierCurve3(a.clone(), a.clone().add(V(0, -d, 0)), b.clone().add(V(0, d, 0)), b.clone());
+}
+
+// ---------- seeded random ----------
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let rand = mulberry32(7);
+function gauss() { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+// ---------- top-view SVGs + radii table ----------
+(function staticFigures() {
+  const body = document.getElementById("radiiBody");
+  for (let l = 0; l <= 4; l++) {
+    body.insertAdjacentHTML("beforeend", `<tr><td>${l === 0 ? "Stam" : "Niveau " + l}</td><td>${2 ** l}</td><td>${fmt(15 / MURRAY ** l)} mm</td></tr>`);
+  }
+  function draw(svgId, ids) {
+    const svg = document.getElementById(svgId);
+    let html = "";
+    ids.forEach((id, gi) => {
+      const t = buildTree(id, mulberry32(1));
+      const off = ids.length > 1 ? (gi === 0 ? -1 : 1) : 0;
+      const sx = ids.length > 1 ? 0.95 : 1.45, ox = off * 30 + 1;
+      const P = (p) => [ox + p.x * sx, p.z * sx];
+      if (ids.length > 1) html += `<text x="${ox}" y="-32" text-anchor="middle" font-size="6" fill="#6b6560" font-family="Helvetica Neue, Arial">${id === "sq-2x4" ? "2x4" : "4x4"}</text>`;
+      (function walk(n) {
+        n.children.forEach((c) => {
+          const [x1, y1] = P(n.pos), [x2, y2] = P(c.pos);
+          const w = 3.4 * sx / MURRAY ** c.level;
+          html += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#2f5b47" stroke-width="${w}" stroke-linecap="round" fill="none" opacity=".85"/>`;
+          walk(c);
+        });
+      })(t.root);
+      t.leaves.forEach((l) => {
+        const [x, y] = P(l), s = 7 * sx;
+        html += `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" rx="${s * .18}" fill="#eaf3df" stroke="#7fae47" stroke-width="${0.5 * Math.max(sx, .8)}"/>`;
+      });
+      const [cx, cy] = P({ x: 0, z: 0 });
+      html += `<circle cx="${cx}" cy="${cy}" r="${3.2 * sx}" fill="#244230"/>`;
+    });
+    if (svgId === "topOct") html = `<polygon points="${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `${50 * Math.cos(a)},${50 * Math.sin(a)}`; }).join(" ")}" fill="none" stroke="rgba(35,31,32,.18)" stroke-dasharray="2 2"/>` + html;
+    svg.innerHTML = html;
+  }
+  draw("topOct", ["oct-direct"]);
+  draw("topSq", ["sq-2x4", "sq-4x4"]);
+})();
+
+// ---------- three.js scene ----------
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: "absolute", left: "0", top: "0", pointerEvents: "none" });
+stage.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#efe9df");
+scene.fog = new THREE.Fog("#efe9df", 260, 520);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 900);
+camera.position.set(125, 118, 205);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(-18, 44, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 30; controls.maxDistance = 320;
+
+scene.add(new THREE.HemisphereLight("#fffaf0", "#b8a98f", 1.4));
+const sun = new THREE.DirectionalLight("#fff6e6", 2.2);
+sun.position.set(70, 140, 80); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 400 });
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(320, 64), new THREE.MeshStandardMaterial({ color: "#e7e0d3", roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const M = {
+  steel: new THREE.MeshStandardMaterial({ color: "#b9bcbd", metalness: .6, roughness: .35 }),
+  frame: new THREE.MeshStandardMaterial({ color: "#3a3f3b", metalness: .3, roughness: .6 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: "#eaf2ec", transparent: true, opacity: .32, roughness: .08, metalness: 0, side: THREE.DoubleSide, depthWrite: false }),
+  pipe: new THREE.MeshStandardMaterial({ color: "#e9ede4", transparent: true, opacity: .5, roughness: .3, depthWrite: false }),
+  pipeRing: new THREE.MeshStandardMaterial({ color: "#2f5b47", roughness: .5 }),
+  crate: new THREE.MeshStandardMaterial({ color: "#46597f", roughness: .7 }),
+  green: new THREE.MeshStandardMaterial({ color: "#7fae47", roughness: .85 }),
+  greenDark: new THREE.MeshStandardMaterial({ color: "#5e8f33", roughness: .85 }),
+  slurf: new THREE.MeshStandardMaterial({ color: "#8c8f86", roughness: .55 }),
+  slurfRib: new THREE.MeshStandardMaterial({ color: "#6f7269", roughness: .6 }),
+  air: new THREE.MeshStandardMaterial({ color: "#b7cde3", transparent: true, opacity: .75, roughness: .4, depthWrite: false }),
+  filter: new THREE.MeshStandardMaterial({ color: "#dfe7ef", roughness: .8 }),
+  card: new THREE.MeshStandardMaterial({ color: "#c9a574", roughness: .9 }),
+  cardIn: new THREE.MeshStandardMaterial({ color: "#b48f5c", roughness: .9 }),
+  table: new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: .8 }),
+  sluice: new THREE.MeshStandardMaterial({ color: "#fc9947", roughness: .6 }),
+  flap: new THREE.MeshStandardMaterial({ color: "#244230", roughness: .5, side: THREE.DoubleSide }),
+  loadcell: new THREE.MeshStandardMaterial({ color: "#d3d7da", metalness: .7, roughness: .3 }),
+};
+function mesh(geo, mat, shadow = true) { const m = new THREE.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = true; return m; }
+function label(html, pos, cls = "", parent = scene) {
+  const el = document.createElement("div");
+  el.className = "lbl " + cls; el.innerHTML = html;
+  const o = new CSS2DObject(el); o.position.copy(pos); parent.add(o); return o;
+}
+
+// ---------- static: frame, cyclone, air outlet, crate, portal ----------
+const CY = { x: 0, top: 86, mid: 72, bottom: 54, R: 9, r: 2.2 };
+const INLET_Y = 81, INLET_Z = CY.R - 1.6, INLET_X0 = -26;
+
+(function frame() {
+  const H = 72;
+  [[-34, -34], [34, -34], [-34, 34], [34, 34]].forEach(([x, z]) => {
+    const p = mesh(new THREE.BoxGeometry(1.5, H, 1.5), M.steel); p.position.set(x, H / 2, z); scene.add(p);
+  });
+  [[0, -34, 70, 0], [0, 34, 70, 0], [-34, 0, 70, 1], [34, 0, 70, 1]].forEach(([x, z, len, rot]) => {
+    const b = mesh(new THREE.BoxGeometry(len, 1.3, 1.3), M.steel); b.position.set(x, H - 1, z); if (rot) b.rotation.y = Math.PI / 2; scene.add(b);
+  });
+  // cross beams holding the cyclone
+  [0, 1].forEach((r) => {
+    const b = mesh(new THREE.BoxGeometry(68, 1, 1), M.steel); b.position.set(0, H - 1, 0); b.rotation.y = r ? Math.PI / 4 : -Math.PI / 4; b.scale.x = 1.4; scene.add(b);
+  });
+  const ring = mesh(new THREE.TorusGeometry(CY.R + 0.8, 0.6, 8, 40), M.frame); ring.rotation.x = Math.PI / 2; ring.position.y = H - 1; scene.add(ring);
+})();
+
+(function cyclone() {
+  const body = mesh(new THREE.CylinderGeometry(CY.R, CY.R, CY.top - CY.mid, 48, 1, true), M.glass, false);
+  body.position.set(0, (CY.top + CY.mid) / 2, 0); scene.add(body);
+  const cone = mesh(new THREE.CylinderGeometry(CY.R, CY.r, CY.mid - CY.bottom, 48, 1, true), M.glass, false);
+  cone.position.set(0, (CY.mid + CY.bottom) / 2, 0); scene.add(cone);
+  const lid = mesh(new THREE.RingGeometry(3.2, CY.R, 48), M.glass, false); lid.rotation.x = -Math.PI / 2; lid.position.y = CY.top; scene.add(lid);
+  [CY.top, CY.mid].forEach((y) => { const r = mesh(new THREE.TorusGeometry(CY.R, 0.25, 6, 48), M.pipeRing); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); });
+  // vortex finder + air duct
+  const vf = mesh(new THREE.CylinderGeometry(3.2, 3.2, 20, 32, 1, true), M.glass, false); vf.position.set(0, CY.top + 1, 0); scene.add(vf);
+  const duct = new THREE.CatmullRomCurve3([V(0, CY.top + 10, 0), V(0, CY.top + 16, 0), V(4, CY.top + 19, 0), V(12, CY.top + 19.5, 0), V(26, CY.top + 19.5, 0)]);
+  scene.add(mesh(new THREE.TubeGeometry(duct, 40, 3.2, 20), M.pipe, false));
+  const filter = mesh(new THREE.BoxGeometry(9, 10, 10), M.filter); filter.position.set(30, CY.top + 19.5, 0); scene.add(filter);
+  for (let i = -3; i <= 3; i++) { const f = mesh(new THREE.BoxGeometry(0.3, 9, 9.4), M.frame, false); f.position.set(30 + i * 1.1, CY.top + 19.5, 0); scene.add(f); }
+  const fan = mesh(new THREE.CylinderGeometry(6, 6, 4, 32), M.steel); fan.rotation.z = Math.PI / 2; fan.position.set(37, CY.top + 19.5, 0); scene.add(fan);
+  // inlet (tangential)
+  const inlet = mesh(new THREE.CylinderGeometry(2.4, 2.4, -INLET_X0, 24, 1, true), M.pipe, false);
+  inlet.rotation.z = Math.PI / 2; inlet.position.set(INLET_X0 / 2, INLET_Y, INLET_Z); scene.add(inlet);
+  // sluice under the cone
+  const sl = mesh(new THREE.BoxGeometry(6, 3.2, 6), M.sluice); sl.position.set(0, CY.bottom - 1.8, 0); scene.add(sl);
+  const neck = mesh(new THREE.CylinderGeometry(2.2, 2.2, 3, 20, 1, true), M.pipe, false); neck.position.set(0, CY.bottom - 4.8, 0); scene.add(neck);
+})();
+
+const CRATE = { x0: -104, x1: -58, z0: -17, z1: 17, y: 11 };
+const crateGroup = new THREE.Group(); scene.add(crateGroup);
+(function crate() {
+  const cx = (CRATE.x0 + CRATE.x1) / 2, w = CRATE.x1 - CRATE.x0, d = CRATE.z1 - CRATE.z0;
+  const base = mesh(new THREE.BoxGeometry(w + 2, 1, d + 2), M.crate); base.position.set(cx, 0.5, 0); crateGroup.add(base);
+  [[cx, -d / 2 - 0.5, w + 2, 1], [cx, d / 2 + 0.5, w + 2, 1]].forEach(([x, z, len]) => {
+    const s = mesh(new THREE.BoxGeometry(len, 12, 1), M.crate); s.position.set(x, 6, z); crateGroup.add(s);
+  });
+  [CRATE.x0 - 0.5, CRATE.x1 + 0.5].forEach((x) => { const s = mesh(new THREE.BoxGeometry(1, 12, d), M.crate); s.position.set(x, 6, 0); crateGroup.add(s); });
+  // XY portal for the slurf mouth
+  [CRATE.z0 - 5, CRATE.z1 + 5].forEach((z) => {
+    const rail = mesh(new THREE.BoxGeometry(w + 12, 1.2, 1.2), M.steel); rail.position.set(cx, 40, z); crateGroup.add(rail);
+    [CRATE.x0 - 6, CRATE.x1 + 6].forEach((x) => { const leg = mesh(new THREE.BoxGeometry(1.2, 40, 1.2), M.frame); leg.position.set(x, 20, z); crateGroup.add(leg); });
+  });
+})();
+// sprouts in the crate as instanced blades
+const SPROUTS = 900;
+const sproutGeo = new THREE.ConeGeometry(0.55, 3.2, 5); sproutGeo.translate(0, 1.6, 0);
+const sprouts = new THREE.InstancedMesh(sproutGeo, M.green, SPROUTS); sprouts.castShadow = true;
+const sproutData = [];
+{ const r = mulberry32(3), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < SPROUTS; i++) {
+    const x = CRATE.x0 + 1 + r() * (CRATE.x1 - CRATE.x0 - 2), z = CRATE.z0 + 1 + r() * (CRATE.z1 - CRATE.z0 - 2);
+    sproutData.push({ x, z, alive: true, rx: (r() - .5) * .8, rz: (r() - .5) * .8, s: .8 + r() * .6 });
+  }
+  sprouts.userData.write = () => {
+    sproutData.forEach((s, i) => {
+      e.set(s.rx, 0, s.rz); q.setFromEuler(e);
+      const k = s.alive ? s.s : 0.0001;
+      m4.compose(V(s.x, 1.5 + (s.alive ? 1.5 : 0), s.z), q, V(k, k, k)); sprouts.setMatrixAt(i, m4);
+    });
+    sprouts.instanceMatrix.needsUpdate = true;
+  };
+  sprouts.userData.write();
+}
+scene.add(sprouts);
+const soil = mesh(new THREE.BoxGeometry(CRATE.x1 - CRATE.x0, 2, CRATE.z1 - CRATE.z0), M.greenDark); soil.position.set((CRATE.x0 + CRATE.x1) / 2, 2, 0); scene.add(soil);
+
+// slurf (rebuilt every frame)
+const beam = mesh(new THREE.BoxGeometry(1.4, 1.4, CRATE.z1 - CRATE.z0 + 12), M.steel); beam.position.y = 41; scene.add(beam);
+const carriage = mesh(new THREE.BoxGeometry(5, 3, 5), M.frame); carriage.position.y = 41; scene.add(carriage);
+let slurfMesh = null;
+const RIBS = 26;
+const ribs = new THREE.InstancedMesh(new THREE.TorusGeometry(2.55, 0.35, 6, 20), M.slurfRib, RIBS); ribs.castShadow = true; scene.add(ribs);
+const mouth = mesh(new THREE.CylinderGeometry(2.6, 3.8, 3, 24, 1, true), M.slurf); scene.add(mouth);
+let slurfCurve = null;
+function updateSlurf(p, t) {
+  const sway = Math.sin(t * 1.3) * 3;
+  slurfCurve = new THREE.CatmullRomCurve3([
+    V(p.x, p.y, p.z), V(p.x, p.y + 12, p.z), V(p.x + 2, 41, p.z), V((p.x + INLET_X0) / 2 - 6, 70 + sway, (p.z + INLET_Z) / 2),
+    V(INLET_X0 - 7, INLET_Y + 2, INLET_Z), V(INLET_X0, INLET_Y, INLET_Z),
+  ], false, "centripetal");
+  if (slurfMesh) { slurfMesh.geometry.dispose(); scene.remove(slurfMesh); }
+  slurfMesh = mesh(new THREE.TubeGeometry(slurfCurve, 80, 2.4, 16), M.slurf); scene.add(slurfMesh);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 0, 1);
+  for (let i = 0; i < RIBS; i++) {
+    const u = (i + 0.5) / RIBS, pos = slurfCurve.getPointAt(u), tan = slurfCurve.getTangentAt(u);
+    q.setFromUnitVectors(up, tan); m4.compose(pos, q, V(1, 1, 1)); ribs.setMatrixAt(i, m4);
+  }
+  ribs.instanceMatrix.needsUpdate = true;
+  mouth.position.set(p.x, p.y + 1, p.z);
+  beam.position.x = p.x; carriage.position.set(p.x, 41, p.z);
+}
+
+// static labels
+const staticLabels = [
+  label("<i></i>Krat <em>hele krat, los product</em>", V((CRATE.x0 + CRATE.x1) / 2, 16, CRATE.z1 + 4)),
+  label("<i></i>Slurf <em>hydrostat of XY-portaal?</em>", V(-58, 68, 10), "q"),
+  label("<i></i>Cycloon", V(-14, CY.mid + 4, 0)),
+  label("<i></i>Lucht + warmte eruit <em>filter, fan</em>", V(40, CY.top + 10, 0), "air"),
+  label("<i></i>Sluis onder vacuüm?", V(14, CY.bottom - 2, 0), "q"),
+];
+
+// ---------- dynamic layout: tree, bins, packs ----------
+const layoutGroup = new THREE.Group(); scene.add(layoutGroup);
+let L = null; // current layout state
+
+function buildLayout(id) {
+  layoutGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+  layoutGroup.children.slice().forEach((c) => { layoutGroup.remove(c); });
+  layoutGroup.clear();
+  document.querySelectorAll(".layout-lbl, .pack-tag").forEach((e) => e.remove());
+  const tr = buildTree(id, mulberry32(11));
+  const combine = id === "oct-combine";
+  const n = tr.leaves.length;
+  // pipes
+  const r0 = 3.0;
+  const leafPaths = new Array(n);
+  (function walk(node, pts) {
+    const here = pts.concat([node.pos.clone()]);
+    const rN = r0 / MURRAY ** node.level;
+    layoutGroup.add(mesh(new THREE.SphereGeometry(rN * 1.02, 20, 14), M.pipe, false));
+    layoutGroup.children.at(-1).position.copy(node.pos);
+    if (node.leaf >= 0) {
+      const end = V(node.pos.x, BIN_TOP + 1, node.pos.z);
+      const drop = mesh(new THREE.CylinderGeometry(rN, rN, node.pos.y - end.y, 18, 1, true), M.pipe, false);
+      drop.position.set(end.x, (node.pos.y + end.y) / 2, end.z); layoutGroup.add(drop);
+      leafPaths[node.leaf] = { pts: here.concat([end]) };
+      return;
+    }
+    node.children.forEach((c) => {
+      const curve = edgeCurve(node.pos, c.pos);
+      const rC = r0 / MURRAY ** c.level;
+      layoutGroup.add(mesh(new THREE.TubeGeometry(curve, 36, rC, 16), M.pipe, false));
+      const inner = curve.getPoints(10).slice(1, -1);
+      walk(c, here.concat(inner));
+    });
+  })(tr.root, []);
+  const rootNeck = mesh(new THREE.CylinderGeometry(r0, r0, CY.bottom - 6.3 - ROOT_Y, 20, 1, true), M.pipe, false);
+  rootNeck.position.set(0, (CY.bottom - 6.3 + ROOT_Y) / 2, 0); layoutGroup.add(rootNeck);
+
+  // bin frame
+  if (id.startsWith("oct")) {
+    const t = mesh(new THREE.TorusGeometry(27, 0.7, 6, 8), M.frame); t.rotation.x = Math.PI / 2; t.position.y = BIN_BOT + 2; layoutGroup.add(t);
+  } else {
+    const xs = tr.leaves.map((l) => l.x), zs = tr.leaves.map((l) => l.z);
+    const w = Math.max(...xs) - Math.min(...xs) + BIN_W + 4, d = Math.max(...zs) - Math.min(...zs) + BIN_W + 4;
+    [[0, -d / 2, w, 0], [0, d / 2, w, 0], [-w / 2, 0, d, 1], [w / 2, 0, d, 1]].forEach(([x, z, len, r]) => {
+      const b = mesh(new THREE.BoxGeometry(len, 1.2, 1.2), M.frame); b.position.set(x, BIN_BOT + 2, z); if (r) b.rotation.y = Math.PI / 2; layoutGroup.add(b);
+    });
+  }
+  // table
+  const tableGeo = id.startsWith("oct")
+    ? new THREE.CylinderGeometry(36, 36, PACK_Y, 8)
+    : new THREE.BoxGeometry(id === "sq-2x4" ? 62 : 52, PACK_Y, id === "sq-2x4" ? 34 : 52);
+  const table = mesh(tableGeo, M.table); table.position.y = PACK_Y / 2; if (id.startsWith("oct")) table.rotation.y = Math.PI / 8; layoutGroup.add(table);
+  if (id.startsWith("sq")) {
+    const trayG = new THREE.BoxGeometry(id === "sq-2x4" ? 58 : 50, 0.8, id === "sq-2x4" ? 30 : 50);
+    const tray = mesh(trayG, M.cardIn); tray.position.y = PACK_Y + 0.4; layoutGroup.add(tray);
+  }
+
+  // bins
+  const bins = tr.leaves.map((l, i) => {
+    const g = new THREE.Group(); g.position.set(l.x, 0, l.z); if (l.a !== undefined) g.rotation.y = -l.a;
+    layoutGroup.add(g);
+    const h = BIN_TOP - BIN_BOT;
+    const box = mesh(new THREE.CylinderGeometry(BIN_W / Math.SQRT2, (BIN_W - 1.6) / Math.SQRT2, h, 4, 1, true), M.glass, false);
+    box.rotation.y = Math.PI / 4; box.position.y = BIN_BOT + h / 2; g.add(box);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: "#2f5b47" }));
+    edges.rotation.y = Math.PI / 4; edges.position.copy(box.position); g.add(edges);
+    const fill = mesh(new THREE.BoxGeometry(BIN_W - 1.9, 1, BIN_W - 1.9), M.green); fill.position.y = BIN_BOT + 0.5; fill.scale.y = 0.001; g.add(fill);
+    const hinge = new THREE.Group(); hinge.position.set(-(BIN_W - 1.6) / 2, BIN_BOT, 0); g.add(hinge);
+    const flap = mesh(new THREE.BoxGeometry(BIN_W - 1.6, 0.3, BIN_W - 1.6), M.flap); flap.position.x = (BIN_W - 1.6) / 2; hinge.add(flap);
+    const lc = mesh(new THREE.BoxGeometry(1.4, 1.4, 4.5), M.loadcell); lc.position.set(BIN_W / 2 + 0.6, BIN_BOT + 2, 0); g.add(lc);
+    return { g, fill, hinge, w: 0, recv: 0, dumpT: 0, state: "fill" };
+  });
+
+  // packs
+  const packs = [];
+  function makePack(x, z, big = false) {
+    const g = new THREE.Group(); g.position.set(x, PACK_Y + 0.8, z); layoutGroup.add(g);
+    const pw = big ? 8 : 6.4, pd = big ? 6 : 4.8, ph = 2.6;
+    const bottom = mesh(new THREE.BoxGeometry(pw, 0.3, pd), M.card); bottom.position.y = 0.15; g.add(bottom);
+    [[0, pd / 2, pw, 0.3], [0, -pd / 2, pw, 0.3]].forEach(([px, pz, w]) => { const s = mesh(new THREE.BoxGeometry(w, ph, 0.3), M.card); s.position.set(px, ph / 2, pz); g.add(s); });
+    [pw / 2, -pw / 2].forEach((px) => { const s = mesh(new THREE.BoxGeometry(0.3, ph, pd), M.card); s.position.set(px, ph / 2, 0); g.add(s); });
+    const content = mesh(new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.green); content.scale.set(pw / 2 - .3, .001, pd / 2 - .3); content.position.y = .3; g.add(content);
+    const el = document.createElement("div"); el.className = "pack-tag"; el.style.opacity = 0;
+    const tag = new CSS2DObject(el); tag.position.set(0, -2.6, big ? 7 : 0); g.add(tag);
+    const p = { g, content, el, w: 0, state: "empty", t: 0, h: ph };
+    packs.push(p); return p;
+  }
+  let funnel = null;
+  if (combine) {
+    makePack(0, 0, true);
+    funnel = mesh(new THREE.CylinderGeometry(9, 2.2, 5, 24, 1, true), M.glass, false); funnel.position.y = 10.5; layoutGroup.add(funnel);
+    tr.leaves.forEach((l) => {
+      const c = new THREE.LineCurve3(V(l.x, BIN_BOT - 0.5, l.z), V(l.x * 0.3, 12.5, l.z * 0.3));
+      layoutGroup.add(mesh(new THREE.TubeGeometry(c, 4, 1.8, 12, false), M.pipe, false));
+    });
+  } else tr.leaves.forEach((l) => makePack(l.x, l.z));
+
+  // particle paths: cyclone prefix + tree
+  const prefix = [];
+  prefix.push(V(INLET_X0, INLET_Y, INLET_Z), V(-3, INLET_Y, INLET_Z));
+  const turns = 2.6, steps = 90;
+  for (let s = 0; s <= steps; s++) {
+    const u = s / steps, y = INLET_Y - u * (INLET_Y - CY.bottom - 0.5);
+    const rr = (y > CY.mid ? CY.R : CY.r + (CY.R - CY.r) * (y - CY.bottom) / (CY.mid - CY.bottom)) - 1.4;
+    const a = Math.PI / 2 - u * turns * Math.PI * 2;
+    prefix.push(V(Math.max(rr, 0.2) * Math.cos(a), y, Math.max(rr, 0.2) * Math.sin(a)));
+  }
+  prefix.push(V(0, CY.bottom - 2, 0), V(0, ROOT_Y + 1, 0));
+  const paths = leafPaths.map((lp) => polyline(prefix.concat(lp.pts)));
+  const dumpPaths = tr.leaves.map((l) => combine
+    ? polyline([V(l.x, BIN_BOT, l.z), V(l.x * 0.3, 12.5, l.z * 0.3), V(0, 8, 0), V(0, PACK_Y + 1.5, 0)])
+    : polyline([V(l.x, BIN_BOT, l.z), V(l.x, PACK_Y + 1.5, l.z)]));
+
+  const lbls = [
+    label("<i></i>Verdeelbak <em>Murray-boom, " + n + " uitgangen</em>", V(combine || id.startsWith("oct") ? -24 : -34, 42, 16)),
+    label("<i></i>Weegbakjes <em>weegcel + klepje</em>", V(tr.leaves[0].x, BIN_TOP + 3, tr.leaves[0].z + (id.startsWith("oct") ? 0 : -8))),
+    label(combine ? "<i></i>Centrale trechter <em>combineren</em>" : "<i></i>Verpakkingsbakjes", combine ? V(0, 13, 20) : V(0, PACK_Y + 2, id === "sq-4x4" ? 30 : id === "sq-2x4" ? 20 : 38)),
+  ];
+  lbls.forEach((l) => { layoutGroup.add(l); l.element.classList.add("layout-lbl"); });
+  layoutGroup.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
+
+  L = { id, tree: tr, bins, packs, paths, dumpPaths, combine, n };
+  buildBinMeters();
+}
+
+function polyline(pts) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  return { pts, cum, len: cum.at(-1) };
+}
+function along(pl, d, out) {
+  d = clamp(d, 0, pl.len);
+  let lo = 0, hi = pl.cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pl.cum[m] <= d) lo = m; else hi = m; }
+  const seg = pl.cum[hi] - pl.cum[lo] || 1;
+  return out.copy(pl.pts[lo]).lerp(pl.pts[hi], (d - pl.cum[lo]) / seg);
+}
+
+// ---------- particles ----------
+const MAXP = 700;
+const pGeo = new THREE.IcosahedronGeometry(1, 1);
+const pMesh = new THREE.InstancedMesh(pGeo, M.green, MAXP); pMesh.castShadow = true; pMesh.frustumCulled = false; scene.add(pMesh);
+const aMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.45, 8, 6), M.air, 260); aMesh.frustumCulled = false; scene.add(aMesh);
+let parts = [], airs = [];
+const airPath = polyline([V(0, CY.bottom + 4, 0), V(0, CY.top - 2, 0), V(0, CY.top + 15, 0), V(4, CY.top + 19, 0), V(12, CY.top + 19.5, 0), V(46, CY.top + 19.5, 0), V(60, CY.top + 22, 0)]);
+
+// ---------- simulation ----------
+const S = { t: 0, clumpMed: 0.8, swap: 2, suction: 1, cratePos: 0, packsDone: [], emitAcc: 0, running: true, speed: 1, heaviest: 0 };
+const RATE = 5.5; // grams/s at full suction (illustrative)
+const SLURF_T = 0.8, SPEED = 55;
+
+function resetSim() {
+  rand = mulberry32(7);
+  parts = []; airs = [];
+  S.t = 0; S.packsDone = []; S.emitAcc = 0; S.cratePos = 0; S.heaviest = 0;
+  sproutData.forEach((s) => (s.alive = true)); sprouts.userData.write();
+  if (L) buildLayout(L.id);
+}
+
+function mouthPos(u) {
+  // boustrophedon over the crate
+  const rows = 5, w = CRATE.x1 - CRATE.x0 - 8, d = CRATE.z1 - CRATE.z0 - 8;
+  const total = rows * w + (rows - 1) * (d / (rows - 1));
+  let s = (u % 1) * total, row = 0;
+  while (row < rows) {
+    if (s <= w) { const x = row % 2 ? CRATE.x1 - 4 - s : CRATE.x0 + 4 + s; return V(x, CRATE.y, CRATE.z0 + 4 + row * d / (rows - 1)); }
+    s -= w;
+    const step = d / (rows - 1);
+    if (s <= step) { const x = row % 2 ? CRATE.x0 + 4 : CRATE.x1 - 4; return V(x, CRATE.y, CRATE.z0 + 4 + row * step + s); }
+    s -= step; row++;
+  }
+  return V(CRATE.x0 + 4, CRATE.y, CRATE.z0 + 4);
+}
+
+function pickLeaf() {
+  let n = L.tree.root;
+  while (n.leaf < 0) n = rand() < n.bias ? n.children[0] : n.children[1];
+  return n.leaf;
+}
+function clumpMass() {
+  const m = S.clumpMed * Math.exp(0.55 * gauss());
+  return clamp(m, 0.05, 7);
+}
+
+function computeSuction() {
+  if (L.combine) {
+    // the tree cannot skip a full bucket, so throttle on the total in the buckets
+    const total = L.bins.reduce((a, b) => a + b.w, 0);
+    const room = L.packs[0].state === "empty" ? 40 : 28;
+    return clamp((room - total) / 10, 0, 1);
+  }
+  let worst = 0;
+  L.bins.forEach((b, i) => { if (b.w >= 11 && L.packs[i].state !== "empty") worst = Math.max(worst, b.w); });
+  if (!worst) return 1;
+  return clamp((14 - worst) / 3, 0, 1);
+}
+
+function recordPack(w) {
+  S.packsDone.push(w);
+}
+
+function startDump(i, pack) {
+  const b = L.bins[i];
+  b.state = "dump"; b.dumpT = 0; b.dumpW = b.w;
+  pack.pending = (pack.pending || 0) + b.w;
+  pack.state = "filling"; pack.t = 0;
+  const k = Math.min(10, Math.ceil(b.w / 1.3));
+  for (let j = 0; j < k; j++) parts.push({ dump: true, bin: i, d: -j * 1.2, m: b.w / k, path: L.dumpPaths[i] });
+}
+
+function step(dt) {
+  S.t += dt;
+  // emission
+  S.suction += (computeSuction() - S.suction) * Math.min(1, dt * 4);
+  const u = S.cratePos;
+  S.cratePos += dt * 0.012 * S.suction;
+  S.emitAcc += RATE * S.suction * dt;
+  while (S.emitAcc > 0) {
+    const m = clumpMass();
+    S.emitAcc -= m;
+        if (parts.length < MAXP) parts.push({ d: 0, s: 0, m, leaf: pickLeaf(), path: null });
+  }
+  if (Math.floor(S.cratePos) > Math.floor(u)) { sproutData.forEach((s) => (s.alive = true)); sprouts.userData.write(); } // next crate
+  // remove sprouts near the mouth
+  const mp = mouthPos(S.cratePos);
+  let changed = false;
+  sproutData.forEach((s) => { if (s.alive && Math.hypot(s.x - mp.x, s.z - mp.z) < 4.2 * Math.sqrt(S.suction + .05)) { s.alive = false; changed = true; } });
+  if (changed) sprouts.userData.write();
+  // air
+  const airRate = 30 * S.suction;
+  if (rand() < airRate * dt) airs.push({ d: 0, o: V(gauss() * .8, 0, gauss() * .8) });
+
+  // move particles
+  const alive = [];
+  for (const p of parts) {
+    if (p.dump) {
+      p.d += dt * 38;
+      if (p.d >= p.path.len) continue;
+      alive.push(p); continue;
+    }
+    if (p.s < SLURF_T) { p.s += dt; alive.push(p); continue; }
+    p.path = L.paths[p.leaf];
+    p.d += dt * SPEED;
+    if (p.d >= p.path.len) {
+      const b = L.bins[p.leaf];
+      b.w += p.m; b.recv += p.m; S.heaviest = Math.max(S.heaviest, p.m);
+      continue;
+    }
+    alive.push(p);
+  }
+  parts = alive;
+  airs = airs.filter((a) => (a.d += dt * 60) < airPath.len);
+
+  // bins and packs
+  if (L.combine) {
+    const pack = L.packs[0];
+    L.bins.forEach((b) => { if (b.state === "dump") { b.dumpT += dt; if (b.dumpT > 0.7) { b.state = "fill"; } } });
+    if (pack.state === "empty") {
+      const cand = L.bins.map((b, i) => ({ i, w: b.w })).filter((c) => c.w > 0.3 && L.bins[c.i].state === "fill");
+      let best = null;
+      for (let mask = 1; mask < 1 << cand.length; mask++) {
+        let sum = 0;
+        for (let j = 0; j < cand.length; j++) if (mask & (1 << j)) sum += cand[j].w;
+        if (sum >= 11 && sum <= 15 && (!best || sum < best.sum)) best = { mask, sum };
+      }
+      const heavy = cand.findIndex((c) => c.w > 15);
+      if (!best && heavy >= 0) best = { mask: 1 << heavy, sum: cand[heavy].w }; // a single bucket already too heavy: reject it
+      if (best) {
+        pack.w = 0;
+        cand.forEach((c, j) => { if (best.mask & (1 << j)) { startDump(c.i, pack); L.bins[c.i].w = 0; } });
+      }
+    }
+  } else {
+    L.bins.forEach((b, i) => {
+      const pack = L.packs[i];
+      if (b.state === "dump") { b.dumpT += dt; if (b.dumpT > 0.7) b.state = "fill"; return; }
+      if (b.w >= 11 && pack.state === "empty") { pack.w = 0; startDump(i, pack); b.w = 0; }
+    });
+  }
+  L.packs.forEach((p) => {
+    if (p.state === "filling") {
+      p.t += dt;
+      if (p.t > 1.1) { p.state = "full"; p.t = 0; p.w = p.pending; p.pending = 0; recordPack(p.w); showTag(p); }
+    } else if (p.state === "full") {
+      p.t += dt;
+      if (p.t > S.swap) { p.state = "empty"; p.t = 0; p.w = 0; p.el.style.opacity = 0; }
+    }
+  });
+}
+
+function showTag(p) {
+  p.el.textContent = fmt(p.w) + " g";
+  p.el.className = "pack-tag " + (p.w >= 11 && p.w <= 15 ? "ok" : "over");
+  p.el.style.opacity = 1;
+}
+
+// ---------- render sync ----------
+const tmp = V(0, 0, 0), m4 = new THREE.Matrix4(), qI = new THREE.Quaternion();
+function syncVisuals(time) {
+  const mp = mouthPos(S.cratePos);
+  updateSlurf(mp, time);
+  let k = 0;
+  for (const p of parts) {
+    if (p.dump) { if (p.d < 0) continue; along(p.path, p.d, tmp); }
+    else if (p.s < SLURF_T) tmp.copy(slurfCurve.getPointAt(clamp(p.s / SLURF_T, 0, 1)));
+    else along(L.paths[p.leaf], p.d, tmp);
+    const r = 0.45 + 0.55 * Math.cbrt(p.m);
+    m4.compose(tmp, qI, V(r, r * 0.8, r)); pMesh.setMatrixAt(k++, m4);
+    if (k >= MAXP) break;
+  }
+  pMesh.count = k; pMesh.instanceMatrix.needsUpdate = true;
+  let a = 0;
+  for (const p of airs) { along(airPath, p.d, tmp); tmp.add(p.o); m4.compose(tmp, qI, V(1, 1, 1)); aMesh.setMatrixAt(a++, m4); if (a >= 260) break; }
+  aMesh.count = a; aMesh.instanceMatrix.needsUpdate = true;
+
+    L.bins.forEach((b, i) => {
+    const h = BIN_TOP - BIN_BOT - 1;
+    const f = clamp(b.w / 16, 0.001, 1);
+    b.fill.scale.y = h * f; b.fill.position.y = BIN_BOT + 0.4 + h * f / 2;
+    const open = b.state === "dump" ? Math.sin(Math.min(1, b.dumpT / 0.7) * Math.PI) : 0;
+    b.hinge.rotation.z = -open * 1.2;
+  });
+  L.packs.forEach((p) => {
+    const target = p.state === "empty" ? 0 : p.state === "filling" ? Math.min(1, p.t / 1.1) * (p.pending || 0) : p.w;
+    p.content.scale.y = Math.max(0.001, target / 15 * (p.h + 0.8));
+  });
+}
+
+// ---------- panel ----------
+const binsEl = document.getElementById("bins");
+let binEls = [];
+function buildBinMeters() {
+  binsEl.innerHTML = "";
+  binsEl.classList.toggle("dense", L.n > 8);
+  const scale = 16;
+  binEls = L.bins.map((_, i) => {
+    const d = document.createElement("div"); d.className = "bin";
+    d.innerHTML = `<div class="bin-tube"><div class="bin-fill"></div>${L.combine ? "" : `<div class="bin-mark" style="bottom:${11 / scale * 100}%"></div><div class="bin-mark" style="bottom:${15 / scale * 100}%;border-color:rgba(155,75,62,.6)"></div>`}</div><div class="bin-val">0,0</div>`;
+    binsEl.appendChild(d);
+    return { tube: d.querySelector(".bin-tube"), fill: d.querySelector(".bin-fill"), val: d.querySelector(".bin-val") };
+  });
+  document.getElementById("binNote").textContent = L.combine
+    ? "Combineren: zodra een verpakkingsbakje klaarstaat, kiest de weger de weegbakjes die samen 11 tot 15 gram wegen en zo dicht mogelijk bij 11 zitten."
+    : "Direct storten: stippellijnen op 11 en 15 gram. Oranje betekent dat het weegbakje klaar is maar op een nieuw verpakkingsbakje wacht.";
+}
+function updatePanel() {
+  L.bins.forEach((b, i) => {
+    const e = binEls[i];
+    e.fill.style.height = clamp(b.w / 16 * 100, 0, 100) + "%";
+    e.val.textContent = fmt(b.w);
+    const waiting = !L.combine && b.w >= 11 && L.packs[i].state !== "empty";
+    e.tube.classList.toggle("wait", waiting);
+    e.tube.classList.toggle("dump", b.state === "dump");
+  });
+  const s = Math.round(S.suction * 100);
+  document.getElementById("suctionBar").style.width = s + "%";
+  document.getElementById("suctionTxt").textContent = "- " + s + "%";
+  const done = S.packsDone, n = done.length;
+  document.getElementById("sFilled").textContent = n;
+  const ok = done.filter((w) => w >= 11 && w <= 15).length;
+  const okBox = document.getElementById("sOkBox");
+  document.getElementById("sOk").textContent = n ? Math.round(ok / n * 100) + "%" : "-";
+  okBox.className = "stat " + (n ? (ok / n >= 0.8 ? "good" : "bad") : "");
+  document.getElementById("sAvg").textContent = n ? fmt(done.reduce((a, b) => a + b, 0) / n) + " g" : "-";
+  const rec = L.bins.map((b) => b.recv), mean = rec.reduce((a, b) => a + b, 0) / rec.length;
+  if (mean > 8) {
+    const sd = Math.sqrt(rec.reduce((a, b) => a + (b - mean) ** 2, 0) / rec.length);
+    document.getElementById("sSpread").textContent = "± " + fmt(sd / mean * 100, 0) + "%";
+  } else document.getElementById("sSpread").textContent = "-";
+  drawHist();
+}
+function drawHist() {
+  const svg = document.getElementById("hist");
+  const lo = 10, hi = 18, bw = 0.5, nb = (hi - lo) / bw;
+  const counts = new Array(nb).fill(0);
+  S.packsDone.forEach((w) => { counts[clamp(Math.floor((w - lo) / bw), 0, nb - 1)]++; });
+  const max = Math.max(1, ...counts), W = 320, H = 96, x0 = 6, cw = (W - 12) / nb;
+  let h = `<rect x="${x0 + (11 - lo) / bw * cw}" y="0" width="${4 / bw * cw}" height="${H}" fill="#e1ecd3" rx="4"/>`;
+  counts.forEach((c, i) => {
+    const v = lo + i * bw, bh = c / max * (H - 8);
+    const col = v >= 11 && v + bw <= 15.001 ? "#2f5b47" : "#9b4b3e";
+    if (c) h += `<rect x="${x0 + i * cw + 1}" y="${H - bh}" width="${cw - 2}" height="${bh}" fill="${col}" rx="2"/>`;
+  });
+  for (let v = lo; v <= hi; v += 1) h += `<text x="${x0 + (v - lo) / bw * cw}" y="${H + 16}" font-size="10" text-anchor="middle" fill="#6b6560" font-family="Helvetica Neue, Arial">${v}</text>`;
+  h += `<line x1="${x0}" x2="${W - 6}" y1="${H}" y2="${H}" stroke="rgba(35,31,32,.25)"/>`;
+  svg.innerHTML = h;
+}
+
+// ---------- controls ----------
+document.querySelectorAll("[data-layout]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-layout]").forEach((x) => x.classList.toggle("on", x === b));
+  L.id = b.dataset.layout; resetSim();
+}));
+document.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b));
+  S.speed = +b.dataset.speed;
+}));
+const playBtn = document.getElementById("play");
+playBtn.addEventListener("click", () => { S.running = !S.running; playBtn.textContent = S.running ? "Pauze" : "Start"; });
+document.getElementById("reset").addEventListener("click", resetSim);
+const labelsBtn = document.getElementById("labels");
+labelsBtn.addEventListener("click", () => { const off = stage.classList.toggle("labels-off"); labelsBtn.textContent = off ? "Labels aan" : "Labels uit"; });
+const clumpIn = document.getElementById("clump"), swapIn = document.getElementById("swap");
+function syncInputs() {
+  S.clumpMed = +clumpIn.value; S.swap = +swapIn.value;
+  document.getElementById("clumpOut").textContent = fmt(S.clumpMed) + " g";
+  document.getElementById("swapOut").textContent = fmt(S.swap) + " s";
+}
+clumpIn.addEventListener("input", syncInputs); swapIn.addEventListener("input", syncInputs);
+clumpIn.addEventListener("change", resetSim);
+syncInputs();
+
+// ---------- loop ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+buildLayout("oct-direct");
+resize();
+const clock = new THREE.Clock();
+let panelT = 0, visT = 0;
+renderer.setAnimationLoop(() => {
+  const real = Math.min(clock.getDelta(), 0.05);
+  if (S.running) {
+    const total = real * S.speed, sub = Math.ceil(total / 0.02);
+    for (let i = 0; i < sub; i++) step(total / sub);
+    visT += real;
+  }
+  syncVisuals(visT);
+  panelT += real;
+  if (panelT > 0.12) { panelT = 0; updatePanel(); }
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
