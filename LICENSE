@@ -1,0 +1,15 @@
+This repository uses three licences, one per kind of content:
+
+- Hardware designs (CAD sources such as .f3d and .step files, drawings,
+  parts lists and hardware specifications under hardware/):
+  CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0).
+  See LICENSES/CERN-OHL-P-2.0.txt.
+
+- Scripts and other source code (for example the Python files):
+  MIT License. See LICENSES/MIT.txt.
+
+- Documentation, images and figures (docs/ and the Markdown files
+  elsewhere in the repository): Creative Commons Attribution 4.0
+  International (CC BY 4.0). See LICENSES/CC-BY-4.0.txt.
+
+Copyright (c) 2026 Kraiwin Namsri and the microgreen-machine contributors.

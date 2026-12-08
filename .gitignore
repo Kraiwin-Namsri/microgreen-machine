@@ -1,0 +1,13 @@
+# Generated print and slicer output
+*.stl
+*.3mf
+*.gcode
+*.log
+# Archives
+*.zip
+# Python
+__pycache__/
+.venv/
+# Office lock files and OS clutter
+~$*
+.DS_Store
