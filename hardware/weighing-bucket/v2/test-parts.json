@@ -1,0 +1,142 @@
+[
+  {
+    "component": "TEST seat 8.05 mm",
+    "file": "01_seat_8.05_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST seat 8.15 mm",
+    "file": "02_seat_8.15_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST seat 8.25 mm",
+    "file": "03_seat_8.25_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST common seat cover",
+    "file": "04_common_seat_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint near bearing arm",
+    "file": "05_joint_near_bearing_arm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint near cover",
+    "file": "06_joint_near_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint far bearing arm",
+    "file": "07_joint_far_bearing_arm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint far cover",
+    "file": "08_joint_far_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint slider block",
+    "file": "09_joint_slider_block.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST guide slot gauge",
+    "file": "10_guide_slot_gauge.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint collar in",
+    "file": "11_joint_collar_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint collar middle",
+    "file": "12_joint_collar_middle.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST joint collar out",
+    "file": "13_joint_collar_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "TEST horn fit plate",
+    "file": "14_horn_fit_plate.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  }
+]

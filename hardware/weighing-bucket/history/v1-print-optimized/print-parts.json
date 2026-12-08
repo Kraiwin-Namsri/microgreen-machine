@@ -1,0 +1,152 @@
+[
+  {
+    "component": "01 Bucket and weighed frame - PLA",
+    "file": "01_funnel.stl",
+    "rotation_deg": [
+      180,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "14 Front bearing and guide plate - PLA",
+    "file": "02_front_frame.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "15 Flat guide cover - PLA",
+    "file": "03_guide_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "16 Rear bearing and load bridge - PLA",
+    "file": "04_rear_frame.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "02 Shell Left - PLA",
+    "file": "05_left_shell.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "17 Removable front cheek Left - PLA",
+    "file": "06_left_front_cheek.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "18 Removable crank Left - PLA",
+    "file": "07_left_crank.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "02 Shell Right - PLA",
+    "file": "08_right_shell.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "17 Removable front cheek Right - PLA",
+    "file": "09_right_front_cheek.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "18 Removable crank Right - PLA",
+    "file": "10_right_crank.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "03 Synchronising rod Left - PLA",
+    "file": "11_left_rod.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "03 Synchronising rod Right - PLA",
+    "file": "12_right_rod.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "04 Guided synchronising slider - PLA",
+    "file": "13_slider.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "19 Keyed servo drive shaft - PLA",
+    "file": "14_keyed_drive.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1
+  },
+  {
+    "component": "08 Fixed support base - PLA",
+    "file": "15_fixed_base.stl",
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "quantity": 1
+  }
+]

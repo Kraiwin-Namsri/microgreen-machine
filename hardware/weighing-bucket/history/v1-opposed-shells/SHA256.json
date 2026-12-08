@@ -1,0 +1,19 @@
+{
+  "README.md": "37271b7334ec5ecca736945fba063ac82e1dfbc2e044aa11e40aefc5e9f68dec",
+  "parameters.csv": "78b9776e230c99cda41ba6a9e91b284ea9f45229913941dfc42121398999a3f0",
+  "weighing-bucket-opposed-shells.f3d": "16070b5676da8ebffa6ee8c2c728df9f1726f3da65ab045ef053b4febcbfa9e0",
+  "validation.json": "28a79dc60d3786b7aed89150a284303146df666ac6450f40ab294971fdd8e1fd",
+  "mesh-validation.json": "5783ce1f078ecd80906d836c44ecd93bd160a28a090aaef6f6d4513dbb22b8ab",
+  "torque-sizing.json": "5abedb46c0c5ec6184324206a26bebc207de24f15a8cd43abcb931c14446fb99",
+  "native-model.json": "14413b59b025601f5628e91cdcef3398dd12b10b0fb6fef4d19bf6d7979de0df",
+  "assembly-0.png": "a0e1adba57ad633a9986efafc8e44458693bd0f5cfc1fd49114a92211a5a3b9e",
+  "assembly-30.png": "9a672e3df65362065aeef16601a008fc2e6390c1089c095efaaed78739bc6340",
+  "assembly-65.png": "549a3730b154df64d767a64a4577fedcc86dc4a7133b5c66dce6144241c7a5a5",
+  "exports/01_bucket_frame.stl": "8be1c0a9bded4ff1a6418288039ed3abfe19b82f516d5acf850afa18f3a7b4a0",
+  "exports/02_left_shell.stl": "6eec72e1ab9e8bc3218417bb0e8e10e628b96441a8a0a2fbfc307f3d9c0bc4f7",
+  "exports/03_right_shell.stl": "ba71279bfec000449be79afd8efaa507e06d49fd7ebaa3f9f6cc40a95bf240bd",
+  "exports/04_left_rod.stl": "cb3acfe96f33a5d249595b2cbfcaff69c1d77b52547b2f93e9e250506d5dc96a",
+  "exports/05_right_rod.stl": "65d1515830cb831a68b35fb2228af0a0b9fe78d774f4543b7d5da7019d33fcb6",
+  "exports/06_slider.stl": "1754855dbcc9ebe60179f06e5d370813bcf8214e374433552f17c262fb382167",
+  "exports/07_fixed_base.stl": "3f67a1c7f2f71053ed0cdd4da9338f99a81a8acb8a37ae2ef92d672fd686fc44"
+}

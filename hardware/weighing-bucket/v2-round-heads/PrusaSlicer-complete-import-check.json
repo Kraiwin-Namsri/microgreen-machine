@@ -1,0 +1,7 @@
+{
+  "objects": 40,
+  "manifold_objects": 40,
+  "single_part_objects": 40,
+  "command": "PrusaSlicer --info",
+  "exit_code": 0
+}

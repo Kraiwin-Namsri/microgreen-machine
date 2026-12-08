@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="nl" data-theme="corporate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighing Bucket - open punten in Revision 5</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, li, td, th, h1, h2, h3, figcaption, label) { overflow-wrap: anywhere; }
+  svg { max-width: 100%; height: auto; display: block; }
+  .door { fill: var(--color-primary); fill-opacity: .55; stroke: var(--color-primary); stroke-width: .5; }
+  .door-open { fill: none; stroke: var(--color-primary); stroke-width: .9; stroke-dasharray: 3 2; }
+  .cheek { fill: var(--color-primary); fill-opacity: .18; stroke: var(--color-primary); stroke-width: .5; }
+  .bad { fill: #d9480f; fill-opacity: .12; stroke: #d9480f; stroke-width: .6; stroke-dasharray: 2 1.5; }
+  .wall { fill: none; stroke: var(--color-base-content); stroke-opacity: .65; stroke-width: 2.4; stroke-linejoin: round; }
+  .wallf { fill: var(--color-base-content); fill-opacity: .35; }
+  .pkg { fill: none; stroke: var(--color-base-content); stroke-opacity: .5; stroke-width: .9; stroke-dasharray: 3 2; }
+  .heap { fill: #22a06b; fill-opacity: .25; stroke: #22a06b; stroke-width: .6; }
+  .bed { stroke: var(--color-base-content); stroke-width: .8; }
+  .path { fill: none; stroke: #d9480f; stroke-width: .35; }
+  .axis { fill: var(--color-base-content); }
+  .brg { fill: none; stroke: var(--color-base-content); stroke-width: .5; stroke-dasharray: 1.2 .8; }
+  .t { fill: var(--color-base-content); font: 4px ui-sans-serif, system-ui, sans-serif; }
+  .ts { fill: var(--color-base-content); fill-opacity: .7; font: 3.4px ui-sans-serif, system-ui, sans-serif; }
+  .tw { fill: #d9480f; font: 600 4px ui-sans-serif, system-ui, sans-serif; }
+  .tz { fill: var(--color-base-content); font: .9px ui-sans-serif, system-ui, sans-serif; }
+  .twz { fill: #d9480f; font: 600 .9px ui-sans-serif, system-ui, sans-serif; }
+</style>
+<script type="application/json" data-lavish-revisions>
+[{ "id": "r1", "label": "Ronde 1", "timestamp": "2026-11-18T16:30:00Z", "summary": "Review van Revision 5: vragen Q17-Q24" }, { "id": "r2", "label": "Ronde 2", "timestamp": "2026-11-18T17:30:00Z", "summary": "Q19-Q22 vastgelegd; uitleg Q17 (scharnierbuis), Q18, Q20, Q23, Q24 met correctie" }, { "id": "r3", "label": "Ronde 3", "timestamp": "2026-11-18T18:00:00Z", "summary": "Alle vragen beantwoord; antwoord op symmetrie; samenvatting en bevestiging" }]
+</script>
+</head>
+<body class="bg-base-100 text-base-content">
+<main class="max-w-5xl mx-auto p-6 space-y-10">
+
+<header class="space-y-3">
+  <p class="text-sm opacity-70">Weighing Bucket · review van Revision 5 (18 november 2026) · grilling ronde 3 staat bovenaan; ronde 1 en 2 staan ingeklapt onderaan</p>
+  <h1 class="text-3xl font-bold">Wat staat er nog open in Revision 5?</h1>
+  <p class="opacity-80 max-w-3xl">Ik heb de spec nagerekend.
+  Ik vond één fout die Phase A blokkeert, en zeven open beslissingen.
+  De nummering gaat verder na Q16.
+  Elke vraag heeft een aanbeveling.</p>
+  <div class="grid md:grid-cols-3 gap-3 text-sm">
+    <div class="card card-border border-error bg-base-200"><div class="card-body p-4">
+      <b class="text-error">Blokkeert Phase A</b>
+      <span>Q17 printrichting deur · Q18 asafstand tot bed in de R1-H coupon</span>
+    </div></div>
+    <div class="card card-border border-warning bg-base-200"><div class="card-body p-4">
+      <b class="text-warning">Blokkeert Phase C</b>
+      <span>Q19 verpakkingsafstand · Q20 lengte holte · Q21 glijtest · Q23 torsie voordeur · Q24 load cell</span>
+    </div></div>
+    <div class="card card-border bg-base-200"><div class="card-body p-4">
+      <b>Ontbreekt in de spec</b>
+      <span>Q22 regelconcept: wegen terwijl de stroom doorloopt</span>
+    </div></div>
+  </div>
+  <p class="text-sm opacity-70 max-w-3xl">Niet in deze ronde: de meet- en bestellijst in §9 (servo, load cell, lager, shims).
+  Dat zijn taken voor jou met de schuifmaat, geen beslissingen.
+  De feasibility flag van §6 (body-lip tussen wang en oog) blijft een CAD-taak.</p>
+</header>
+
+<section id="r3" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Ronde 3 - samenvatting en bevestiging</h2>
+
+  <div class="card card-border bg-base-200"><div class="card-body p-4 space-y-2">
+    <h3 class="font-semibold">Je vraag bij Q24: moet de bak symmetrisch zijn in massa?</h3>
+    <p class="text-sm max-w-3xl">Nee, niet precies.
+    Een vaste, statische scheefheid van de hardware is een constante fout.
+    De kalibratie met een bekend gewicht haalt die weg.
+    Twee dingen tellen wel:</p>
+    <ul class="list-disc pl-6 text-sm max-w-3xl space-y-1">
+      <li><b>Belasting van de cel.</b> Een groot zwaartepunt naast de as geeft torsie, en dat verbruikt de veiligheidsmarge van de cel. Met ca. 400 g en een paar mm afwijking is dat verwaarloosbaar.</li>
+      <li><b>Wat per cyclus verandert.</b> Het product landt niet elke keer op dezelfde plek. Dat geeft een kleine fout die je niet wegkalibreert. Die is het kleinst als de cel weinig gevoelig is voor de plek van de last.</li>
+    </ul>
+    <p class="text-sm max-w-3xl">Voorstel voor de spec: zwaartepunt van de lege, gewogen hardware binnen ±10 mm van Y = 0 (Suggested).
+    Bij de weegtest leg je een bekend gewicht op verschillende plekken in de bak (een "hoektest").
+    Het verschil tussen de plekken is dan de fout door de plek.
+    De deuren zijn identiek en de servo ligt op Y = 0, dus het ontwerp is van zichzelf al bijna symmetrisch.</p>
+  </div></div>
+
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Ref</th><th>Besluit voor Revision 6</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Q17</td><td>Deur print met het buitenvlak op het bed; productvlak is het bovenvlak. Fout in §6 hersteld.</td><td>Agreed</td></tr>
+      <tr><td class="whitespace-nowrap">Q17b</td><td>Holle scharnierbuis Ø 12 (binnen ca. Ø 6) langs de bovenrand; as 3,6 mm voorbij het productvlak; lagers in de buiseinden; holle lip aan de band en ronde uitsparing in de eindwanden, spleet 0,5</td><td>Suggested</td></tr>
+      <tr><td>Q18</td><td>R1-H-stukjes zijn korte buisstukjes: Ø 12, as 6,0 boven het bed, lengte 5,0 met schouder 1,0, afschuining 0,4</td><td>Agreed (testwaarden)</td></tr>
+      <tr><td>Q19</td><td><code>package_gap</code> = 70; geen stort-test</td><td>Provisional</td></tr>
+      <tr><td>Q20</td><td><code>cavity_length</code> = 150; marge 7,5 per kant van de tray</td><td>Provisional</td></tr>
+      <tr><td>Q21</td><td>Glijtest verplicht, criterium ≤ 60°; eerste meting 45-59° (3 g tuinkers) voldoet; <code>door_slope</code> blijft 45°</td><td>Agreed; eerste meting</td></tr>
+      <tr><td>Q22</td><td>Aparte software-spec later; deze spec noemt impact, doorval en tarra als input</td><td>Agreed</td></tr>
+      <tr><td>Q23</td><td>Voornaad ≤ 1,0 mm totaal met 20 g; de scharnierbuis is de torsiebuis; extra rib alleen als de meting faalt</td><td>Agreed</td></tr>
+      <tr><td>Q24</td><td>Load cell langs X op Y = 0 achter de bak, op bandhoogte; servo onder de cel aan dezelfde bracket; zwaartepunt binnen ±10 mm van Y = 0; hoektest bij het wegen</td><td>Agreed; ±10 mm Suggested</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card card-border bg-base-200"><div class="card-body p-4 text-sm space-y-1">
+    <b>Wat ik daarnaast in Revision 6 aanpas</b>
+    <ul class="list-disc pl-5">
+      <li>Afgeleide getallen: volume (ca. 1,40 L met buis), deurmassa (ca. 94 g), deurpunten bij gap 70.</li>
+      <li>§11 en de restart prompt voor Phase A: printrichting, buisstukjes in R1-H.</li>
+      <li>De feasibility flag in §6 blijft, maar nu voor de buiseinden: de body-lip zit tussen wang en buiseinde.</li>
+      <li>Het decision record krijgt Q17-Q24; de chat gaat naar <code>design-decisions/grilling/v5/</code>.</li>
+    </ul>
+  </div></div>
+
+  <form class="card card-border bg-base-200" data-lavish-question="confirm6"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Bevestiging Revision 6: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'confirm6',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Klopt dit beeld?</h3>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="ja, schrijf Revision 6"><span>Ja, schrijf Revision 6</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="nog niet (zie opmerking)"><span>Nog niet (opmerking)</span></label>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<details class="collapse collapse-arrow bg-base-200 border border-base-300"><summary class="collapse-title font-semibold">Ronde 2 (uitleg Q17-Q24)</summary><div class="collapse-content space-y-10">
+<section id="r2" class="space-y-10">
+
+<div class="card card-border bg-base-200"><div class="card-body p-4 space-y-2">
+  <h2 class="text-2xl font-semibold">Ronde 2 - wat al vastligt</h2>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Ref</th><th>Besluit</th><th>Gevolg voor de spec</th></tr></thead>
+    <tbody>
+      <tr><td>Q19</td><td><code>package_gap</code> = 70, Provisional; geen stort-test</td><td>Deurpunten hangen 40 mm boven de tray. Als de berg later een probleem is, pakken we het dan aan.</td></tr>
+      <tr><td>Q20</td><td><code>cavity_length</code> = 150</td><td>Uitleg hieronder. Je kunt het antwoord nog wijzigen.</td></tr>
+      <tr><td>Q21</td><td>Glijtest verplicht, criterium ≤ 60°. <b>Al gedaan:</b> 45, 55, 53, 55, 49, 59° (plukje van 3 g)</td><td>Gemiddeld 53°, maximaal 59°. Dat <b>voldoet</b>. De marge op de 64° van verpakking A is 5°. <code>door_slope</code> blijft 45°. De metingen gaan in de spec.</td></tr>
+      <tr><td>Q22</td><td>Aparte software-spec later</td><td>De spec krijgt een verwijzing en noemt de drie effecten (impact, doorval, tarra) als input voor die spec.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="text-sm opacity-80">Eén kanttekening bij Q21: 6 metingen met één plukje is een kleine steekproef.
+  Natte of samengeklonterde greens kunnen slechter glijden.
+  Ik zet het daarom in de spec als "voldoet bij de eerste meting", niet als bewezen.</p>
+</div></div>
+
+<!-- Q17 uitleg -->
+<section id="r2-q17" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q17 - Wat verandert er precies?</h2>
+  <p class="max-w-3xl">Je koos (a).
+  Bij het uitwerken bleek (a) eenvoudiger dan ik schreef.
+  De bovenrand van de deur wordt een <b>ronde buis</b> langs de hele lengte, met de scharnieras in het midden.
+  De lagers zitten in de uiteinden van die buis.
+  De band krijgt een holle onderrand die om de buis heen valt.
+  Omdat de buis om zijn eigen as draait, blijft de spleet tussen buis en band altijd 0,5 mm.</p>
+
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Onderdeel</th><th>Revision 5 nu</th><th>Nieuw</th></tr></thead>
+    <tbody>
+      <tr><td>Printrichting deur</td><td>Productvlak op het bed (kan niet)</td><td>Buitenvlak op het bed; wangen en buis wijzen omhoog</td></tr>
+      <tr><td>Productvlak</td><td>Onderkant van de print</td><td>Bovenkant van de print (gladde toplagen)</td></tr>
+      <tr><td>Bovenrand deur</td><td>Scherpe rand op de hoek van de band</td><td>Buis Ø 12, hol (ca. Ø 6), as in het midden</td></tr>
+      <tr><td>Scharnieras</td><td>Op de hoek, Y = ±80, Z = 80</td><td>3,6 mm naar de holte toe: Y = ±77,5, Z = 82,5</td></tr>
+      <tr><td>Oog voor het lager</td><td>Apart blok aan het einde van de deur</td><td>Het einde van de buis (wand 2,0 rond het lager)</td></tr>
+      <tr><td>Onderrand band</td><td>Recht</td><td>Holle lip rond de buis, spleet 0,5</td></tr>
+      <tr><td>Eindwand band</td><td>Recht</td><td>Ronde uitsparing rond de buis, spleet 0,5</td></tr>
+      <tr><td>Blijft gelijk</td><td colspan="2">Helling 45°, wangen, lager in de deur, stilstaande M3-schroef, de lagerstapel</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">Detail van de hoek (aanzicht langs X)</h3>
+      <div id="svg-bead" class="max-w-sm mx-auto w-full"></div>
+      <figcaption class="text-sm opacity-85">Blauw vlak: deur dicht. Gestreept: deur 45° open.
+      De buis draait op zijn plek; alleen de plaat zwaait naar buiten.
+      Groene pijl: het product glijdt van de band over de buis naar de plaat.</figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">De deur op het printbed</h3>
+      <div id="svg-beadprint" class="w-full"></div>
+      <figcaption class="text-sm opacity-85">De buis ligt op het bed en raakt het buitenvlak.
+      De as ligt 6,0 boven het bed, zoals in Q18.
+      Geen support nodig.</figcaption>
+    </div></figure>
+  </div>
+  <div class="alert alert-success text-sm"><div><b>Bonus voor Q23:</b> een holle buis is een gesloten profiel.
+  Die is veel stijver in torsie dan de vlakke plaat.
+  De torsiebuis uit Q23 is dus dezelfde buis.</div></div>
+  <div class="alert alert-warning text-sm"><div><b>Nadelen:</b> de buis steekt ca. 9 mm de holte in, langs de bovenrand van elke deur.
+  Het product glijdt over een bolle rand; dat is gunstig, maar het kost wat volume (ca. 2 %).
+  De deur wordt ca. 14 g zwaarder.</div></div>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q17b"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q17 uitwerking: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q17b',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q17b - Uitwerking van (a)</h3>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="holle scharnierbuis Ø12 (binnen ca. Ø6) langs de bovenrand, lagers in de buiseinden, holle lip aan de band, spleet 0,5; status Suggested"><span><b>Holle scharnierbuis</b> Ø 12 langs de bovenrand, lagers in de buiseinden, holle lip aan de band, spleet 0,5. Status Suggested; de CAD-sessie mag de maten tunen.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="alleen het principe vastleggen (concentrische naad), vorm vrij in CAD"><span>Alleen het principe vastleggen (een naad die rond de as draait); de vorm is vrij in CAD</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>holle scharnierbuis</b>.
+      Het lost Q17 en Q23 met één vorm op, en de CAD-agent hoeft niets uit te vinden.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q18 uitleg -->
+<section id="r2-q18" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q18 - Wat is R1-H?</h2>
+  <p class="max-w-3xl">R1-H is een naam uit §11 van de spec.
+  Het is een rij testgaten voor het lager, op één geprint proefstuk (de "coupon").
+  <b>R1</b> = eerste ronde van de coupon. <b>H</b> = horizontaal: de as van het gat ligt evenwijdig aan het bed, net als in de deur.
+  <b>R1-V</b> is dezelfde rij met verticale gaten; die is voor de losse lagerdrager (fallback) en als referentie.
+  Je drukt in elk gat een lager en kiest het gat dat het beste past.</p>
+  <p class="max-w-3xl">Met de buis uit Q17b wordt elk testgat een kort stukje van die buis.
+  Dan test de coupon precies de vorm die later in de deur zit.
+  Q18 vraagt alleen: welke maten krijgt dat stukje?</p>
+  <figure class="card card-border bg-base-200"><div class="card-body p-3">
+    <div id="svg-coupon" class="w-full"></div>
+    <figcaption class="text-sm opacity-85">Vooraanzicht van de rij R1-H, flat-top variant (je kijkt in de gaten).
+    Elk stukje heeft zijn label naast het gat, niet in het gat.
+    De crush-rib variant ziet er hetzelfde uit, met 6 ribbels in het gat.</figcaption>
+  </div></figure>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Maat</th><th>Voorstel</th><th>Reden</th></tr></thead>
+    <tbody>
+      <tr><td>Ashoogte boven het bed</td><td>6,0 mm</td><td>Lagerstraal 4,0 + 2,0 materiaal eronder</td></tr>
+      <tr><td>Buitendiameter van het stukje</td><td>12,0 mm</td><td>Gelijk aan de buis; 2,0 wand rond het lager</td></tr>
+      <tr><td>Lengte van het stukje</td><td>5,0 mm</td><td>Lager 4,0 + schouder 1,0 aan één kant</td></tr>
+      <tr><td>Afschuining aan de ingang</td><td>0,4 × 45°</td><td>Het lager gaat recht in</td></tr>
+    </tbody>
+  </table></div>
+  <form class="card card-border bg-base-200" data-lavish-question="q18b"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q18 oog R1-H: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q18',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="voorstel overnemen: buisstukjes Ø12, as 6,0 boven het bed, lengte 5,0 met schouder 1,0, afschuining 0,4"><span>Voorstel overnemen</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="andere waarden (zie opmerking)"><span>Andere waarden (opmerking)</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>voorstel overnemen</b>.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q20 uitleg -->
+<section id="r2-q20" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q20 - Wat verandert er met 150?</h2>
+  <p class="max-w-3xl">Alleen de lengte van de bak in X wordt 10 mm korter.
+  De breedte, de helling, de deurhoeken en de spleetbreedtes blijven gelijk.
+  Het product valt langs de wangen recht naar beneden.
+  De wangen bepalen dus waar het product in X landt.
+  Bij 160 landt het 2,5 mm van de rand van de tray; bij 150 is dat 7,5 mm.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">160 (Revision 5)</h3><div id="svg-tray160"></div>
+    </div></figure>
+    <figure class="card card-border bg-base-200 ring-2 ring-primary"><div class="card-body p-3">
+      <h3 class="card-title text-base">150 (jouw keuze)</h3><div id="svg-tray150"></div>
+    </div></figure>
+  </div>
+  <p class="text-sm opacity-80">Bovenaanzicht. Gestreept: rand van de tray (165 × 105). Oranje: waar het product valt bij spleet 105.
+  Prijs: 6 % minder volume (los tot de rand 30 g in plaats van 32 g); 20 g vult dan 67 %.
+  Je antwoord 150 staat. Wil je het wijzigen, plaats dan een opmerking.</p>
+</section>
+
+<!-- Q23 uitleg -->
+<section id="r2-q23" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q23 - Torsie, eenvoudiger uitgelegd</h2>
+  <p class="max-w-3xl">De servo houdt elke deur alleen vast aan de <b>achterkant</b>.
+  De voorkant hangt alleen in het lager; dat lager houdt de deur niet tegen het draaien.
+  Het gewicht van de deur en de greens trekt de deur open, over de hele lengte.
+  Aan de achterkant houdt de servo dat tegen.
+  Aan de voorkant moet de deur zelf weerstand bieden, door niet te verdraaien.
+  Een plaat van 2,4 mm verdraait makkelijk, zoals een liniaal die je aan één kant vasthoudt en aan de andere kant draait.
+  Gevolg: de naad onderin is achter 0,5 mm, maar voor wijder.</p>
+  <figure class="card card-border bg-base-200"><div class="card-body p-3">
+    <div id="svg-twist" class="w-full"></div>
+    <figcaption class="text-sm opacity-85">Onderaanzicht van de V-naad (je kijkt omhoog). Spleet sterk vergroot getekend.
+    Schatting met massief PLA; werkelijke waarden hangen af van infill en kruip.</figcaption>
+  </div></figure>
+  <form class="card card-border bg-base-200" data-lavish-question="q23b"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q23 torsie deur: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q23',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="eis: voornaad maximaal 1,0 mm totaal met 20 g product; de holle scharnierbuis uit Q17b is de torsiebuis; extra rib alleen als de meting faalt"><span><b>Eis: voornaad ≤ 1,0 mm</b> met 20 g product. De scharnierbuis uit Q17b is de torsiebuis. Een extra rib komt er alleen als de meting faalt.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="beide uiteinden aandrijven"><span>Beide uiteinden aandrijven (meer onderdelen)</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="andere grens (zie opmerking)"><span>Andere grens (opmerking)</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>≤ 1,0 mm, met de scharnierbuis</b>.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q24 visueel -->
+<section id="r2-q24" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q24 - De load cell, in beeld</h2>
+  <div class="alert alert-error text-sm"><div><b>Correctie op ronde 1:</b> optie (b) had ik "geen torsie" gegeven.
+  Dat is fout.
+  Als de cel langs Y ligt, ligt de bak ca. 100 mm naast de lengteas van de cel.
+  Dat geeft juist torsie.</div></div>
+  <p class="max-w-3xl">Een load cell is een balk met twee gaten in het midden.
+  Het ene einde zit vast aan het frame (grijs), het andere einde draagt de bak (bracket).
+  De cel meet goed als de last <b>in het verlengde</b> van de balk hangt, ook als dat ver weg is.
+  De cel meet slecht, en kan beschadigen, als de last <b>naast</b> de balk hangt: dan verdraait hij (torsie).</p>
+  <div class="grid md:grid-cols-3 gap-4">
+    <figure class="card card-border bg-base-200 ring-2 ring-primary"><div class="card-body p-3">
+      <h3 class="card-title text-base">(a) Langs X, achter de bak</h3><div id="svg-lc-a"></div>
+      <figcaption class="text-sm">Zwaartepunt in het verlengde. <b class="text-success">Geen torsie.</b></figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">(b) Langs Y, achter de bak</h3><div id="svg-lc-b"></div>
+      <figcaption class="text-sm">Zwaartepunt ca. 100 mm naast de balk. <b class="text-error">Torsie.</b></figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">(c) Langs X, naast de bak</h3><div id="svg-lc-c"></div>
+      <figcaption class="text-sm">Zwaartepunt ca. 100 mm naast de balk. <b class="text-error">Torsie.</b></figcaption>
+    </div></figure>
+  </div>
+  <figure class="card card-border bg-base-200"><div class="card-body p-3">
+    <h3 class="card-title text-base">(a) van opzij gezien</h3>
+    <div id="svg-lc-side" class="max-w-3xl mx-auto w-full"></div>
+    <figcaption class="text-sm opacity-85">De cel ligt op bandhoogte achter de bak.
+    De servo hangt onder de cel aan dezelfde bracket; zo blijft alles aan de gewogen kant.
+    Niets van het frame raakt de bak, de servo of de kabel.</figcaption>
+  </div></figure>
+  <form class="card card-border bg-base-200" data-lavish-question="q24b"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q24 load cell: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q24',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(a) langs X op Y = 0 achter de bak, op bandhoogte, servo onder de cel aan dezelfde bracket; zwaartepunt op Y = 0; moment controleren tegen de overload-spec"><span><b>(a)</b> Langs X, op Y = 0, achter de bak, servo onder de cel</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(b) langs Y achter de bak"><span>(b) Langs Y, achter de bak</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(c) langs X naast de bak"><span>(c) Langs X, naast de bak</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>(a)</b>.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+</section>
+
+</div></details>
+<details class="collapse collapse-arrow bg-base-200 border border-base-300"><summary class="collapse-title font-semibold">Ronde 1 (de vragen en tekeningen van de eerste ronde)</summary><div class="collapse-content space-y-10">
+<!-- Q17 -->
+<section id="q17" class="space-y-4">
+  <h2 class="text-2xl font-semibold"><span class="badge badge-error align-middle mr-2">fout</span>Q17 - De deur kan niet met het productvlak op het bed</h2>
+  <p class="max-w-3xl">§6 zegt: print de deur plat, productvlak omlaag; de wangen printen dan als verticale wanden.
+  Dat klopt niet.
+  De wangen staan aan de <b>productzijde</b> van de plaat: ze sluiten de driehoek boven de deur af.
+  Met het productvlak op het bed steken de wangen dus het bed in.
+  Die regel kwam uit Q2, toen de deur nog geen wangen had (Revision 4).
+  Q13 voegde de wangen toe, en de printregel is niet meegegaan.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+    <figure class="card card-border bg-base-200"><div class="card-body p-3">
+      <h3 class="card-title text-base">Spec nu: productvlak op het bed</h3>
+      <svg viewBox="-8 -14 145 88" role="img" aria-label="Deur met productvlak op bed; wangen onder het bed">
+        <rect x="0" y="-2.4" width="113.1" height="2.4" class="door"/>
+        <polygon class="bad" points="0,0 113.1,0 123.7,10.6 67.2,67.2"/>
+        <line class="bed" x1="-6" y1="0" x2="135" y2="0"/>
+        <text class="ts" x="-6" y="-5">plaat 2,4</text>
+        <text class="tw" x="40" y="35">wang zou in het bed zitten</text>
+        <text class="ts" x="96" y="-5">printbed</text>
+      </svg>
+      <figcaption class="text-sm opacity-85">Aanzicht langs X (de as van het scharnier wijst naar je toe).</figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200 ring-2 ring-primary"><div class="card-body p-3">
+      <h3 class="card-title text-base">Voorstel: buitenvlak op het bed</h3>
+      <svg viewBox="-8 -74 145 88" role="img" aria-label="Deur met buitenvlak op bed; wangen omhoog; lagerzitting boven het bed">
+        <rect x="0" y="-2.4" width="113.1" height="2.4" class="door"/>
+        <polygon class="cheek" points="0,-2.4 113.1,-2.4 123.7,-13 67.2,-69.6"/>
+        <circle cx="113.1" cy="-6" r="4" class="brg"/>
+        <circle cx="113.1" cy="-6" r=".9" class="axis"/>
+        <line class="bed" x1="-6" y1="0" x2="135" y2="0"/>
+        <text class="t" x="30" y="-30">wang, ca. 70 hoog</text>
+        <text class="ts" x="72" y="-22">lager 8 mm (aan de X-kant</text>
+        <text class="ts" x="72" y="-18">buiten de wang)</text>
+        <text class="ts" x="-6" y="6">productvlak = bovenvlak; buitenvlak op het bed</text>
+        <text class="ts" x="96" y="9">as 6,0 boven het bed</text>
+      </svg>
+      <figcaption class="text-sm opacity-85">De wangen printen nu wel als verticale wanden zonder support.
+      Het productvlak wordt het bovenvlak van de print.</figcaption>
+    </div></figure>
+  </div>
+
+  <div class="card card-border bg-base-200"><div class="card-body p-4 space-y-3">
+    <h3 class="font-semibold">Gevolg: de as kan niet op de lijn van het productvlak liggen</h3>
+    <p class="text-sm max-w-3xl">§6 wil de as precies waar het productvlak de band raakt (Y = ±80, Z = 80).
+    Bij een geïntegreerd oog moet de as minstens lagerstraal plus vloer boven het bed liggen: 4,0 + 2,0 = 6,0 mm.
+    Het productvlak ligt op 2,4 mm.
+    De as ligt dus 3,6 mm voorbij het productvlak, aan de kant van de holte.
+    Bij 45° opening gaat de bovenrand van de deur dan 2,5 mm omhoog en 1,0 mm naar buiten.
+    Zonder aanpassing botst hij met de onderrand van de band, of je hebt een spleet van minstens 3 mm nodig waar stelen in kunnen.</p>
+    <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 items-center">
+      <div id="svg-corner" class="max-w-xs mx-auto w-full"></div>
+      <ul class="text-sm list-disc pl-5 space-y-1">
+        <li>Zwart: band (zijwand, 2,4 dik).</li>
+        <li>Blauw vlak: deur dicht. Blauw gestreept: deur 45° open.</li>
+        <li>Rood: baan van de bovenrand van de deur.</li>
+        <li>Stip: as, 3,6 mm van het productvlak.</li>
+      </ul>
+    </div>
+  </div></div>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q17"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q17 printrichting deur: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q17',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q17 - Hoe lossen we dit op?</h3>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(a) buitenvlak op het bed, geïntegreerd oog, as 3,6 mm voorbij het productvlak; deurbovenrand en bandonderrand als concentrische vlakken rond de as, met een constante spleet"><span><b>(a)</b> Buitenvlak op het bed, oog blijft geïntegreerd (Q2 blijft geldig).
+        De bovenrand van de deur en de onderrand van de band worden concentrische vlakken rond de as, met een constante spleet van 0,5 mm.
+        Dan is er geen knijplijn, net als bij de wangen.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(b) losse, verticaal geprinte lagerdrager op de deur, zodat de as op de ideale lijn ligt"><span><b>(b)</b> Losse lagerdrager (de fallback uit Q2), verticaal geprint en vastgeschroefd op de deur.
+        De as kan dan op de ideale lijn liggen.
+        Nadeel: twee extra onderdelen per deur, inserts in een dunne deur, en een extra naad.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(c) losse wangen, deur weer productvlak op het bed"><span><b>(c)</b> Losse wangen, deur weer met het productvlak op het bed.
+        Lost de as niet op: die ligt dan 6 mm aan de buitenkant, en de bovenrand knijpt bij het <i>sluiten</i>.
+        Ik raad dit af.</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>(a)</b>.
+      Het houdt het aantal onderdelen laag en de knijplijn verdwijnt.
+      De CAD-sessie werkt het profiel uit; de coupon test alleen de lagerstapel.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q18 -->
+<section id="q18" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q18 - Maten van het oog in coupon R1-H</h2>
+  <p class="max-w-3xl">§11 zegt: R1-H heeft "dezelfde wanddikte en dezelfde afstand tot het bed" als het echte oog.
+  Die waarden staan nergens in de spec.
+  De Phase A-sessie moet ze kennen, anders kiest de CAD-agent zelf.
+  Deze vraag is onafhankelijk van Q17: in (a) en (b) gelden dezelfde getallen.</p>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Parameter</th><th>Voorstel</th><th>Reden</th></tr></thead>
+    <tbody>
+      <tr><td><code>knuckle_axis_height</code></td><td>6,0 mm</td><td>Lagerstraal 4,0 + vloer 2,0. De vloer heeft dan meer dan 3 perimeters (3 × 0,45).</td></tr>
+      <tr><td><code>knuckle_wall</code></td><td>2,0 mm rondom, bovenkant gemeten vanaf de flat-top</td><td>Gelijk aan de vloer; genoeg voor crush ribs.</td></tr>
+      <tr><td><code>knuckle_length</code></td><td>4,0 lager + 1,0 schouder = 5,0 mm</td><td>Schouder aan één kant voor axiale borging (§11).</td></tr>
+      <tr><td>Afschuining aan de ingang</td><td>0,4 × 45°</td><td>Lager gaat recht in; geen elephant's foot in de zitting.</td></tr>
+    </tbody>
+  </table></div>
+  <form class="card card-border bg-base-200" data-lavish-question="q18"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q18 oog R1-H: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q18',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="voorstel overnemen: as 6,0 boven het bed, wand 2,0, lengte 5,0 met schouder 1,0, afschuining 0,4"><span>Voorstel overnemen</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="twee ashoogtes in de coupon: 5,6 en 6,4"><span>Twee ashoogtes in de coupon (5,6 en 6,4), om de vloer ook te testen</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="andere waarden (zie opmerking)"><span>Andere waarden (opmerking)</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>voorstel overnemen</b>.
+      Een tweede ashoogte verdubbelt de H-bank, en de vloer is geen kritieke maat.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q19 -->
+<section id="q19" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q19 - De berg in de verpakking raakt de deurpunten</h2>
+  <p class="max-w-3xl">Losse greens zijn groter dan de verpakking.
+  20 g tuinkers is los ca. 950 mL; de tray is 520 mL.
+  Wat niet in de tray past, vormt een berg boven de rand.
+  Bij <code>package_gap</code> = 50 hangen de open deurpunten 20 mm boven de tray.
+  De gemiddelde berg is ca. 25 mm.
+  Bij het sluiten gaan de punten door de berg naar binnen en omhoog.
+  Ze trekken stelen dan mee naar de V-naad.</p>
+  <div class="card card-border bg-base-200"><div class="card-body p-4 space-y-3">
+    <div class="flex flex-wrap gap-4 items-center text-sm">
+      <label>Lading:
+        <select id="load" class="select select-sm">
+          <option value="A13">Verpakking A, 13 g</option>
+          <option value="A15">Verpakking A, 15 g</option>
+          <option value="B20" selected>Tray, 20 g</option>
+        </select></label>
+      <label>package_gap:
+        <select id="gap" class="select select-sm">
+          <option value="50" selected>50 (spec nu)</option>
+          <option value="60">60</option>
+          <option value="70">70 (voorstel)</option>
+        </select></label>
+      <span id="heap-out" class="badge badge-lg"></span>
+    </div>
+    <div id="svg-heap" class="max-w-2xl mx-auto w-full"></div>
+    <p class="text-xs opacity-70">Aannames: losse dichtheid 13 g per 620 mL (jouw meting); werkelijk volume van verpakking A ca. 400 mL (taper, geschat); de berg is een parabool, top = 1,5 × gemiddelde.
+    Een val geeft wat verdichting, dus dit is een bovengrens.</p>
+  </div></div>
+  <form class="card card-border bg-base-200" data-lavish-question="q19"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q19 package_gap: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q19',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="70 provisional, plus een stort-test (13/15/20 g los in de verpakking, berghoogte meten) voor Phase C"><span><b>70 provisional</b>, plus een stort-test vóór Phase C: stort 13, 15 en 20 g los in de echte verpakking en meet de berghoogte.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="50 houden, eerst de stort-test"><span>50 houden en eerst de stort-test doen</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="anders (zie opmerking)"><span>Anders (opmerking)</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>70 provisional + stort-test</b>.
+      De test kost je tien minuten met een liniaal.
+      Nadeel van 70: 20 mm meer valhoogte, dus iets meer spreiding en een hogere machine.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q20 -->
+<section id="q20" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q20 - De tray heeft maar 2,5 mm marge per kant</h2>
+  <p class="max-w-3xl">De holte is 160 lang, de tray 165.
+  Product dat langs de wangen valt, landt op X = ±80; de rand van de tray zit op ±82,5.
+  Bij handmatig neerzetten is 2,5 mm weinig.
+  In Y is er geen probleem: het product verlaat de deurpunten naar binnen.</p>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>cavity_length</th><th>Marge per kant</th><th>Volume</th><th>Los tot de rand</th><th>20 g vult</th></tr></thead>
+    <tbody>
+      <tr><td>160 (spec nu)</td><td>2,5</td><td>1,52 L</td><td>32 g</td><td>63 %</td></tr>
+      <tr><td>155</td><td>5,0</td><td>1,47 L</td><td>31 g</td><td>65 %</td></tr>
+      <tr class="bg-base-200"><td><b>150</b></td><td><b>7,5</b></td><td>1,42 L</td><td>30 g</td><td>67 %</td></tr>
+    </tbody>
+  </table></div>
+  <form class="card card-border bg-base-200" data-lavish-question="q20"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q20 cavity_length: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q20',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="150"><span>150</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="155"><span>155</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="160 houden; de tray komt in een vaste mal"><span>160 houden; de tray komt in een vaste mal</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>150</b>.
+      Je verliest 6 % volume, maar je wint drie keer zoveel marge.
+      Het blijft een parameter.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q21 -->
+<section id="q21" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q21 - De glijtest meet de verkeerde hoek</h2>
+  <p class="max-w-3xl">§8 noemt de glijtest optioneel, en koppelt hem aan <code>door_slope</code> = 45°.
+  Maar het product glijdt pas als de deur open is.
+  Dan staat de deur op 45° + de openingshoek.</p>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Situatie</th><th>Openingshoek</th><th>Hoek van het deurvlak</th></tr></thead>
+    <tbody>
+      <tr><td>Dicht (product ligt stil)</td><td>0°</td><td>45°</td></tr>
+      <tr class="bg-base-200"><td><b>Verpakking A, spleet 60</b></td><td>19°</td><td><b>64°</b></td></tr>
+      <tr><td>Tray, spleet 105</td><td>31°</td><td>76°</td></tr>
+      <tr><td>Volledig open</td><td>45°</td><td>90°</td></tr>
+    </tbody>
+  </table></div>
+  <p class="max-w-3xl text-sm">De kritieke hoek is dus 64° bij verpakking A, niet 45°.
+  <code>door_slope</code> heeft weinig invloed: 35° geeft 59°, 55° geeft 69° bij spleet 60.
+  Als greens bij 64° niet glijden, heeft verpakking A een probleem, wat de helling ook is.</p>
+  <form class="card card-border bg-base-200" data-lavish-question="q21"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q21 glijtest: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q21',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="verplicht voor Phase C; criterium: greens glijden schoon bij 60 graden of minder op geprint PLA (bovenvlak)"><span><b>Verplicht vóór Phase C.</b> Criterium: greens glijden schoon bij ≤ 60° op een geprint PLA-bovenvlak (4° marge op 64°).</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="optioneel houden, maar criterium naar 64 graden"><span>Optioneel houden, maar het criterium wordt 64°</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>verplicht</b>.
+      Het is een plaatje PLA en een gradenboog.
+      Test op het bovenvlak, want dat wordt het productvlak als je (a) kiest bij Q17.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q22 -->
+<section id="q22" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q22 - Wegen terwijl de stroom doorloopt</h2>
+  <p class="max-w-3xl">De spec zegt "test na settling".
+  Maar de toevoer stopt nooit, dus de weegcel komt in bedrijf nooit tot rust.
+  Drie effecten zijn niet beschreven:</p>
+  <ul class="list-disc pl-6 max-w-3xl space-y-1">
+    <li><b>Impact:</b> vallend product geeft een extra kracht. Bij een constante stroom is dat een constante fout; die kun je kalibreren.</li>
+    <li><b>Doorval:</b> zolang de deuren open zijn, valt product ongewogen door. Overschot ≈ stroom (g/s) × tijd open en dicht.</li>
+    <li><b>Tarra:</b> je kunt na elke cyclus niet op nul zetten, want er ligt al nieuw product in de bak.</li>
+  </ul>
+  <p class="max-w-3xl">Voorstel voor een eenvoudige regel:
+  <code>open wanneer gewicht ≥ doel − stroom × t_cyclus</code>.
+  De software meet de stroom uit de helling van het signaal.
+  De tarra is één keer bij de start, met een lege bak.
+  Daaruit volgt een mechanische eis die nu ontbreekt: een vaste, korte <code>t_cyclus</code> (openen, wachten, sluiten).</p>
+  <form class="card card-border bg-base-200" data-lavish-question="q22"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const r=(f.get('rate')||'').trim(); const n=(f.get('n')||'').trim(); if(c){const t='Q22 regelconcept: '+c+(r?' - toevoer: '+r:'')+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q22',answer:c,rate:r,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="korte sectie Control concept in deze spec: toestandsmachine, triggerregel, tarra bij de start, en de eisen aan de mechaniek (t_cyclus, sluitsnelheid); elektronica buiten scope"><span><b>Korte sectie "Control concept" in deze spec:</b> toestandsmachine, triggerregel, tarra, en wat de mechaniek moet leveren. Elektronica (versterker, controller) blijft buiten scope.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="zelfde sectie, inclusief elektronica (HX711-klasse versterker en controller)"><span>Zelfde sectie, inclusief elektronica</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="aparte software-spec later; hier alleen een verwijzing"><span>Aparte software-spec later; hier alleen een verwijzing</span></label>
+      <label class="text-sm">Weet je ongeveer hoe snel de toevoer is (g/s)? Dan reken ik het overschot uit.
+        <input name="rate" class="input input-sm w-full mt-1" placeholder="bijv. 0,5 g/s, of: onbekend"></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>korte sectie, zonder elektronica</b>.
+      De sluitsnelheid en de cyclustijd zijn eisen aan de linkage; die horen bij Phase C.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q23 -->
+<section id="q23" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q23 - De voorkant van de deur zakt door torsie</h2>
+  <p class="max-w-3xl">De servo houdt elke deur alleen aan de achterkant vast.
+  Het gewicht van de deur wil hem openen, verdeeld over de hele lengte.
+  Een vlakke plaat van 2,4 mm is slap in torsie.
+  Grove schatting (massief PLA, G ≈ 1,2 GPa, deur 80 g): de voorkant van elke deur zakt ca. 0,45 mm.
+  De voornaad wordt dan ca. 0,5 + 0,9 = <b>1,4 mm</b>, en meer met infill en kruip.
+  De wangen helpen hier weinig: ze zitten alleen aan de uiteinden.
+  §8 zegt "door_centre_gap plus een tolerantie", maar noemt geen getal.</p>
+  <form class="card card-border bg-base-200" data-lavish-question="q23"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q23 torsie deur: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q23',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="eis: voornaad maximaal 1,0 mm totaal met 20 g product; oplossing: gesloten holle rib (torsiebuis) op het buitenvlak langs de scharnierzijde, 100 procent infill in de deur"><span><b>Eis: voornaad ≤ 1,0 mm totaal</b> met 20 g product.
+        Oplossing: een gesloten holle rib (torsiebuis) op het buitenvlak, langs de scharnierzijde.
+        Een gesloten profiel is tientallen keren stijver dan een open rib.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="beide uiteinden aandrijven (tweede link aan de voorkant)"><span>Beide uiteinden aandrijven. Meer onderdelen, en de linkage moet om de bak heen.</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="andere grens (zie opmerking)"><span>Andere grens (opmerking)</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>≤ 1,0 mm met een torsiebuis</b>.
+      De buis zit buiten de holte en print zonder support op het bed.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<!-- Q24 -->
+<section id="q24" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Q24 - Richting van de load cell</h2>
+  <p class="max-w-3xl">De spec zegt "één bracket aan de achterkant", maar niet hoe de cel ligt.
+  Het gewogen deel is ca. 400 g (body, twee deuren van 80 g, servo 56 g, linkage, bracket).
+  Het zwaartepunt ligt ca. 130 mm voor het vrije einde van de cel.
+  Dat geeft hetzelfde moment als 1 kg op 55 mm.
+  Een bar cell verdraagt buiging in zijn eigen vlak goed, maar torsie slecht.</p>
+  <div class="overflow-x-auto"><table class="table table-sm">
+    <thead><tr><th>Optie</th><th>Torsie op de cel</th><th>Opmerking</th></tr></thead>
+    <tbody>
+      <tr class="bg-base-200"><td><b>(a) Langs X, op Y = 0, achter de bak</b></td><td>Geen (zwaartepunt op de as)</td><td>Servo en crank boven of onder de cel; korte bracket</td></tr>
+      <tr><td>(b) Langs Y, achter de bak</td><td><b>Ja, ca. 100 mm arm</b> (gecorrigeerd in ronde 2)</td><td>Zwaartepunt ligt naast de lengteas van de cel; langere bracket</td></tr>
+      <tr><td>(c) Langs X, naast de bak</td><td>Ja, ca. 90 mm arm</td><td>Zwaartepunt dichter bij het midden van de cel, maar torsie</td></tr>
+    </tbody>
+  </table></div>
+  <form class="card card-border bg-base-200" data-lavish-question="q24"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q24 load cell: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q24',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(a) langs X op Y = 0 achter de bak, zwaartepunt op Y = 0 houden, moment controleren tegen de overload-spec van de cel"><span><b>(a)</b> Langs X, op Y = 0, achter de bak</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(b) langs Y achter de bak"><span>(b) Langs Y, achter de bak</span></label>
+      <label class="flex gap-2 items-start"><input type="radio" name="a" class="radio radio-sm mt-1" value="(c) langs X naast de bak"><span>(c) Langs X, naast de bak</span></label>
+      <div class="alert alert-info text-sm py-2"><div>Aanbeveling: <b>(a)</b>.
+      Houd het zwaartepunt op Y = 0 en controleer het moment tegen de overload-waarde van de cel.
+      Een mechanische overload-stop is een goedkope verzekering bij het monteren.</div></div>
+      <textarea name="n" class="textarea textarea-sm w-full" placeholder="Opmerking (optioneel)"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord in de wachtrij</button>
+    </div>
+  </form>
+</section>
+
+<section class="card card-border bg-base-200"><div class="card-body p-4 text-sm space-y-1">
+  <b>Volgende ronde (hangt af van deze antwoorden)</b>
+  <ul class="list-disc pl-5">
+    <li>Na Q17: het profiel van de concentrische naad, en of de body-lip uit de feasibility flag dan nog past.</li>
+    <li>Na Q22: <code>t_cyclus</code> en de sluitsnelheid als eis, en of de software de deuren mag laten trillen tegen bruggen bij spleet 60.</li>
+    <li>Na alles: de restart prompt voor Phase A aanpassen (printrichting en oogmaten).</li>
+  </ul>
+</div></section>
+
+</div></details>
+</main>
+
+<script>
+const R = Math.PI / 180;
+// (Y,Z) -> svg (x=Y, y=-Z)
+const P = (y, z) => `${y.toFixed(2)},${(-z).toFixed(2)}`;
+function rot(p, c, a) { const s = Math.sin(a*R), co = Math.cos(a*R), dx = p[0]-c[0], dz = p[1]-c[1]; return [c[0]+dx*co-dz*s, c[1]+dx*s+dz*co]; }
+
+// Corner detail for Q17
+(function () {
+  const n = [-Math.SQRT1_2, Math.SQRT1_2];          // product-side normal of +Y door
+  const A = [80 + 3.6*n[0], 80 + 3.6*n[1]];         // axis
+  const out = [Math.SQRT1_2, -Math.SQRT1_2];
+  const P0 = [80, 80], P1 = [68, 68];
+  const P2 = [P1[0]+2.4*out[0], P1[1]+2.4*out[1]], P3 = [P0[0]+2.4*out[0], P0[1]+2.4*out[1]];
+  const door = [P0, P1, P2, P3];
+  const open = door.map(p => rot(p, A, 45));
+  let arc = ''; for (let a = 0; a <= 45; a += 3) { const q = rot(P0, A, a); arc += (a ? ' L ' : 'M ') + P(q[0], q[1]); }
+  const e = rot(P0, A, 45);
+  document.getElementById('svg-corner').innerHTML = `
+  <svg viewBox="66 -96 24 30" role="img" aria-label="Detail hoek band en deur">
+    <rect x="80" y="-96" width="2.4" height="16" class="wallf"/>
+    <text class="tz" x="82.8" y="-92">band</text>
+    <polygon class="door" style="stroke-width:.12" points="${door.map(p=>P(p[0],p[1])).join(' ')}"/>
+    <polygon class="door-open" style="stroke-width:.15;stroke-dasharray:.5 .35" points="${open.map(p=>P(p[0],p[1])).join(' ')}"/>
+    <path d="${arc}" class="path" style="stroke-width:.18"/>
+    <circle cx="${A[0]}" cy="${-A[1]}" r=".35" class="axis"/>
+    <text class="tz" x="${A[0]-6.5}" y="${-A[1]-0.6}">as</text>
+    <circle cx="${e[0]}" cy="${-e[1]}" r=".3" fill="#d9480f"/>
+    <text class="twz" x="${e[0]+0.6}" y="${-e[1]-0.6}">+2,5 omhoog</text>
+    <text class="tz" x="71" y="-70">deur dicht</text>
+    <text class="tz" x="${open[1][0]+0.3}" y="${-open[1][1]+0.2}">45° open</text>
+  </svg>`;
+})();
+
+// Heap figure for Q19
+const loads = {
+  A13: { w: 60, d: 45, slot: 60, heap: 21, name: 'verpakking A, 13 g' },
+  A15: { w: 60, d: 45, slot: 60, heap: 30, name: 'verpakking A, 15 g' },
+  B20: { w: 105, d: 30, slot: 105, heap: 25, name: 'tray, 20 g' }
+};
+function drawHeap() {
+  const L = loads[document.getElementById('load').value];
+  const gap = +document.getElementById('gap').value;
+  const th = Math.acos((80 - L.slot/2) / 113.137) / R - 45;
+  const tipY = 80 - 113.137*Math.cos((45+th)*R), tipZ = 80 - 113.137*Math.sin((45+th)*R);
+  const mouth = -gap, peak = mouth + 1.5*L.heap, avgTop = mouth + L.heap;
+  const margin = tipZ - avgTop;
+  const top = 105, bot = mouth - L.d - 8;
+  const bw = L.w/2, taper = L.w === 60 ? 8 : 2;
+  const svg = `
+  <svg viewBox="-115 ${-top} 230 ${top - bot}" role="img" aria-label="Vooraanzicht met berg in verpakking">
+    <polyline class="wall" points="${P(-80,100)} ${P(-80,80)}"/><polyline class="wall" points="${P(80,100)} ${P(80,80)}"/>
+    <polyline class="door" style="fill:none;stroke-width:2.4;stroke-opacity:.35" points="${P(-80,80)} ${P(0,0)} ${P(80,80)}"/>
+    <line class="door-open" x1="-80" y1="-80" x2="${-tipY}" y2="${-tipZ}"/><line class="door-open" x1="80" y1="-80" x2="${tipY}" y2="${-tipZ}"/>
+    <polyline class="pkg" points="${P(-bw,mouth)} ${P(-bw+taper,mouth-L.d)} ${P(bw-taper,mouth-L.d)} ${P(bw,mouth)}"/>
+    <path class="heap" d="M ${P(-bw,mouth)} Q ${P(0, mouth + 3*L.heap)} ${P(bw,mouth)} Z"/>
+    <line x1="-112" x2="112" y1="${-avgTop}" y2="${-avgTop}" stroke="#22a06b" stroke-width=".5" stroke-dasharray="2 2"/>
+    <line x1="-112" x2="112" y1="${-tipZ}" y2="${-tipZ}" stroke="${margin < 8 ? '#d9480f' : 'currentColor'}" stroke-width=".5" stroke-dasharray="2 2"/>
+    <text class="ts" x="-112" y="${tipZ >= avgTop ? -tipZ - 2 : -tipZ + 5}">deurpunt Z = ${tipZ.toFixed(0)} (open ${th.toFixed(0)}°)</text>
+    <text class="ts" x="112" text-anchor="end" y="${avgTop > tipZ ? -avgTop - 2 : -avgTop + 5}">berg gemiddeld ${L.heap} mm boven de rand</text>
+    <text class="ts" x="${bw + 4}" y="${-mouth + 4}">rand Z = ${mouth}</text>
+    <text class="ts" x="-112" y="${-98}">band</text>
+  </svg>`;
+  document.getElementById('svg-heap').innerHTML = svg;
+  const o = document.getElementById('heap-out');
+  o.textContent = `${L.name}, gap ${gap}: marge ${margin.toFixed(0)} mm (gemiddelde berg), top ${ (tipZ - peak).toFixed(0)} mm`;
+  o.className = 'badge badge-lg ' + (margin < 0 ? 'badge-error' : margin < 10 ? 'badge-warning' : 'badge-success');
+}
+document.getElementById('load').addEventListener('change', drawHeap);
+document.getElementById('gap').addEventListener('change', drawHeap);
+drawHeap();
+
+// ---------- Round 2 figures ----------
+(function () {
+  const $ = id => document.getElementById(id);
+  const C = (y, z) => `${y.toFixed(2)},${(-z).toFixed(2)}`;
+
+  // Bead detail
+  (function () {
+    const A = [77.45, 82.55], n = [Math.SQRT1_2, -Math.SQRT1_2], d = [-Math.SQRT1_2, -Math.SQRT1_2];
+    const pt = (o, t) => [A[0] + o*n[0] + t*d[0], A[1] + o*n[1] + t*d[1]];
+    const plate = [pt(3.6, 0), pt(3.6, 30), pt(6.0, 30), pt(6.0, 0)];
+    const plateOpen = plate.map(p => rot(p, A, 45));
+    const arc = (r, a0, a1, steps = 16) => { const o = []; for (let i = 0; i <= steps; i++) { const a = (a0 + (a1 - a0) * i / steps) * R; o.push([A[0] + r*Math.cos(a), A[1] + r*Math.sin(a)]); } return o; };
+    const band = [[80, 104], [80, 88.53], ...arc(6.5, 66.9, 10), ...arc(8.9, 10, 56.2), [82.4, 104]];
+    const flow = [[78.6, 99], [78.6, 91], [73, 88.8], [70.2, 83], [69.6, 72], [66.5, 68]];
+    $('svg-bead').innerHTML = `
+    <svg viewBox="62 -104 30 40" role="img" aria-label="Scharnierbuis en holle lip van de band">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22a06b"/></marker></defs>
+      <polygon class="door" style="stroke-width:.12" points="${plate.map(p => C(...p)).join(' ')}"/>
+      <polygon class="door-open" style="stroke-width:.15;stroke-dasharray:.5 .35" points="${plateOpen.map(p => C(...p)).join(' ')}"/>
+      <circle cx="${A[0]}" cy="${-A[1]}" r="6" class="door" style="stroke-width:.12"/>
+      <circle cx="${A[0]}" cy="${-A[1]}" r="3" style="fill:var(--color-base-200)"/>
+      <circle cx="${A[0]}" cy="${-A[1]}" r=".3" class="axis"/>
+      <polygon class="wallf" points="${band.map(p => C(...p)).join(' ')}"/>
+      <polyline points="${flow.map(p => C(...p)).join(' ')}" fill="none" stroke="#22a06b" stroke-width=".25" marker-end="url(#arr)"/>
+      <text class="tz" x="83" y="-100">band</text>
+      <text class="tz" x="86.3" y="-86">holle lip</text>
+      <text class="tz" x="62.5" y="-92">product</text>
+      <text class="tz" x="63" y="-81.5">buis Ø12</text>
+      <text class="tz" x="63" y="-80.3">(hol)</text>
+      <text class="tz" x="78" y="-81.8">as</text>
+      <text class="twz" x="87.2" y="-83.6">spleet 0,5</text>
+      <text class="twz" x="87.2" y="-82.4">blijft gelijk</text>
+      <text class="tz" x="80.5" y="-66">45° open</text>
+      <text class="tz" x="64" y="-65">deur dicht</text>
+    </svg>`;
+  })();
+
+  // Door on the print bed with bead
+  $('svg-beadprint').innerHTML = `
+  <svg viewBox="-8 -74 145 84" role="img" aria-label="Deur op het printbed met scharnierbuis">
+    <rect x="0" y="-2.4" width="113.1" height="2.4" class="door"/>
+    <polygon class="cheek" points="0,-2.4 113.1,-2.4 123.7,-13 67.2,-69.6"/>
+    <circle cx="113.1" cy="-6" r="6" class="door"/>
+    <circle cx="113.1" cy="-6" r="3" style="fill:var(--color-base-200)"/>
+    <circle cx="113.1" cy="-6" r=".9" class="axis"/>
+    <line class="bed" x1="-6" y1="0" x2="135" y2="0"/>
+    <text class="t" x="30" y="-30">wang</text>
+    <text class="ts" x="96" y="-16">buis Ø12</text>
+    <text class="ts" x="-6" y="6">productvlak boven; buitenvlak op het bed</text>
+    <text class="ts" x="98" y="7">as 6,0 boven bed</text>
+  </svg>`;
+
+  // Coupon R1-H
+  (function () {
+    const D = [7.90, 8.00, 8.10, 8.20, 8.30];
+    let s = `<svg viewBox="-14 -20 128 30" role="img" aria-label="Coupon R1-H vooraanzicht">
+      <rect x="-9" y="-2" width="106" height="2" class="cheek"/>`;
+    D.forEach((dd, i) => {
+      const cx = i * 22, cy = -6, r = dd / 2, a = r * Math.SQRT1_2;
+      s += `<circle cx="${cx}" cy="${cy}" r="6" class="door"/>
+        <path d="M ${cx - a} ${cy - a} L ${cx - 2} ${cy - r - 0.6} L ${cx + 2} ${cy - r - 0.6} L ${cx + a} ${cy - a} A ${r} ${r} 0 1 1 ${cx - a} ${cy - a} Z" style="fill:var(--color-base-200);stroke:var(--color-base-content);stroke-width:.25"/>
+        <text style="font:2.8px sans-serif;fill:currentColor" x="${cx}" y="5" text-anchor="middle">H-FT D${dd.toFixed(2)}</text>`;
+    });
+    s += `<line class="bed" x1="-12" y1="0" x2="112" y2="0" style="stroke-width:.3"/>
+      <text style="font:2.8px sans-serif;fill:currentColor;opacity:.7" x="-12" y="-15">as 6,0 boven het bed · buis Ø12 · flat-top gat</text></svg>`;
+    $('svg-coupon').innerHTML = s;
+  })();
+
+  // Tray top views
+  function tray(L) {
+    const h = L / 2, m = (82.5 - h).toFixed(1).replace('.', ',');
+    return `<svg viewBox="-95 -66 190 128" role="img" aria-label="Bovenaanzicht tray en valzone ${L}">
+      <rect x="-82.5" y="-52.5" width="165" height="105" class="pkg"/>
+      <rect x="${-h}" y="-52.5" width="${L}" height="105" fill="#d9480f" fill-opacity=".18"/>
+      <line x1="${-h}" x2="${-h}" y1="-60" y2="60" stroke="var(--color-primary)" stroke-width="2"/>
+      <line x1="${h}" x2="${h}" y1="-60" y2="60" stroke="var(--color-primary)" stroke-width="2"/>
+      <text style="font:6px sans-serif;fill:currentColor" x="0" y="-56" text-anchor="middle">wangen op ±${h}</text>
+      <text style="font:600 6px sans-serif;fill:#d9480f" x="${h + 1}" y="4">${m}</text>
+      <text style="font:600 6px sans-serif;fill:#d9480f" x="${-h - 1}" y="4" text-anchor="end">${m}</text>
+      <text style="font:5px sans-serif;fill:currentColor" x="0" y="59" text-anchor="middle">tray 165 lang</text>
+    </svg>`;
+  }
+  $('svg-tray160').innerHTML = tray(160);
+  $('svg-tray150').innerHTML = tray(150);
+
+  // Twist
+  (function () {
+    const k = 7;
+    function row(y0, g1, label) {
+      const g = x => 0.5 + (g1 - 0.5) * (x + 75) / 150;
+      const xs = [-75, 75];
+      const up = [[-75, y0 - g(-75) * k / 2], [75, y0 - g(75) * k / 2], [75, y0 - g(75) * k / 2 - 16], [-75, y0 - g(-75) * k / 2 - 16]];
+      const dn = up.map(([x, y]) => [x, 2 * y0 - y]);
+      return `<polygon class="door" points="${up.map(p => p.join(',')).join(' ')}"/>
+        <polygon class="door" points="${dn.map(p => p.join(',')).join(' ')}"/>
+        <text style="font:6px sans-serif;fill:currentColor" x="-78" y="${y0 + 2}" text-anchor="end">0,5</text>
+        <text style="font:600 6px sans-serif;fill:#d9480f" x="78" y="${y0 + 2}">${String(g1).replace('.', ',')} mm</text>
+        <text style="font:6px sans-serif;fill:currentColor" x="-75" y="${y0 - 24}">${label}</text>`;
+    }
+    $('svg-twist').innerHTML = `<svg viewBox="-120 -32 245 118" role="img" aria-label="Naad achter en voor">
+      ${row(0, 1.4, 'Revision 5: vlakke plaat 2,4')}
+      ${row(58, 0.7, 'Met holle scharnierbuis (Q17b)')}
+      <text style="font:600 6px sans-serif;fill:currentColor" x="-118" y="82">ACHTER: servo houdt vast</text>
+      <text style="font:600 6px sans-serif;fill:currentColor" x="123" y="82" text-anchor="end">VOOR: alleen lager</text>
+    </svg>`;
+  })();
+
+  // Load cell top views
+  function lc(opt) {
+    const t = 'style="font:9px sans-serif;fill:currentColor"';
+    let s = `<svg viewBox="-205 -125 300 225" role="img" aria-label="Load cell optie ${opt}">
+      <rect x="-75" y="-82" width="150" height="164" fill="var(--color-primary)" fill-opacity=".12" stroke="var(--color-primary)" stroke-width="1.5"/>
+      <text ${t} x="0" y="-60" text-anchor="middle">bak</text>
+      <circle cx="-15" cy="0" r="5" fill="#d9480f"/><text ${t} x="-8" y="16">zwaartepunt</text>`;
+    const cell = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--color-base-content)" fill-opacity=".55"/>`;
+    const frame = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--color-base-content)" fill-opacity=".25" stroke="var(--color-base-content)" stroke-dasharray="3 2"/>`;
+    const brk = (pts) => `<polyline points="${pts}" fill="none" stroke="#22a06b" stroke-width="5" stroke-linejoin="round"/>`;
+    if (opt === 'a') {
+      s += frame(-200, -20, 22, 40) + cell(-185, -6.4, 80, 12.8) + brk('-110,0 -75,0');
+      s += `<line x1="-185" x2="-15" y1="0" y2="0" stroke="#22a06b" stroke-dasharray="4 3"/>
+        <text ${t} x="-200" y="-28">frame</text><text ${t} x="-180" y="28">cel</text><text ${t} x="-105" y="-10">bracket</text>`;
+    } else if (opt === 'b') {
+      s += frame(-128, -70, 26, 22) + cell(-121.4, -50, 12.8, 80) + brk('-115,25 -115,40 -75,40');
+      s += `<line x1="-115" x2="-15" y1="0" y2="0" stroke="#d9480f" stroke-width="1.5"/>
+        <text style="font:600 9px sans-serif;fill:#d9480f" x="-90" y="-6">≈100 mm</text>
+        <text ${t} x="-150" y="-78">frame</text><text ${t} x="-150" y="-30">cel</text>`;
+    } else {
+      s += frame(-60, -110, 22, 26) + cell(-45, -106.4, 80, 12.8) + brk('30,-93 30,-82');
+      s += `<line x1="-15" x2="-15" y1="-100" y2="0" stroke="#d9480f" stroke-width="1.5"/>
+        <text style="font:600 9px sans-serif;fill:#d9480f" x="-10" y="-40">≈100 mm</text>
+        <text ${t} x="-100" y="-112">frame</text><text ${t} x="40" y="-112">cel</text>`;
+    }
+    return s + `<text ${t} x="-200" y="95">achter (servo-kant)</text><text ${t} x="90" y="95" text-anchor="end">voor</text></svg>`;
+  }
+  $('svg-lc-a').innerHTML = lc('a');
+  $('svg-lc-b').innerHTML = lc('b');
+  $('svg-lc-c').innerHTML = lc('c');
+
+  // Side view of (a)
+  (function () {
+    const t = 'style="font:8px sans-serif;fill:currentColor"';
+    $('svg-lc-side').innerHTML = `<svg viewBox="-215 -150 330 265" role="img" aria-label="Zijaanzicht optie a">
+      <rect x="-75" y="-100" width="150" height="20" fill="none" stroke="var(--color-base-content)" stroke-width="2"/>
+      <rect x="-75" y="-80" width="150" height="80" fill="var(--color-primary)" fill-opacity=".15" stroke="var(--color-primary)"/>
+      <text ${t} x="0" y="-86" text-anchor="middle">band</text>
+      <text ${t} x="20" y="-15" >deuren met wangen</text>
+      <rect x="-15" y="-145" width="30" height="35" fill="none" stroke="var(--color-base-content)" stroke-dasharray="3 2"/>
+      <text ${t} x="20" y="-130">toevoer (vast, raakt niets)</text>
+      <rect x="-87.5" y="70" width="175" height="40" fill="none" stroke="var(--color-base-content)" stroke-dasharray="3 2"/>
+      <text ${t} x="0" y="94" text-anchor="middle">verpakking (vast), 70 onder de naad</text>
+      <rect x="-210" y="-115" width="22" height="50" fill="var(--color-base-content)" fill-opacity=".25" stroke="var(--color-base-content)" stroke-dasharray="3 2"/>
+      <text ${t} x="-210" y="-120">frame</text>
+      <rect x="-188" y="-96.75" width="80" height="12.75" fill="var(--color-base-content)" fill-opacity=".55"/>
+      <text ${t} x="-180" y="-102">load cell</text>
+      <polyline points="-112,-90 -75,-90" stroke="#22a06b" stroke-width="5" fill="none"/>
+      <polyline points="-100,-90 -100,-40" stroke="#22a06b" stroke-width="5" fill="none"/>
+      <rect x="-140" y="-75" width="40" height="40" fill="var(--color-base-content)" fill-opacity=".15" stroke="var(--color-base-content)"/>
+      <text ${t} x="-135" y="-52">servo</text>
+      <text style="font:8px sans-serif;fill:#22a06b" x="-108" y="-28">bracket</text>
+      <circle cx="-15" cy="-55" r="4" fill="#d9480f"/>
+      <line x1="-15" x2="-15" y1="-55" y2="-20" stroke="#d9480f" stroke-width="1.5"/>
+      <text style="font:8px sans-serif;fill:#d9480f" x="-10" y="-58">zwaartepunt</text>
+    </svg>`;
+  })();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "peak": {
+    "deg": 14.16,
+    "jac_mm_per_rad": 22.862992568399545,
+    "gravity_Nm": 0.021829961014526496,
+    "friction_Nm": 0.025431496284199773,
+    "dynamic_allowance_Nm": 0.002,
+    "total_Nm": 0.049261457298726274,
+    "transmission_angle_deg": 68.80930036183673
+  },
+  "target_stall_Nm": 0.14778437189617882,
+  "target_stall_kgf_cm": 1.5069812004729324,
+  "minimum_slider_jacobian_mm_per_rad": 20.0,
+  "minimum_transmission_angle_deg": 55.30339764373478,
+  "maximum_rod_vertical_projection_mm": 53.44155686354955,
+  "minimum_rod_vertical_projection_mm": 31.240998703626616,
+  "slider_stroke_mm": 42.200558159922934,
+  "assumptions": {
+    "PLA_density_g_cm3": 1.24,
+    "product_g": 15,
+    "product_lever_mm": 57,
+    "outer_pin_hardware_g": 4,
+    "slider_pin_hardware_g": 2,
+    "friction_each_hinge_Nm": 0.005,
+    "friction_each_rod_pivot_Nm": 0.001,
+    "slider_breakaway_N": 0.5,
+    "dynamic_allowance_Nm": 0.002
+  },
+  "candidates": [
+    {
+      "servo": "TowerPro SG51R",
+      "mass_g": 5,
+      "stall_kgf_cm": 0.6,
+      "source": "https://towerpro.com.tw/product/sg51r/",
+      "ratio": 1.194440912358502,
+      "meets_target": false
+    },
+    {
+      "servo": "TowerPro SG90 Digital",
+      "mass_g": 9,
+      "stall_kgf_cm": 1.8,
+      "source": "https://towerpro.com.tw/product/sg90-7/",
+      "ratio": 3.5833227370755063,
+      "meets_target": true
+    }
+  ],
+  "weighed_load": {
+    "printed_upper_bound_g": 160.30088604624427,
+    "servo_g": 9,
+    "hardware_allowance_g": 30,
+    "product_g": 15,
+    "total_upper_bound_g": 214.30088604624427,
+    "loaded_COM_y_mm": -6.822321453889278,
+    "loaded_COM_x_mm": -5.469441543323428,
+    "moment_about_load_end_Nm": 0.17195564572541153,
+    "torsion_about_beam_axis_Nm": 0.01149443496136428,
+    "note": "Vertical mass does not establish allowable eccentric moment, torsion, accuracy, overload or dynamic response."
+  }
+}

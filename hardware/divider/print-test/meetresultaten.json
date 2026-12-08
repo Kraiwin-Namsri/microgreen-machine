@@ -1,0 +1,1794 @@
+{
+  "export": {
+    "base_path": "hardware/divider/print-test/Microgreens_Y_print_test",
+    "size_mm": [
+      36.207109377429745,
+      23.613203435596432,
+      44.45261852581005
+    ],
+    "material_mm3": 4012.4217841257737,
+    "parameters": {
+      "theta": "15 deg",
+      "r_end": "7.5 mm",
+      "alpha": "2",
+      "wall": "1.2 mm",
+      "r_blend": "1.5 mm",
+      "outlet_gap": "2 mm",
+      "r_in": "r_end * 2 ^ ( 1 / alpha )",
+      "r_outer_end": "r_end + wall",
+      "r_outer_in": "r_in + wall",
+      "d_end": "2 * r_end",
+      "d_in": "2 * r_in",
+      "d_outer_end": "2 * r_outer_end",
+      "d_outer_in": "2 * r_outer_in",
+      "l_in": "0.8 * r_end",
+      "l_out_base": "4 * r_end",
+      "l_out_min": "( r_outer_end + outlet_gap / 2 ) / sin(theta)",
+      "l_out": "max(l_out_base; l_out_min)",
+      "x_end": "l_out * sin(theta)",
+      "drop_out": "l_out * cos(theta)",
+      "outlet_spacing": "2 * x_end",
+      "l_transition": "0.4 * r_end * input_validity",
+      "input_validity": "1 + 0 * ( sqrt(( alpha - 1 ) * ( 3 - alpha )) + sqrt(r_end / ( 1 mm )) + ( 1 mm ) / r_end + sqrt(wall / ( 1 mm )) + ( 1 mm ) / wall + sqrt(theta / ( 1 deg )) + ( 1 deg ) / theta + sqrt(( 90 deg - theta ) / ( 1 deg )) + ( 1 deg ) / ( 90 deg - theta ) + sqrt(( r_blend - wall ) / ( 1 mm )) + ( 1 mm ) / ( r_blend - wall ) )",
+      "area_s01_u": "0.1",
+      "area_s01_mix": "area_s01_u ^ 2 * ( 3 - 2 * area_s01_u )",
+      "area_s01_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s01_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s01_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s01_u) / ( 1 rad ) + area_s01_u * sqrt(1 - area_s01_u ^ 2) ) ))",
+      "area_s01_a": "area_s01_b / cos(theta)",
+      "area_s01_x": "area_s01_u * area_s01_a",
+      "area_s01_drop": "area_s01_x / tan(theta)",
+      "area_s02_u": "0.22",
+      "area_s02_mix": "area_s02_u ^ 2 * ( 3 - 2 * area_s02_u )",
+      "area_s02_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s02_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s02_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s02_u) / ( 1 rad ) + area_s02_u * sqrt(1 - area_s02_u ^ 2) ) ))",
+      "area_s02_a": "area_s02_b / cos(theta)",
+      "area_s02_x": "area_s02_u * area_s02_a",
+      "area_s02_drop": "area_s02_x / tan(theta)",
+      "area_s03_u": "0.34",
+      "area_s03_mix": "area_s03_u ^ 2 * ( 3 - 2 * area_s03_u )",
+      "area_s03_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s03_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s03_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s03_u) / ( 1 rad ) + area_s03_u * sqrt(1 - area_s03_u ^ 2) ) ))",
+      "area_s03_a": "area_s03_b / cos(theta)",
+      "area_s03_x": "area_s03_u * area_s03_a",
+      "area_s03_drop": "area_s03_x / tan(theta)",
+      "area_s04_u": "0.46",
+      "area_s04_mix": "area_s04_u ^ 2 * ( 3 - 2 * area_s04_u )",
+      "area_s04_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s04_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s04_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s04_u) / ( 1 rad ) + area_s04_u * sqrt(1 - area_s04_u ^ 2) ) ))",
+      "area_s04_a": "area_s04_b / cos(theta)",
+      "area_s04_x": "area_s04_u * area_s04_a",
+      "area_s04_drop": "area_s04_x / tan(theta)",
+      "area_s05_u": "0.58",
+      "area_s05_mix": "area_s05_u ^ 2 * ( 3 - 2 * area_s05_u )",
+      "area_s05_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s05_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s05_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s05_u) / ( 1 rad ) + area_s05_u * sqrt(1 - area_s05_u ^ 2) ) ))",
+      "area_s05_a": "area_s05_b / cos(theta)",
+      "area_s05_x": "area_s05_u * area_s05_a",
+      "area_s05_drop": "area_s05_x / tan(theta)",
+      "area_s06_u": "0.7",
+      "area_s06_mix": "area_s06_u ^ 2 * ( 3 - 2 * area_s06_u )",
+      "area_s06_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s06_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s06_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s06_u) / ( 1 rad ) + area_s06_u * sqrt(1 - area_s06_u ^ 2) ) ))",
+      "area_s06_a": "area_s06_b / cos(theta)",
+      "area_s06_x": "area_s06_u * area_s06_a",
+      "area_s06_drop": "area_s06_x / tan(theta)",
+      "area_s07_u": "0.8",
+      "area_s07_mix": "area_s07_u ^ 2 * ( 3 - 2 * area_s07_u )",
+      "area_s07_b": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s07_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s07_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s07_u) / ( 1 rad ) + area_s07_u * sqrt(1 - area_s07_u ^ 2) ) ))",
+      "area_s07_a": "area_s07_b / cos(theta)",
+      "area_s07_x": "area_s07_u * area_s07_a",
+      "area_s07_drop": "area_s07_x / tan(theta)",
+      "area_s08_u": "0.9",
+      "area_s08_mix": "area_s08_u ^ 2 * ( 3 - 2 * area_s08_u )",
+      "area_s08_b": "r_end",
+      "area_s08_a": "area_s08_b / cos(theta)",
+      "area_s08_x": "area_s08_u * area_s08_a",
+      "area_s08_drop": "area_s08_x / tan(theta)"
+    },
+    "files": {
+      "f3d": 540323,
+      "stl": 2759384,
+      "3mf": 907776
+    }
+  },
+  "area": {
+    "inlet_area_mm2": 353.42917352885183,
+    "min": {
+      "z_mm": -6.25,
+      "area_mm2": 353.38179757362553,
+      "inlet_ratio": 0.999865953467414,
+      "connected_sections": 1
+    },
+    "max": {
+      "z_mm": -37.5,
+      "area_mm2": 373.03298631292705,
+      "inlet_ratio": 1.0554674436983762,
+      "connected_sections": 1
+    },
+    "samples": 162,
+    "rows": [
+      {
+        "z_mm": -39.75,
+        "area_mm2": 366.387695886407,
+        "inlet_ratio": 1.0366651180154978,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -39.5,
+        "area_mm2": 367.1233752067202,
+        "inlet_ratio": 1.0387466646885348,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -39.25,
+        "area_mm2": 368.8801794608138,
+        "inlet_ratio": 1.0437174039078034,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -39.0,
+        "area_mm2": 370.4267238096085,
+        "inlet_ratio": 1.0480932292912972,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -38.75,
+        "area_mm2": 371.35192716436774,
+        "inlet_ratio": 1.0507110192872995,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -38.5,
+        "area_mm2": 372.0032909363414,
+        "inlet_ratio": 1.0525540017594879,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -38.25,
+        "area_mm2": 372.46152209589116,
+        "inlet_ratio": 1.0538505307216401,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -38.0,
+        "area_mm2": 372.77127481219316,
+        "inlet_ratio": 1.054726951627162,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -37.75,
+        "area_mm2": 372.9543918806879,
+        "inlet_ratio": 1.05524506694477,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -37.5,
+        "area_mm2": 373.03298631292705,
+        "inlet_ratio": 1.0554674436983762,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -37.25,
+        "area_mm2": 373.02234119854273,
+        "inlet_ratio": 1.0554373241859487,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -37.0,
+        "area_mm2": 372.93216820036633,
+        "inlet_ratio": 1.0551821867922921,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -36.75,
+        "area_mm2": 372.7698564760569,
+        "inlet_ratio": 1.0547229385568144,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -36.5,
+        "area_mm2": 372.5387032422192,
+        "inlet_ratio": 1.054068908694113,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -36.25,
+        "area_mm2": 372.2445034142194,
+        "inlet_ratio": 1.0532364934606386,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -36.0,
+        "area_mm2": 371.8935926435339,
+        "inlet_ratio": 1.0522436190830602,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -35.75,
+        "area_mm2": 371.4894388089049,
+        "inlet_ratio": 1.0511000976510467,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -35.5,
+        "area_mm2": 371.03408319725645,
+        "inlet_ratio": 1.049811704825118,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -35.25,
+        "area_mm2": 370.52904685735336,
+        "inlet_ratio": 1.0483827442929117,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -35.0,
+        "area_mm2": 369.9792683551738,
+        "inlet_ratio": 1.0468271893377556,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -34.75,
+        "area_mm2": 369.3874892632323,
+        "inlet_ratio": 1.0451527970230723,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -34.5,
+        "area_mm2": 368.74867397669266,
+        "inlet_ratio": 1.043345319501731,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -34.25,
+        "area_mm2": 368.0689203974531,
+        "inlet_ratio": 1.041422010306702,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -34.0,
+        "area_mm2": 367.3540046549588,
+        "inlet_ratio": 1.0393992125411522,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -33.75,
+        "area_mm2": 366.60271893399914,
+        "inlet_ratio": 1.0372735087871061,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -33.5,
+        "area_mm2": 365.81698488386326,
+        "inlet_ratio": 1.0350503361998218,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -33.25,
+        "area_mm2": 364.9980668915923,
+        "inlet_ratio": 1.0327332722628118,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -33.0,
+        "area_mm2": 364.14713595732,
+        "inlet_ratio": 1.030325630228692,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -32.75,
+        "area_mm2": 363.2652806464842,
+        "inlet_ratio": 1.0278304901076012,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -32.5,
+        "area_mm2": 362.3537712441637,
+        "inlet_ratio": 1.0252514460710849,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -32.25,
+        "area_mm2": 361.4131621836248,
+        "inlet_ratio": 1.0225900668443864,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -32.0,
+        "area_mm2": 360.75133759669677,
+        "inlet_ratio": 1.0207174863204869,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -31.750000000000004,
+        "area_mm2": 361.53151737693673,
+        "inlet_ratio": 1.0229249435387187,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -31.500000000000004,
+        "area_mm2": 362.26011745047174,
+        "inlet_ratio": 1.0249864600407668,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -31.25,
+        "area_mm2": 362.91273762518307,
+        "inlet_ratio": 1.0268329974055102,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -31.0,
+        "area_mm2": 363.4889311804884,
+        "inlet_ratio": 1.0284632916722574,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -30.75,
+        "area_mm2": 363.99011124181214,
+        "inlet_ratio": 1.0298813411680579,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -30.500000000000004,
+        "area_mm2": 364.41715658031205,
+        "inlet_ratio": 1.0310896323066643,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -30.250000000000004,
+        "area_mm2": 364.77358689650316,
+        "inlet_ratio": 1.0320981238033686,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -30.0,
+        "area_mm2": 365.060398630633,
+        "inlet_ratio": 1.0329096350073423,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -29.75,
+        "area_mm2": 365.2755755504809,
+        "inlet_ratio": 1.033518461148375,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -29.5,
+        "area_mm2": 365.3812677289565,
+        "inlet_ratio": 1.0338175088399402,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -29.250000000000004,
+        "area_mm2": 365.36887817316017,
+        "inlet_ratio": 1.033782453567981,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -29.000000000000004,
+        "area_mm2": 365.26652541097496,
+        "inlet_ratio": 1.0334928544916986,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -28.75,
+        "area_mm2": 365.09429867803686,
+        "inlet_ratio": 1.0330055525205046,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -28.5,
+        "area_mm2": 364.8713813427352,
+        "inlet_ratio": 1.032374825483809,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -28.25,
+        "area_mm2": 364.6161069075142,
+        "inlet_ratio": 1.0316525465822906,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -28.000000000000004,
+        "area_mm2": 364.3492722751315,
+        "inlet_ratio": 1.0308975590137248,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -27.750000000000004,
+        "area_mm2": 364.0870726650985,
+        "inlet_ratio": 1.0301556858757068,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -27.5,
+        "area_mm2": 363.85086055099083,
+        "inlet_ratio": 1.029487342309868,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -27.25,
+        "area_mm2": 363.6460617123522,
+        "inlet_ratio": 1.0289078801319336,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -27.0,
+        "area_mm2": 363.47058611976905,
+        "inlet_ratio": 1.0284113857683497,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -26.750000000000004,
+        "area_mm2": 363.2990028565416,
+        "inlet_ratio": 1.0279259044440034,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -26.500000000000004,
+        "area_mm2": 363.1308994214169,
+        "inlet_ratio": 1.0274502690190999,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -26.25,
+        "area_mm2": 362.96598512098547,
+        "inlet_ratio": 1.0269836569995405,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -26.0,
+        "area_mm2": 362.8038937380047,
+        "inlet_ratio": 1.026525032202492,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -25.75,
+        "area_mm2": 362.6436877640088,
+        "inlet_ratio": 1.0260717420216154,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -25.500000000000004,
+        "area_mm2": 362.47356978120473,
+        "inlet_ratio": 1.0255904065927783,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -25.250000000000004,
+        "area_mm2": 362.29726415967787,
+        "inlet_ratio": 1.0250915637276958,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -25.0,
+        "area_mm2": 362.1230803378416,
+        "inlet_ratio": 1.0245987243276624,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -24.75,
+        "area_mm2": 361.95082964980327,
+        "inlet_ratio": 1.0241113545773997,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -24.5,
+        "area_mm2": 361.7765415034136,
+        "inlet_ratio": 1.023618219999262,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -24.250000000000004,
+        "area_mm2": 361.5973433670447,
+        "inlet_ratio": 1.0231111929913337,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -24.000000000000004,
+        "area_mm2": 361.41978730170115,
+        "inlet_ratio": 1.0226088120939938,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -23.75,
+        "area_mm2": 361.24527520304497,
+        "inlet_ratio": 1.0221150438605633,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -23.5,
+        "area_mm2": 361.07455229539016,
+        "inlet_ratio": 1.0216319968445227,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -23.25,
+        "area_mm2": 360.90768836444335,
+        "inlet_ratio": 1.0211598684990306,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -23.000000000000004,
+        "area_mm2": 360.744694419219,
+        "inlet_ratio": 1.020698689973226,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -22.75,
+        "area_mm2": 360.5838180862641,
+        "inlet_ratio": 1.0202435030644923,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -22.5,
+        "area_mm2": 360.4087999789196,
+        "inlet_ratio": 1.0197483031193462,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -22.25,
+        "area_mm2": 360.229088512541,
+        "inlet_ratio": 1.0192398236846005,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -22.0,
+        "area_mm2": 360.0345513397536,
+        "inlet_ratio": 1.0186893960816807,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -21.750000000000004,
+        "area_mm2": 359.83761196070805,
+        "inlet_ratio": 1.0181321716254221,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -21.5,
+        "area_mm2": 359.6443230995346,
+        "inlet_ratio": 1.0175852760218602,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -21.25,
+        "area_mm2": 359.45410694807646,
+        "inlet_ratio": 1.0170470744083406,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -21.0,
+        "area_mm2": 359.26699654083683,
+        "inlet_ratio": 1.0165176602533872,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -20.75,
+        "area_mm2": 359.0828039342324,
+        "inlet_ratio": 1.0159965017854393,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -20.500000000000004,
+        "area_mm2": 358.9032811265392,
+        "inlet_ratio": 1.0154885561455795,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -20.25,
+        "area_mm2": 358.72074738346805,
+        "inlet_ratio": 1.014972091301298,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -20.0,
+        "area_mm2": 358.5416601600733,
+        "inlet_ratio": 1.0144653781128912,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -19.75,
+        "area_mm2": 358.36740480981666,
+        "inlet_ratio": 1.013972336328828,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -19.5,
+        "area_mm2": 358.19582945606743,
+        "inlet_ratio": 1.0134868773837271,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -19.25,
+        "area_mm2": 358.02713077705835,
+        "inlet_ratio": 1.0130095577631517,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -19.0,
+        "area_mm2": 357.86284595462786,
+        "inlet_ratio": 1.0125447268019998,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -18.75,
+        "area_mm2": 357.7023700538842,
+        "inlet_ratio": 1.012090672884658,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -18.5,
+        "area_mm2": 357.54550745846194,
+        "inlet_ratio": 1.0116468425300327,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -18.25,
+        "area_mm2": 357.39215144119885,
+        "inlet_ratio": 1.0112129337620273,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -18.0,
+        "area_mm2": 357.23409568771393,
+        "inlet_ratio": 1.0107657274606718,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -17.75,
+        "area_mm2": 357.07207120109575,
+        "inlet_ratio": 1.0103072919416103,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -17.5,
+        "area_mm2": 356.91343935928666,
+        "inlet_ratio": 1.0098584556437313,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -17.25,
+        "area_mm2": 356.75973823752105,
+        "inlet_ratio": 1.0094235704297267,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -17.0,
+        "area_mm2": 356.6118811211775,
+        "inlet_ratio": 1.0090052203686175,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -16.75,
+        "area_mm2": 356.4696761193952,
+        "inlet_ratio": 1.0086028625203323,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -16.5,
+        "area_mm2": 356.3257291803233,
+        "inlet_ratio": 1.0081955759977326,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -16.25,
+        "area_mm2": 356.179106558078,
+        "inlet_ratio": 1.007780718840409,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -16.0,
+        "area_mm2": 356.0375692082157,
+        "inlet_ratio": 1.0073802500606277,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -15.750000000000002,
+        "area_mm2": 355.9009280912361,
+        "inlet_ratio": 1.006993634786016,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -15.5,
+        "area_mm2": 355.7689942158777,
+        "inlet_ratio": 1.0066203382806904,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -15.250000000000002,
+        "area_mm2": 355.6415785656363,
+        "inlet_ratio": 1.006259825737345,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -15.0,
+        "area_mm2": 355.5184920271742,
+        "inlet_ratio": 1.0059115620746906,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -14.75,
+        "area_mm2": 355.39954532061466,
+        "inlet_ratio": 1.0055750117402293,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -14.500000000000002,
+        "area_mm2": 355.2845489317136,
+        "inlet_ratio": 1.005249638518339,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -14.25,
+        "area_mm2": 355.1733130459278,
+        "inlet_ratio": 1.0049349053437253,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -14.000000000000002,
+        "area_mm2": 355.0656474843189,
+        "inlet_ratio": 1.0046302741200663,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -13.75,
+        "area_mm2": 354.961683788318,
+        "inlet_ratio": 1.004336117033477,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -13.5,
+        "area_mm2": 354.86389852845554,
+        "inlet_ratio": 1.0040594413451458,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -13.250000000000002,
+        "area_mm2": 354.76247823293596,
+        "inlet_ratio": 1.0037724806098254,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -13.0,
+        "area_mm2": 354.6577858344683,
+        "inlet_ratio": 1.0034762617170203,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -12.750000000000002,
+        "area_mm2": 354.5571826354545,
+        "inlet_ratio": 1.0031916128918843,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -12.5,
+        "area_mm2": 354.46253011958225,
+        "inlet_ratio": 1.0029238010558459,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -12.25,
+        "area_mm2": 354.37358177941434,
+        "inlet_ratio": 1.002672128735534,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -12.000000000000002,
+        "area_mm2": 354.29009088180135,
+        "inlet_ratio": 1.0024358978189423,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -11.75,
+        "area_mm2": 354.21181038742793,
+        "inlet_ratio": 1.002214409327792,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -11.500000000000002,
+        "area_mm2": 354.13849287220967,
+        "inlet_ratio": 1.0020069631951305,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -11.25,
+        "area_mm2": 354.06989045074,
+        "inlet_ratio": 1.001812858048731,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -11.0,
+        "area_mm2": 354.00575471147226,
+        "inlet_ratio": 1.0016313910276946,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -10.75,
+        "area_mm2": 353.9458366307758,
+        "inlet_ratio": 1.001461857539278,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -10.5,
+        "area_mm2": 353.8830401407144,
+        "inlet_ratio": 1.001284179818352,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -10.250000000000002,
+        "area_mm2": 353.8215936263841,
+        "inlet_ratio": 1.0011103217473931,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -10.0,
+        "area_mm2": 353.7636033199174,
+        "inlet_ratio": 1.0009462427442717,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -9.75,
+        "area_mm2": 353.7088521898989,
+        "inlet_ratio": 1.0007913287356973,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -9.5,
+        "area_mm2": 353.6584962929451,
+        "inlet_ratio": 1.000648850692781,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -9.25,
+        "area_mm2": 353.61329295120834,
+        "inlet_ratio": 1.0005209513988846,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -9.0,
+        "area_mm2": 353.573359815923,
+        "inlet_ratio": 1.0004079637389058,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -8.75,
+        "area_mm2": 353.5388137581451,
+        "inlet_ratio": 1.000310218390289,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -8.5,
+        "area_mm2": 353.5097708951167,
+        "inlet_ratio": 1.000228043897622,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -8.25,
+        "area_mm2": 353.48634661585214,
+        "inlet_ratio": 1.0001617667450298,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -8.0,
+        "area_mm2": 353.468655605987,
+        "inlet_ratio": 1.000111711426482,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -7.75,
+        "area_mm2": 353.4568118719039,
+        "inlet_ratio": 1.0000782005140552,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -7.5,
+        "area_mm2": 353.4439094639664,
+        "inlet_ratio": 1.00004169416737,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -7.250000000000001,
+        "area_mm2": 353.42640986125826,
+        "inlet_ratio": 0.9999921804202919,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -7.000000000000001,
+        "area_mm2": 353.40648506158715,
+        "inlet_ratio": 0.9999358047694871,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.75,
+        "area_mm2": 353.3922518412722,
+        "inlet_ratio": 0.999895532994034,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.5,
+        "area_mm2": 353.3839860660331,
+        "inlet_ratio": 0.9998721456342512,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.25,
+        "area_mm2": 353.38179757362553,
+        "inlet_ratio": 0.999865953467414,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.100000000000001,
+        "area_mm2": 353.38344710338583,
+        "inlet_ratio": 0.9998706206819051,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.000000000000001,
+        "area_mm2": 353.4236993811634,
+        "inlet_ratio": 0.9999845113304208,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -5.9,
+        "area_mm2": 353.4049973961257,
+        "inlet_ratio": 0.9999315955372763,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -5.750000000000001,
+        "area_mm2": 353.4102574679603,
+        "inlet_ratio": 0.9999464784960941,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -5.5,
+        "area_mm2": 353.41520971325895,
+        "inlet_ratio": 0.9999604904839818,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -5.25,
+        "area_mm2": 353.41625554765795,
+        "inlet_ratio": 0.999963449590013,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -5.0,
+        "area_mm2": 353.4143395970167,
+        "inlet_ratio": 0.9999580285586301,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -4.75,
+        "area_mm2": 353.4103438204301,
+        "inlet_ratio": 0.9999467228236038,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -4.5,
+        "area_mm2": 353.4050486131734,
+        "inlet_ratio": 0.9999317404518774,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -4.25,
+        "area_mm2": 353.52552133923075,
+        "inlet_ratio": 1.0002726085382736,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -4.0,
+        "area_mm2": 353.51498360419066,
+        "inlet_ratio": 1.0002427928472402,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -3.75,
+        "area_mm2": 353.50605505980405,
+        "inlet_ratio": 1.0002175302343737,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -3.5000000000000004,
+        "area_mm2": 353.49925345516965,
+        "inlet_ratio": 1.0001982856299556,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -3.25,
+        "area_mm2": 353.4949806380707,
+        "inlet_ratio": 1.000186196030627,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -3.0000000000000004,
+        "area_mm2": 353.42917352883666,
+        "inlet_ratio": 0.9999999999999571,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -2.75,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -2.5,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -2.25,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -2.0,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -1.7500000000000002,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -1.5000000000000002,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -1.25,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -1.0,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -0.7500000000000001,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -0.5,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -0.25,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -0.1,
+        "area_mm2": 353.42917352885183,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      }
+    ]
+  },
+  "surface_checks": {
+    "wall_samples": 418,
+    "max_wall_offset_residual_mm": 7.812107306560641e-09,
+    "max_mirror_residual_mm": 1.174898960515463e-06,
+    "tangency_samples": 288,
+    "max_tangent_angle_deg": 0.0007775342424325006,
+    "sketches": [
+      {
+        "name": "Centerlines_XZ",
+        "fully_constrained": true
+      },
+      {
+        "name": "Inlet_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Junction_ellipse",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_01",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_02",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_03",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_04",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_05",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_06",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_07",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_08",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_01",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_02",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_03",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_04",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_05",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_06",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_07",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_08",
+        "fully_constrained": true
+      },
+      {
+        "name": "Inlet_transition_tangent_profile",
+        "fully_constrained": true
+      }
+    ],
+    "features": [
+      {
+        "name": "Sketch1",
+        "health": "0"
+      },
+      {
+        "name": " Microgreens_Y_01:1",
+        "health": "0"
+      },
+      {
+        "name": "Centerlines_XZ",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Junction_ellipse_plane",
+        "health": "0"
+      },
+      {
+        "name": "Junction_ellipse",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_transition_tangent_plane",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_transition_tangent_profile",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_area_transition",
+        "health": "0"
+      },
+      {
+        "name": "Right_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Right_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Left_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Left_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_01_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_01",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_02_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_02",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_03_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_03",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_04_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_04",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_05_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_05",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_06_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_06",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_07_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_07",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_08_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_08",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_preserving_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_01_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_01",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_02_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_02",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_03_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_03",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_04_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_04",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_05_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_05",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_06_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_06",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_07_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_07",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_08_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_08",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_preserving_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Lumen_crotch_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_to_branches_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Branches_to_cylinders_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Constant_wall_outward",
+        "health": "0"
+      }
+    ]
+  },
+  "regeneration": [
+    {
+      "test": "baseline",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -9.69999999999995,
+            0.0,
+            -42.20089283341811
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            9.700000000000006,
+            0.0,
+            -42.20089283341812
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 3.473460355002459e-13,
+      "volume_mm3": 4012.421809130136,
+      "l_out_mm": 37.47792206001585,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "alpha_1.8",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -9.69999999999995,
+            0.0,
+            -42.20089283341811
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            9.700000000000006,
+            0.0,
+            -42.20089283341812
+          ]
+        },
+        {
+          "radii_mm": [
+            11.023008692066991,
+            12.223008692066992
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 8.130067469702209e-13,
+      "volume_mm3": 4075.442960374236,
+      "l_out_mm": 37.47792206001585,
+      "area_ratio": 0.9258747122872905
+    },
+    {
+      "test": "alpha_2.5",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -9.69999999999995,
+            0.0,
+            -42.20089283341811
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            9.700000000000006,
+            0.0,
+            -42.20089283341812
+          ]
+        },
+        {
+          "radii_mm": [
+            9.896309330796706,
+            11.096309330796705
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 8.828296297281843e-11,
+      "volume_mm3": 3903.518055128452,
+      "l_out_mm": 37.47792206001585,
+      "area_ratio": 1.148698354997035
+    },
+    {
+      "test": "radius_7",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.000000000000001,
+            8.200000000000001
+          ],
+          "center_mm": [
+            -9.199999999999948,
+            0.0,
+            -39.934867429633655
+          ]
+        },
+        {
+          "radii_mm": [
+            7.000000000000001,
+            8.200000000000001
+          ],
+          "center_mm": [
+            9.200000000000006,
+            0.0,
+            -39.934867429633684
+          ]
+        },
+        {
+          "radii_mm": [
+            9.899494936611667,
+            11.099494936611666
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 8.153604280554676e-10,
+      "volume_mm3": 3567.464007303582,
+      "l_out_mm": 35.54607040743772,
+      "area_ratio": 0.9999999999999999
+    },
+    {
+      "test": "radius_8",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            8.0,
+            9.2
+          ],
+          "center_mm": [
+            -10.199999999999942,
+            0.0,
+            -44.466918237202535
+          ]
+        },
+        {
+          "radii_mm": [
+            8.0,
+            9.2
+          ],
+          "center_mm": [
+            10.20000000000001,
+            0.0,
+            -44.46691823720256
+          ]
+        },
+        {
+          "radii_mm": [
+            11.313708498984763,
+            12.513708498984762
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 1.4512463157741705e-12,
+      "volume_mm3": 4481.295238375733,
+      "l_out_mm": 39.40977371259399,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "wall_1.0",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.5
+          ],
+          "center_mm": [
+            -9.499999999999943,
+            0.0,
+            -41.454482671904316
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.5
+          ],
+          "center_mm": [
+            9.500000000000004,
+            0.0,
+            -41.45448267190433
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.606601717798215
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 3.0351269892109267e-13,
+      "volume_mm3": 3236.949908794723,
+      "l_out_mm": 36.70518139898459,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "wall_1.3",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.8
+          ],
+          "center_mm": [
+            -9.799999999999944,
+            0.0,
+            -42.57409791417498
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.8
+          ],
+          "center_mm": [
+            9.800000000000006,
+            0.0,
+            -42.574097914175006
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.906601717798214
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 7.443547781559584e-11,
+      "volume_mm3": 4413.477324820603,
+      "l_out_mm": 37.86429239053148,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "baseline_restored",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -9.699999999999948,
+            0.0,
+            -42.2008928334181
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            9.700000000000006,
+            0.0,
+            -42.20089283341812
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 1.4539695281243662e-12,
+      "volume_mm3": 4012.4217841257737,
+      "l_out_mm": 37.47792206001585,
+      "area_ratio": 0.9999999999999998
+    }
+  ],
+  "mesh": {
+    "stl": {
+      "vertices": 27591,
+      "triangles": 55186,
+      "nonmanifold_edges": 0,
+      "closed": true,
+      "size_mm": [
+        36.20559310913086,
+        23.6124267578125,
+        44.452415466308594
+      ],
+      "volume_mm3": 4007.381051228585
+    },
+    "3mf": {
+      "vertices": 27591,
+      "triangles": 55186,
+      "nonmanifold_edges": 0,
+      "closed": true,
+      "size_mm": [
+        36.205592,
+        23.612427,
+        44.452416
+      ],
+      "volume_mm3": 4007.381203019441,
+      "unit": "millimeter"
+    }
+  }
+}

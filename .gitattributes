@@ -1,0 +1,6 @@
+# CAD sources are stored with Git LFS (run `git lfs install` before cloning).
+*.f3d filter=lfs diff=lfs merge=lfs -text
+*.step filter=lfs diff=lfs merge=lfs -text
+*.stp filter=lfs diff=lfs merge=lfs -text
+# Presentation exports (large PDFs)
+docs/presentations/*.pdf filter=lfs diff=lfs merge=lfs -text
