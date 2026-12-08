@@ -1,0 +1,372 @@
+{
+  "restored_theta": "20 deg",
+  "variants": [
+    {
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            7.9
+          ],
+          "center_mm": [
+            -8.89999999999998,
+            0.0,
+            -107.72746549457592
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            7.9
+          ],
+          "center_mm": [
+            8.900000000000007,
+            0.0,
+            -107.72746549457595
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.006601717798215
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 43,
+      "solid": true,
+      "wall_samples": 40,
+      "max_wall_offset_error_mm": 1.0176595142527463e-09,
+      "volume_mm3": 3259.6954173541762,
+      "l_out_mm": 102.11604788646171,
+      "area_ratio": 0.9999999999999998,
+      "angle": 5,
+      "wall_mm": 0.4,
+      "tangent_angle_deg": 0.007614190995918488,
+      "size_mm": [
+        33.53987622984957,
+        22.01320343559643,
+        108.41599586228244
+      ],
+      "file": "hardware/divider/angle-variants/Microgreens_Y_theta_05_wall_0p4.3mf",
+      "volume_low_accuracy_mm3": 3259.803824038451,
+      "mesh_export_settings": {
+        "volume_low_mm3": 3259.803824038451,
+        "volume_high_mm3": 3259.6954173541762,
+        "accuracy": "3",
+        "file": "hardware/divider/angle-variants/Microgreens_Y_theta_05_wall_0p4.3mf",
+        "surface_deviation_mm": 0.002,
+        "maximum_edge_length_mm": 1159.2481449072116,
+        "normal_deviation_rad": 10.0
+      },
+      "mesh": {
+        "vertices": 199573,
+        "triangles": 399150,
+        "closed": true,
+        "consistent_orientation": true,
+        "volume_mm3": 3204.3100680843545,
+        "size_mm": [
+          33.539478,
+          22.013202,
+          108.415976
+        ],
+        "euler_characteristic": -2
+      }
+    },
+    {
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -9.699999999999996,
+            0.0,
+            -42.200892833418074
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            9.700000000000005,
+            0.0,
+            -42.20089283341812
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 53,
+      "solid": true,
+      "wall_samples": 50,
+      "max_wall_offset_error_mm": 4.357618561911528e-13,
+      "volume_mm3": 4012.421832907229,
+      "l_out_mm": 37.47792206001585,
+      "area_ratio": 0.9999999999999998,
+      "angle": 15,
+      "tangent_angle_deg": 0.0007770433121984842,
+      "size_mm": [
+        36.20710937742978,
+        23.613203435596432,
+        44.45261852581005
+      ],
+      "file": "hardware/divider/angle-variants/Microgreens_Y_theta_15.3mf",
+      "wall_mm": 1.2,
+      "mesh": {
+        "vertices": 27589,
+        "triangles": 55182,
+        "closed": true,
+        "consistent_orientation": true,
+        "volume_mm3": 4007.381334847352,
+        "size_mm": [
+          36.205592,
+          23.612427,
+          44.452416
+        ],
+        "euler_characteristic": -2
+      }
+    },
+    {
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -12.678547852220962,
+            0.0,
+            -33.189233611099475
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            12.678547852220989,
+            0.0,
+            -33.189233611099496
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 2.3186453941782858e-10,
+      "volume_mm3": 3437.4576058727457,
+      "l_out_mm": 30.0,
+      "area_ratio": 0.9999999999999998,
+      "angle": 25,
+      "tangent_angle_deg": 0.0028676110192821613,
+      "size_mm": [
+        41.12685119887966,
+        23.613203435596432,
+        36.866012488243584
+      ],
+      "file": "hardware/divider/angle-variants/Microgreens_Y_theta_25.3mf",
+      "wall_mm": 1.2,
+      "mesh": {
+        "vertices": 22948,
+        "triangles": 45900,
+        "closed": true,
+        "consistent_orientation": true,
+        "volume_mm3": 3432.2559737856786,
+        "size_mm": [
+          41.126852,
+          23.61245,
+          36.866012
+        ],
+        "euler_characteristic": -2
+      }
+    },
+    {
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -17.207293090531365,
+            0.0,
+            -30.574561328669716
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            17.207293090531387,
+            0.0,
+            -30.57456132866975
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 3.1683690507561093e-09,
+      "volume_mm3": 3544.885414954041,
+      "l_out_mm": 30.0,
+      "area_ratio": 0.9999999999999998,
+      "angle": 35,
+      "tangent_angle_deg": 0.00632332544928805,
+      "size_mm": [
+        48.66783175169121,
+        23.613203435596432,
+        35.56467632492385
+      ],
+      "file": "hardware/divider/angle-variants/Microgreens_Y_theta_35.3mf",
+      "wall_mm": 1.2,
+      "mesh": {
+        "vertices": 23978,
+        "triangles": 47960,
+        "closed": true,
+        "consistent_orientation": true,
+        "volume_mm3": 3535.735366096434,
+        "size_mm": [
+          48.667832,
+          23.613204,
+          35.56468
+        ],
+        "euler_characteristic": -2
+      }
+    },
+    {
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            -21.213203435596398,
+            0.0,
+            -27.2132034355964
+          ]
+        },
+        {
+          "radii_mm": [
+            7.5,
+            8.7
+          ],
+          "center_mm": [
+            21.213203435596423,
+            0.0,
+            -27.21320343559643
+          ]
+        },
+        {
+          "radii_mm": [
+            10.606601717798213,
+            11.806601717798216
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 5.3000442626955575e-11,
+      "volume_mm3": 3566.0793153964305,
+      "l_out_mm": 30.0,
+      "area_ratio": 0.9999999999999998,
+      "angle": 45,
+      "tangent_angle_deg": 0.01138822512330495,
+      "corner_residuals": [
+        {
+          "length_mm": 0.024037796453558163,
+          "angle_deg": 0.011286377800106691,
+          "length_times_angle_mm": 4.735072191398958e-06
+        },
+        {
+          "length_mm": 0.024077751823591925,
+          "angle_deg": 0.011230371426553237,
+          "length_times_angle_mm": 4.719406881157207e-06
+        },
+        {
+          "length_mm": 0.02407732258656259,
+          "angle_deg": 0.011302590009152826,
+          "length_times_angle_mm": 4.749671058265212e-06
+        },
+        {
+          "length_mm": 0.02403804472161873,
+          "angle_deg": 0.01138822512330495,
+          "length_times_angle_mm": 4.777850430525358e-06
+        }
+      ],
+      "size_mm": [
+        54.73006486383875,
+        23.613203435596432,
+        33.36503243191939
+      ],
+      "file": "hardware/divider/angle-variants/Microgreens_Y_theta_45.3mf",
+      "wall_mm": 1.2,
+      "mesh": {
+        "vertices": 24810,
+        "triangles": 49624,
+        "closed": true,
+        "consistent_orientation": true,
+        "volume_mm3": 3558.368524380792,
+        "size_mm": [
+          54.730064,
+          23.612355,
+          33.365032
+        ],
+        "euler_characteristic": -2
+      }
+    }
+  ]
+}

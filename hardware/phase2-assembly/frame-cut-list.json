@@ -1,0 +1,287 @@
+[
+  {
+    "member": "Station sliding rail",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      130,
+      211.478
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Station sliding rail",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      190,
+      211.478
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Side top rail",
+    "length_mm": 400,
+    "start_mm": [
+      -485,
+      -150,
+      211.478
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Table leg",
+    "length_mm": 196.478,
+    "start_mm": [
+      -485,
+      -135,
+      0
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Table leg",
+    "length_mm": 196.478,
+    "start_mm": [
+      -485,
+      235,
+      0
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Rear vertical divider mast",
+    "length_mm": 893.5219999999999,
+    "start_mm": [
+      -485,
+      235,
+      226.478
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Side top rail",
+    "length_mm": 400,
+    "start_mm": [
+      485,
+      -150,
+      211.478
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Table leg",
+    "length_mm": 196.478,
+    "start_mm": [
+      485,
+      -135,
+      0
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Table leg",
+    "length_mm": 196.478,
+    "start_mm": [
+      485,
+      235,
+      0
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Rear vertical divider mast",
+    "length_mm": 893.5219999999999,
+    "start_mm": [
+      485,
+      235,
+      226.478
+    ],
+    "direction": [
+      0,
+      0,
+      1
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower stretcher",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      -135,
+      15
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower stretcher",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      235,
+      15
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower side stretcher",
+    "length_mm": 340,
+    "start_mm": [
+      -485,
+      -120,
+      15
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower side stretcher",
+    "length_mm": 340,
+    "start_mm": [
+      485,
+      -120,
+      15
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower adjustable rear crossbar",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      205,
+      568.3857862357725
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower collar cantilever",
+    "length_mm": 125,
+    "start_mm": [
+      -260.93991375985536,
+      65,
+      568.3857862357725
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Lower collar cantilever",
+    "length_mm": 125,
+    "start_mm": [
+      260.93991375985536,
+      65,
+      568.3857862357725
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Upper adjustable rear crossbar",
+    "length_mm": 940,
+    "start_mm": [
+      -470,
+      205,
+      1031.3014379473084
+    ],
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  },
+  {
+    "member": "Upper collar cantilever",
+    "length_mm": 90,
+    "start_mm": [
+      0,
+      100,
+      1031.3014379473084
+    ],
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "profile": "Bendur BT-010101.08.00.000 BSB slot 8 30x30"
+  }
+]
