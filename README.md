@@ -46,6 +46,10 @@ Only editable sources (`.f3d`, and `.step` where available) are kept in the repo
 
 This project started in the Minor Biomimicry (Science, Technology and Innovation) at the University of Amsterdam, 2026-2027, together with the vertical farm Growy.
 
+## Team
+
+Team: names will follow once each team member has agreed.
+
 ## License
 
 - Hardware designs: CERN-OHL-P-2.0
