@@ -1,0 +1,467 @@
+[
+  {
+    "component": "01 Bucket and weighed frame - PLA",
+    "file": "01_funnel.stl",
+    "rotation_deg": [
+      180,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        124.0,
+        116.0,
+        31.478033065795913
+      ]
+    ],
+    "extents_mm": [
+      124.0,
+      116.0,
+      31.478033065795913
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 36.786860626292416
+  },
+  {
+    "component": "14 Front bearing and guide plate - PLA",
+    "file": "02_front_frame.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        140.0,
+        74.49210691452026,
+        23.0
+      ]
+    ],
+    "extents_mm": [
+      140.0,
+      74.49210691452026,
+      23.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 19.86671882839086
+  },
+  {
+    "component": "15 Flat guide cover - PLA",
+    "file": "03_guide_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        18.0,
+        65.5,
+        2.4000015258789062
+      ]
+    ],
+    "extents_mm": [
+      18.0,
+      65.5,
+      2.4000015258789062
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.2216558500766364
+  },
+  {
+    "component": "16 Rear bearing and load bridge - PLA",
+    "file": "04_rear_frame.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        124.0,
+        32.9780330657959,
+        32.0
+      ]
+    ],
+    "extents_mm": [
+      124.0,
+      32.9780330657959,
+      32.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 19.57296953756697
+  },
+  {
+    "component": "02 Shell Left - PLA",
+    "file": "05_left_shell.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        62.39652478694916,
+        32.65526199340821,
+        110.4000015258789
+      ]
+    ],
+    "extents_mm": [
+      62.39652478694916,
+      32.65526199340821,
+      110.4000015258789
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 28.906000154754107
+  },
+  {
+    "component": "17 Removable front cheek Left - PLA",
+    "file": "06_left_front_cheek.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        59.99906539916992,
+        32.26829528808594,
+        2.4000015258789062
+      ]
+    ],
+    "extents_mm": [
+      59.99906539916992,
+      32.26829528808594,
+      2.4000015258789062
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.7607219713636892
+  },
+  {
+    "component": "18 Removable crank Left - PLA",
+    "file": "07_left_crank.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        31.498172760009766,
+        22.148399353027344,
+        14.599998474121094
+      ]
+    ],
+    "extents_mm": [
+      31.498172760009766,
+      22.148399353027344,
+      14.599998474121094
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.0403913136291405
+  },
+  {
+    "component": "02 Shell Right - PLA",
+    "file": "08_right_shell.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        60.79652480781078,
+        31.289049148559577,
+        110.4000015258789
+      ]
+    ],
+    "extents_mm": [
+      60.79652480781078,
+      31.289049148559577,
+      110.4000015258789
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 28.034559307095524
+  },
+  {
+    "component": "17 Removable front cheek Right - PLA",
+    "file": "09_right_front_cheek.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        59.99906539916992,
+        32.26829528808594,
+        2.4000015258789062
+      ]
+    ],
+    "extents_mm": [
+      59.99906539916992,
+      32.26829528808594,
+      2.4000015258789062
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.7607219713636892
+  },
+  {
+    "component": "18 Removable crank Right - PLA",
+    "file": "10_right_crank.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        28.499988555908203,
+        20.148588180541992,
+        24.599998474121094
+      ]
+    ],
+    "extents_mm": [
+      28.499988555908203,
+      20.148588180541992,
+      24.599998474121094
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.6769186034601966
+  },
+  {
+    "component": "03 Synchronising rod Left - PLA",
+    "file": "11_left_rod.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        45.9996337890625,
+        62.44009017944336,
+        4.0
+      ]
+    ],
+    "extents_mm": [
+      45.9996337890625,
+      62.44009017944336,
+      4.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.6024052686330141
+  },
+  {
+    "component": "03 Synchronising rod Right - PLA",
+    "file": "12_right_rod.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        45.9996337890625,
+        62.44009017944336,
+        4.0
+      ]
+    ],
+    "extents_mm": [
+      45.9996337890625,
+      62.44009017944336,
+      4.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.6024052686330152
+  },
+  {
+    "component": "04 Guided synchronising slider - PLA",
+    "file": "13_slider.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        10.0,
+        16.0,
+        4.0
+      ]
+    ],
+    "extents_mm": [
+      10.0,
+      16.0,
+      4.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.6078556389809793
+  },
+  {
+    "component": "19 Keyed servo drive shaft - PLA",
+    "file": "14_keyed_drive.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        17.998241424560547,
+        17.99912118911743,
+        24.699996948242188
+      ]
+    ],
+    "extents_mm": [
+      17.998241424560547,
+      17.99912118911743,
+      24.699996948242188
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.95298604858727
+  },
+  {
+    "component": "08 Fixed support base - PLA",
+    "file": "15_fixed_base.stl",
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        60.0,
+        45.0,
+        7.0
+      ]
+    ],
+    "extents_mm": [
+      60.0,
+      45.0,
+      7.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 18.32890098743423
+  }
+]

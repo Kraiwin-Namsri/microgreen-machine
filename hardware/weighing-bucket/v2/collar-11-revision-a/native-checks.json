@@ -1,0 +1,36 @@
+{
+  "parts": [
+    {
+      "file": "11A_joint_collar_neck.stl",
+      "quantity": 1,
+      "rotation_deg": [
+        -90,
+        0,
+        0
+      ],
+      "component": "11A Joint collar neck - PLA",
+      "volume_cm3": 0.01064410860944438
+    },
+    {
+      "file": "11B_joint_collar_boss.stl",
+      "quantity": 1,
+      "rotation_deg": [
+        -90,
+        0,
+        0
+      ],
+      "component": "11B Joint collar boss - PLA",
+      "volume_cm3": 0.03418916745085581
+    }
+  ],
+  "native_feature_issues": [],
+  "total_stack_length_mm": 5.000000000000001,
+  "guide_neck_length_mm": 3,
+  "wide_body_start_from_slider_mm": 3,
+  "guide_cover_front_from_slider_mm": 2.7,
+  "nominal_guide_face_clearance_mm": 0.3,
+  "original_parts_replaced": [
+    "11_joint_collar_in.stl"
+  ],
+  "physical_validation": false
+}

@@ -1,0 +1,1808 @@
+{
+  "capacity_checks": [
+    {
+      "ml": 300,
+      "height_mm": 19.37910376100594,
+      "fill_height_mm": 13.712034682984397,
+      "issues": [],
+      "components": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Left - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Right - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "14 Front bearing and guide plate - PLA",
+          1,
+          true
+        ],
+        [
+          "15 Flat guide cover - PLA",
+          1,
+          true
+        ],
+        [
+          "16 Rear bearing and load bridge - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Left - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Left - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Right - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Right - PLA",
+          1,
+          true
+        ],
+        [
+          "19 Keyed servo drive shaft - PLA",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "ml": 410,
+      "height_mm": 31.47803401260378,
+      "fill_height_mm": 24.019967310149497,
+      "issues": [],
+      "components": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Left - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Right - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "14 Front bearing and guide plate - PLA",
+          1,
+          true
+        ],
+        [
+          "15 Flat guide cover - PLA",
+          1,
+          true
+        ],
+        [
+          "16 Rear bearing and load bridge - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Left - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Left - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Right - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Right - PLA",
+          1,
+          true
+        ],
+        [
+          "19 Keyed servo drive shaft - PLA",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "ml": 600,
+      "height_mm": 51.30085434625471,
+      "fill_height_mm": 41.027814999662766,
+      "issues": [],
+      "components": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Left - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Shell Right - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "14 Front bearing and guide plate - PLA",
+          1,
+          true
+        ],
+        [
+          "15 Flat guide cover - PLA",
+          1,
+          true
+        ],
+        [
+          "16 Rear bearing and load bridge - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Left - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Left - PLA",
+          1,
+          true
+        ],
+        [
+          "17 Removable front cheek Right - PLA",
+          1,
+          true
+        ],
+        [
+          "18 Removable crank Right - PLA",
+          1,
+          true
+        ],
+        [
+          "19 Keyed servo drive shaft - PLA",
+          1,
+          true
+        ]
+      ]
+    }
+  ],
+  "motion_checks": [
+    {
+      "angle_deg": 0.0,
+      "right_deg": 0.0,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.1,
+      "right_deg": -0.10000000000019733,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.2,
+      "right_deg": -0.19999999999978402,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.3,
+      "right_deg": -0.3000000000004902,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.4,
+      "right_deg": -0.3999999999994662,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.5,
+      "right_deg": -0.4999999999991547,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.6,
+      "right_deg": -0.599999999999352,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.7,
+      "right_deg": -0.6999999999995493,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.8,
+      "right_deg": -0.7999999999999502,
+      "interferences": []
+    },
+    {
+      "angle_deg": 0.9,
+      "right_deg": -0.9000000000000458,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.0,
+      "right_deg": -0.9999999999995307,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.1,
+      "right_deg": -1.1000000000000334,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.2,
+      "right_deg": -1.1999999999999253,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.3,
+      "right_deg": -1.2999999999999192,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.4,
+      "right_deg": -1.3999999999998112,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.5,
+      "right_deg": -1.4999999999998048,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.6,
+      "right_deg": -1.600000000000104,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.7,
+      "right_deg": -1.699999999999996,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.8,
+      "right_deg": -1.7999999999998881,
+      "interferences": []
+    },
+    {
+      "angle_deg": 1.9,
+      "right_deg": -1.8999999999999837,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.0,
+      "right_deg": -1.9999999999998757,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.1,
+      "right_deg": -2.0999999999998695,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.2,
+      "right_deg": -2.199999999999863,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.3,
+      "right_deg": -2.299999999999857,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.4,
+      "right_deg": -2.3999999999996473,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.5,
+      "right_deg": -2.499999999999539,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.6,
+      "right_deg": -2.599999999999533,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.7,
+      "right_deg": -2.699999999999527,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.8,
+      "right_deg": -2.799999999999215,
+      "interferences": []
+    },
+    {
+      "angle_deg": 2.9,
+      "right_deg": -2.8999999999991073,
+      "interferences": []
+    },
+    {
+      "angle_deg": 3.0,
+      "right_deg": -2.9999999999993046,
+      "interferences": []
+    },
+    {
+      "angle_deg": 4,
+      "right_deg": -3.999999999999344,
+      "interferences": []
+    },
+    {
+      "angle_deg": 5,
+      "right_deg": -4.999999999999384,
+      "interferences": []
+    },
+    {
+      "angle_deg": 6,
+      "right_deg": -5.999999999999219,
+      "interferences": []
+    },
+    {
+      "angle_deg": 7,
+      "right_deg": -6.999999999999157,
+      "interferences": []
+    },
+    {
+      "angle_deg": 8,
+      "right_deg": -7.9999999999988916,
+      "interferences": []
+    },
+    {
+      "angle_deg": 9,
+      "right_deg": -8.999999999999034,
+      "interferences": []
+    },
+    {
+      "angle_deg": 10,
+      "right_deg": -9.999999999998971,
+      "interferences": []
+    },
+    {
+      "angle_deg": 11,
+      "right_deg": -10.999999999998806,
+      "interferences": []
+    },
+    {
+      "angle_deg": 12,
+      "right_deg": -11.999999999998744,
+      "interferences": []
+    },
+    {
+      "angle_deg": 13,
+      "right_deg": -12.999999999998886,
+      "interferences": []
+    },
+    {
+      "angle_deg": 14,
+      "right_deg": -13.999999999998925,
+      "interferences": []
+    },
+    {
+      "angle_deg": 15,
+      "right_deg": -14.999999999998863,
+      "interferences": []
+    },
+    {
+      "angle_deg": 16,
+      "right_deg": -15.999999999999208,
+      "interferences": []
+    },
+    {
+      "angle_deg": 17,
+      "right_deg": -16.99999999999894,
+      "interferences": []
+    },
+    {
+      "angle_deg": 18,
+      "right_deg": -17.99999999999898,
+      "interferences": []
+    },
+    {
+      "angle_deg": 19,
+      "right_deg": -18.99999999999892,
+      "interferences": []
+    },
+    {
+      "angle_deg": 20,
+      "right_deg": -19.99999999999896,
+      "interferences": []
+    },
+    {
+      "angle_deg": 21,
+      "right_deg": -20.999999999998998,
+      "interferences": []
+    },
+    {
+      "angle_deg": 22,
+      "right_deg": -21.999999999999037,
+      "interferences": []
+    },
+    {
+      "angle_deg": 23,
+      "right_deg": -22.99999999999918,
+      "interferences": []
+    },
+    {
+      "angle_deg": 24,
+      "right_deg": -23.999999999998913,
+      "interferences": []
+    },
+    {
+      "angle_deg": 25,
+      "right_deg": -24.999999999999055,
+      "interferences": []
+    },
+    {
+      "angle_deg": 26,
+      "right_deg": -25.999999999999197,
+      "interferences": []
+    },
+    {
+      "angle_deg": 27,
+      "right_deg": -26.999999999999133,
+      "interferences": []
+    },
+    {
+      "angle_deg": 28,
+      "right_deg": -27.999999999999275,
+      "interferences": []
+    },
+    {
+      "angle_deg": 29,
+      "right_deg": -28.999999999999112,
+      "interferences": []
+    },
+    {
+      "angle_deg": 30,
+      "right_deg": -29.99999999999905,
+      "interferences": []
+    },
+    {
+      "angle_deg": 31,
+      "right_deg": -30.999999999998987,
+      "interferences": []
+    },
+    {
+      "angle_deg": 32,
+      "right_deg": -31.999999999998824,
+      "interferences": []
+    },
+    {
+      "angle_deg": 33,
+      "right_deg": -32.99999999999886,
+      "interferences": []
+    },
+    {
+      "angle_deg": 34,
+      "right_deg": -33.9999999999987,
+      "interferences": []
+    },
+    {
+      "angle_deg": 35,
+      "right_deg": -34.99999999999884,
+      "interferences": []
+    },
+    {
+      "angle_deg": 36,
+      "right_deg": -35.99999999999878,
+      "interferences": []
+    },
+    {
+      "angle_deg": 37,
+      "right_deg": -36.99999999999882,
+      "interferences": []
+    },
+    {
+      "angle_deg": 38,
+      "right_deg": -37.99999999999896,
+      "interferences": []
+    },
+    {
+      "angle_deg": 39,
+      "right_deg": -38.99999999999879,
+      "interferences": []
+    },
+    {
+      "angle_deg": 40,
+      "right_deg": -39.999999999998735,
+      "interferences": []
+    },
+    {
+      "angle_deg": 41,
+      "right_deg": -40.99999999999888,
+      "interferences": []
+    },
+    {
+      "angle_deg": 42,
+      "right_deg": -41.99999999999881,
+      "interferences": []
+    },
+    {
+      "angle_deg": 43,
+      "right_deg": -42.999999999998956,
+      "interferences": []
+    },
+    {
+      "angle_deg": 44,
+      "right_deg": -43.99999999999889,
+      "interferences": []
+    },
+    {
+      "angle_deg": 45,
+      "right_deg": -44.99999999999883,
+      "interferences": []
+    },
+    {
+      "angle_deg": 46,
+      "right_deg": -45.99999999999887,
+      "interferences": []
+    },
+    {
+      "angle_deg": 47,
+      "right_deg": -46.999999999998906,
+      "interferences": []
+    },
+    {
+      "angle_deg": 48,
+      "right_deg": -47.99999999999885,
+      "interferences": []
+    },
+    {
+      "angle_deg": 49,
+      "right_deg": -48.99999999999858,
+      "interferences": []
+    },
+    {
+      "angle_deg": 50,
+      "right_deg": -49.99999999999872,
+      "interferences": []
+    },
+    {
+      "angle_deg": 51,
+      "right_deg": -50.99999999999846,
+      "interferences": []
+    },
+    {
+      "angle_deg": 52,
+      "right_deg": -51.999999999998494,
+      "interferences": []
+    },
+    {
+      "angle_deg": 53,
+      "right_deg": -52.99999999999833,
+      "interferences": []
+    },
+    {
+      "angle_deg": 54,
+      "right_deg": -53.999999999998266,
+      "interferences": []
+    },
+    {
+      "angle_deg": 55,
+      "right_deg": -54.99999999999841,
+      "interferences": []
+    },
+    {
+      "angle_deg": 56,
+      "right_deg": -55.99999999999835,
+      "interferences": []
+    },
+    {
+      "angle_deg": 57,
+      "right_deg": -56.99999999999829,
+      "interferences": []
+    },
+    {
+      "angle_deg": 58,
+      "right_deg": -57.999999999998224,
+      "interferences": []
+    },
+    {
+      "angle_deg": 59,
+      "right_deg": -58.999999999998366,
+      "interferences": []
+    },
+    {
+      "angle_deg": 60,
+      "right_deg": -59.9999999999983,
+      "interferences": []
+    },
+    {
+      "angle_deg": 61,
+      "right_deg": -60.99999999999824,
+      "interferences": []
+    },
+    {
+      "angle_deg": 62,
+      "right_deg": -61.999999999998074,
+      "interferences": []
+    },
+    {
+      "angle_deg": 63,
+      "right_deg": -62.99999999999832,
+      "interferences": []
+    },
+    {
+      "angle_deg": 64,
+      "right_deg": -63.99999999999826,
+      "interferences": []
+    },
+    {
+      "angle_deg": 65,
+      "right_deg": -64.9999999999981,
+      "interferences": []
+    }
+  ],
+  "discharge_checks": [
+    {
+      "angle_deg": 45,
+      "interferences": [
+        {
+          "a": "05_Left_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 12529.51523487534
+        },
+        {
+          "a": "08_Right_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 11740.104925006886
+        }
+      ]
+    },
+    {
+      "angle_deg": 55,
+      "interferences": [
+        {
+          "a": "05_Left_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 6838.775839129504
+        },
+        {
+          "a": "08_Right_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 6049.3655292627045
+        }
+      ]
+    },
+    {
+      "angle_deg": 58,
+      "interferences": [
+        {
+          "a": "05_Left_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 1933.0452123587088
+        },
+        {
+          "a": "08_Right_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 1584.2990886951236
+        }
+      ]
+    },
+    {
+      "angle_deg": 59,
+      "interferences": [
+        {
+          "a": "05_Left_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 457.13187452341236
+        },
+        {
+          "a": "08_Right_shell_print_rear_cheek_down",
+          "b": "TEMP discharge prism",
+          "mm3": 454.44833979083
+        }
+      ]
+    },
+    {
+      "angle_deg": 60,
+      "interferences": []
+    },
+    {
+      "angle_deg": 61,
+      "interferences": []
+    },
+    {
+      "angle_deg": 62,
+      "interferences": []
+    },
+    {
+      "angle_deg": 63,
+      "interferences": []
+    },
+    {
+      "angle_deg": 64,
+      "interferences": []
+    },
+    {
+      "angle_deg": 65,
+      "interferences": []
+    }
+  ],
+  "geometry_variants": [
+    {
+      "parameter": "closedSlope",
+      "expression": "20 deg",
+      "issues": [],
+      "closed_interferences": []
+    },
+    {
+      "parameter": "closedSlope",
+      "expression": "30 deg",
+      "issues": [],
+      "closed_interferences": []
+    },
+    {
+      "parameter": "seamOverlap",
+      "expression": "0.8 mm",
+      "issues": [],
+      "closed_interferences": []
+    },
+    {
+      "parameter": "seamOverlap",
+      "expression": "1.8 mm",
+      "issues": [],
+      "closed_interferences": []
+    },
+    {
+      "parameter": "seamClearance",
+      "expression": "0.7 mm",
+      "issues": [],
+      "closed_interferences": []
+    }
+  ],
+  "lower_CAD_ml": 159.5634196560349,
+  "lower_formula_ml": 159.56341965603494,
+  "usable_CAD_ml": 410.0000000000004,
+  "usable_volume_intrusions": [],
+  "total_CAD_ml": 491.9999999999999,
+  "total_volume_intrusions": [],
+  "parts": [
+    {
+      "name": "01 Bucket and weighed frame - PLA",
+      "volume_cm3": 36.78611574246029,
+      "solid_PLA_mass_g": 45.61478352065076,
+      "com_cm": [
+        1.2516453109538082e-13,
+        -5.4083439362201595e-15,
+        1.6920260206584787
+      ],
+      "bounds_cm": [
+        [
+          -6.2,
+          -5.800000000000001,
+          0.0
+        ],
+        [
+          6.2,
+          5.800000000000001,
+          3.1478034012603775
+        ]
+      ]
+    },
+    {
+      "name": "02 Shell Left - PLA",
+      "volume_cm3": 28.912715610651716,
+      "solid_PLA_mass_g": 35.851767357208125,
+      "com_cm": [
+        -3.279187706780663,
+        0.47968717264773225,
+        -1.2372034251109916
+      ],
+      "bounds_cm": [
+        [
+          -6.1000000000000005,
+          -5.4,
+          -2.9655261607515175
+        ],
+        [
+          0.13999999999999968,
+          5.640000000000001,
+          0.2999999999999998
+        ]
+      ]
+    },
+    {
+      "name": "02 Shell Right - PLA",
+      "volume_cm3": 28.041206628556164,
+      "solid_PLA_mass_g": 34.77109621940964,
+      "com_cm": [
+        3.3786017333128213,
+        0.4908660996411214,
+        -1.1869387736814316
+      ],
+      "bounds_cm": [
+        [
+          0.020000000000000004,
+          -5.4,
+          -2.828904965299817
+        ],
+        [
+          6.1000000000000005,
+          5.640000000000001,
+          0.30000000000000027
+        ]
+      ]
+    },
+    {
+      "name": "03 Synchronising rod Left - PLA",
+      "volume_cm3": 1.602678418520101,
+      "solid_PLA_mass_g": 1.9873212389649253,
+      "com_cm": [
+        -1.8500000000006718,
+        -7.3500000000000005,
+        2.522077843177477
+      ],
+      "bounds_cm": [
+        [
+          -4.15,
+          -7.55,
+          -0.6000000000000002
+        ],
+        [
+          0.4500000000000002,
+          -7.15,
+          5.644155686354955
+        ]
+      ]
+    },
+    {
+      "name": "03 Synchronising rod Right - PLA",
+      "volume_cm3": 1.6026784185201048,
+      "solid_PLA_mass_g": 1.98732123896493,
+      "com_cm": [
+        1.8499999999993288,
+        -8.350000000000001,
+        2.5220778431774766
+      ],
+      "bounds_cm": [
+        [
+          -0.45,
+          -8.55,
+          -0.6000000000000002
+        ],
+        [
+          4.15,
+          -8.15,
+          5.644155686354955
+        ]
+      ]
+    },
+    {
+      "name": "04 Guided synchronising slider - PLA",
+      "volume_cm3": 0.6078300912272396,
+      "solid_PLA_mass_g": 0.7537093131217771,
+      "com_cm": [
+        -8.855955656994033e-13,
+        -6.629999999999999,
+        5.1941556863549545
+      ],
+      "bounds_cm": [
+        [
+          -0.5,
+          -6.830000000000001,
+          4.394155686354955
+        ],
+        [
+          0.5,
+          -6.430000000000001,
+          5.994155686354954
+        ]
+      ]
+    },
+    {
+      "name": "05 Load end adapter - PROVISIONAL PLA",
+      "volume_cm3": 5.895990145728202,
+      "solid_PLA_mass_g": 7.311027780702971,
+      "com_cm": [
+        -3.964271091898459e-12,
+        7.758344949358605,
+        1.5754602625021397
+      ],
+      "bounds_cm": [
+        [
+          -1.8,
+          6.5,
+          1.2178034012603778
+        ],
+        [
+          1.8,
+          9.0,
+          1.9478034012603778
+        ]
+      ]
+    },
+    {
+      "name": "06 1kg load cell - PROVISIONAL envelope",
+      "volume_cm3": 12.9032,
+      "solid_PLA_mass_g": 15.999967999999999,
+      "com_cm": [
+        0.0,
+        10.500000000000002,
+        0.5828034012603778
+      ],
+      "bounds_cm": [
+        [
+          -0.635,
+          6.5,
+          -0.052196598739622235
+        ],
+        [
+          0.635,
+          14.5,
+          1.2178034012603778
+        ]
+      ]
+    },
+    {
+      "name": "07 Fixed end adapter - PROVISIONAL PLA",
+      "volume_cm3": 5.051013223919459,
+      "solid_PLA_mass_g": 6.263256397660129,
+      "com_cm": [
+        -4.77585878508879e-12,
+        13.500000000000002,
+        -0.4414821460550947
+      ],
+      "bounds_cm": [
+        [
+          -1.8,
+          12.5,
+          -0.8521965987396223
+        ],
+        [
+          1.8,
+          14.5,
+          -0.052196598739622235
+        ]
+      ]
+    },
+    {
+      "name": "08 Fixed support base - PLA",
+      "volume_cm3": 18.32757040258938,
+      "solid_PLA_mass_g": 22.72618729921083,
+      "com_cm": [
+        -6.947416130521068e-13,
+        13.751733847367273,
+        -1.2021965987396221
+      ],
+      "bounds_cm": [
+        [
+          -3.0,
+          11.5,
+          -1.5521965987396222
+        ],
+        [
+          3.0,
+          16.0,
+          -0.8521965987396222
+        ]
+      ]
+    },
+    {
+      "name": "09 Servo mounting adapter - PROVISIONAL PLA",
+      "volume_cm3": 5.5534389498867585,
+      "solid_PLA_mass_g": 6.88626429785958,
+      "com_cm": [
+        -6.073708104987608,
+        -9.080959287325571,
+        0.090064261160188
+      ],
+      "bounds_cm": [
+        [
+          -7.800000000000001,
+          -10.0,
+          -1.35
+        ],
+        [
+          -2.8000000000000007,
+          -6.000000000000001,
+          1.0500000000000003
+        ]
+      ]
+    },
+    {
+      "name": "10 SG90 comparison - PROVISIONAL envelope",
+      "volume_cm3": 8.137400000000003,
+      "solid_PLA_mass_g": 10.090376000000004,
+      "com_cm": [
+        -5.15,
+        -11.45,
+        -0.15000000000000002
+      ],
+      "bounds_cm": [
+        [
+          -6.300000000000001,
+          -12.9,
+          -0.76
+        ],
+        [
+          -4.0,
+          -10.0,
+          0.45999999999999996
+        ]
+      ]
+    },
+    {
+      "name": "11 Servo horn coupling - PROVISIONAL PLA",
+      "volume_cm3": 0.7193933017455595,
+      "solid_PLA_mass_g": 0.8920476941644938,
+      "com_cm": [
+        -5.6999999999009585,
+        -9.4,
+        -0.15000000000000005
+      ],
+      "bounds_cm": [
+        [
+          -6.6000000000000005,
+          -9.55,
+          -1.0500000000000003
+        ],
+        [
+          -4.8,
+          -9.25,
+          0.7500000000000004
+        ]
+      ]
+    },
+    {
+      "name": "14 Front bearing and guide plate - PLA",
+      "volume_cm3": 19.864943203273143,
+      "solid_PLA_mass_g": 24.632529572058697,
+      "com_cm": [
+        -0.5489601317206536,
+        -6.24729524640968,
+        2.166736160911973
+      ],
+      "bounds_cm": [
+        [
+          -7.800000000000001,
+          -8.100000000000001,
+          -0.5500000000000004
+        ],
+        [
+          6.199999999999999,
+          -5.800000000000001,
+          6.9
+        ]
+      ]
+    },
+    {
+      "name": "15 Flat guide cover - PLA",
+      "volume_cm3": 2.2215398267094026,
+      "solid_PLA_mass_g": 2.7547093851196593,
+      "com_cm": [
+        -3.4872821871978696e-13,
+        -6.98,
+        3.6318427782160376
+      ],
+      "bounds_cm": [
+        [
+          -0.9,
+          -7.1000000000000005,
+          0.35000000000000003
+        ],
+        [
+          0.9,
+          -6.86,
+          6.9
+        ]
+      ]
+    },
+    {
+      "name": "16 Rear bearing and load bridge - PLA",
+      "volume_cm3": 19.57165148494228,
+      "solid_PLA_mass_g": 24.268847841328427,
+      "com_cm": [
+        1.0383150078344044e-13,
+        6.695079937472682,
+        1.6065701144644955
+      ],
+      "bounds_cm": [
+        [
+          -6.2,
+          5.800000000000001,
+          -0.5500000000000004
+        ],
+        [
+          6.2,
+          9.0,
+          2.747803401260378
+        ]
+      ]
+    },
+    {
+      "name": "17 Removable front cheek Left - PLA",
+      "volume_cm3": 2.7609928123597895,
+      "solid_PLA_mass_g": 3.423631087326139,
+      "com_cm": [
+        -2.447812767549524,
+        -5.5200000000000005,
+        -0.8235424949633814
+      ],
+      "bounds_cm": [
+        [
+          -6.1000000000000005,
+          -5.640000000000001,
+          -2.9268295735123666
+        ],
+        [
+          -0.09999999999999964,
+          -5.4,
+          0.30000000000000027
+        ]
+      ]
+    },
+    {
+      "name": "18 Removable crank Left - PLA",
+      "volume_cm3": 2.0407972108570145,
+      "solid_PLA_mass_g": 2.530588541462698,
+      "com_cm": [
+        -4.7929608499510525,
+        -6.716160573884086,
+        -0.5204430677680488
+      ],
+      "bounds_cm": [
+        [
+          -6.4,
+          -7.1,
+          -1.6649681750768717
+        ],
+        [
+          -3.25,
+          -5.640000000000001,
+          0.5500000000000003
+        ]
+      ]
+    },
+    {
+      "name": "17 Removable front cheek Right - PLA",
+      "volume_cm3": 2.76099281235979,
+      "solid_PLA_mass_g": 3.4236310873261395,
+      "com_cm": [
+        2.4478127675487302,
+        -5.5200000000000005,
+        -0.8235424949633806
+      ],
+      "bounds_cm": [
+        [
+          0.1,
+          -5.640000000000001,
+          -2.9268295735123666
+        ],
+        [
+          6.1000000000000005,
+          -5.4,
+          0.30000000000000027
+        ]
+      ]
+    },
+    {
+      "name": "18 Removable crank Right - PLA",
+      "volume_cm3": 2.677628829078687,
+      "solid_PLA_mass_g": 3.320259748057572,
+      "com_cm": [
+        4.818438692938479,
+        -7.374102911202824,
+        -0.5681692712231611
+      ],
+      "bounds_cm": [
+        [
+          3.25,
+          -8.1,
+          -1.6649681750768721
+        ],
+        [
+          6.1000000000000005,
+          -5.640000000000001,
+          0.3500000000000001
+        ]
+      ]
+    },
+    {
+      "name": "19 Keyed servo drive shaft - PLA",
+      "volume_cm3": 2.9535772437316847,
+      "solid_PLA_mass_g": 3.662435782227289,
+      "com_cm": [
+        -5.6999999999467175,
+        -8.25286829100049,
+        -0.1501616758404945
+      ],
+      "bounds_cm": [
+        [
+          -6.6000000000000005,
+          -9.22,
+          -1.0500000000000003
+        ],
+        [
+          -4.8,
+          -6.75,
+          0.7500000000000004
+        ]
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "capacityMl",
+      "expression": "410",
+      "unit": "",
+      "comment": "Usable volume in ml. Includes the lower moving shells.",
+      "value_internal": 410.0
+    },
+    {
+      "name": "headroom",
+      "expression": "0.2",
+      "unit": "",
+      "comment": "Extra volume divided by usable volume.",
+      "value_internal": 0.2
+    },
+    {
+      "name": "opening",
+      "expression": "100 mm",
+      "unit": "mm",
+      "comment": "Square fixed-wall bottom opening.",
+      "value_internal": 10.0
+    },
+    {
+      "name": "wall",
+      "expression": "2.4 mm",
+      "unit": "mm",
+      "comment": "PLA wall thickness.",
+      "value_internal": 0.24
+    },
+    {
+      "name": "taper",
+      "expression": "5 deg",
+      "unit": "deg",
+      "comment": "Fixed walls flare outward.",
+      "value_internal": 0.08726646259971647
+    },
+    {
+      "name": "doorT",
+      "expression": "3 mm",
+      "unit": "mm",
+      "comment": "Shell bottom thickness normal to slope.",
+      "value_internal": 0.30000000000000004
+    },
+    {
+      "name": "hingeX",
+      "expression": "opening / 2 + 7 mm",
+      "unit": "mm",
+      "comment": "Opposed pivot locations.",
+      "value_internal": 5.7
+    },
+    {
+      "name": "hingeZ",
+      "expression": "-doorT / 2",
+      "unit": "mm",
+      "comment": "Pivot centre elevation.",
+      "value_internal": -0.15000000000000002
+    },
+    {
+      "name": "closedSlope",
+      "expression": "25 deg",
+      "unit": "deg",
+      "comment": "Closed bottom slope below horizontal.",
+      "value_internal": 0.4363323129985824
+    },
+    {
+      "name": "seam",
+      "expression": "0.4 mm",
+      "unit": "mm",
+      "comment": "Gap between the main bottom-panel edges.",
+      "value_internal": 0.04000000000000001
+    },
+    {
+      "name": "seamOverlap",
+      "expression": "1.2 mm",
+      "unit": "mm",
+      "comment": "Underlap extends beyond the opposite panel edge. No hook.",
+      "value_internal": 0.12
+    },
+    {
+      "name": "seamClearance",
+      "expression": "0.5 mm",
+      "unit": "mm",
+      "comment": "Minimum vertical gap between underlap and opposite rebate.",
+      "value_internal": 0.05
+    },
+    {
+      "name": "rebateT",
+      "expression": "1.2 mm",
+      "unit": "mm",
+      "comment": "Remaining right-panel thickness at seam.",
+      "value_internal": 0.12
+    },
+    {
+      "name": "lipT",
+      "expression": "1.5 mm",
+      "unit": "mm",
+      "comment": "Underlap lip thickness.",
+      "value_internal": 0.15000000000000002
+    },
+    {
+      "name": "edgeR",
+      "expression": "0.6 mm",
+      "unit": "mm",
+      "comment": "Product-facing bottom seam edge radius.",
+      "value_internal": 0.06
+    },
+    {
+      "name": "cheekClearance",
+      "expression": "1.6 mm",
+      "unit": "mm",
+      "comment": "Side-cheek inner face beyond outer fixed wall at z=0.",
+      "value_internal": 0.16000000000000003
+    },
+    {
+      "name": "cheekGap",
+      "expression": "2 mm",
+      "unit": "mm",
+      "comment": "Gap between cheek leading edges. Rounded and outside fixed wall.",
+      "value_internal": 0.2
+    },
+    {
+      "name": "shellWidth",
+      "expression": "opening + 2 * wall + 2 * cheekClearance",
+      "unit": "mm",
+      "comment": "Internal width between moving side cheeks.",
+      "value_internal": 10.8
+    },
+    {
+      "name": "lowerCapacityMl",
+      "expression": "shellWidth * ( opening * ( -hingeZ - doorT / ( 2 * cos(closedSlope) ) + ( hingeX - opening / 4 ) * tan(closedSlope) ) + seam * ( rebateT / cos(closedSlope) + seamClearance ) - seam ^ 2 / 4 * tan(closedSlope) + 2 * edgeR ^ 2 * ( 1 / tan(( 90 deg + closedSlope ) / 2) - ( 90 deg - closedSlope ) / ( 2 rad ) ) ) / ( 1000 mm^3 )",
+      "unit": "",
+      "comment": "Usable lower-shell volume, including rounded seam edges and gap above underlap. Excludes thin assembly clearances.",
+      "value_internal": 159.56341965603494
+    },
+    {
+      "name": "fillHeight",
+      "expression": "opening * ( ( 1 + 6 * tan(taper) * ( ( capacityMl - lowerCapacityMl ) * 1000 mm^3 ) / opening ^ 3 ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) )",
+      "unit": "mm",
+      "comment": "Fill height above fixed-wall datum z=0.",
+      "value_internal": 2.4019967310149495
+    },
+    {
+      "name": "bucketHeight",
+      "expression": "opening * ( ( 1 + 6 * tan(taper) * ( ( capacityMl * ( 1 + headroom ) - lowerCapacityMl ) * 1000 mm^3 ) / opening ^ 3 ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) )",
+      "unit": "mm",
+      "comment": "Top height including headroom.",
+      "value_internal": 3.147803401260378
+    },
+    {
+      "name": "pinD",
+      "expression": "3 mm",
+      "unit": "mm",
+      "comment": "Metal hinge/link pins.",
+      "value_internal": 0.30000000000000004
+    },
+    {
+      "name": "pinBore",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "comment": "Ream and verify on a fit coupon.",
+      "value_internal": 0.32000000000000006
+    },
+    {
+      "name": "barrelD",
+      "expression": "8 mm",
+      "unit": "mm",
+      "comment": "Hinge outside diameter.",
+      "value_internal": 0.8
+    },
+    {
+      "name": "crankR",
+      "expression": "20 mm",
+      "unit": "mm",
+      "comment": "External door crank radius.",
+      "value_internal": 2.0
+    },
+    {
+      "name": "rodL",
+      "expression": "65 mm",
+      "unit": "mm",
+      "comment": "Equal synchronising rod centre distances.",
+      "value_internal": 6.5
+    },
+    {
+      "name": "sliderClosed",
+      "expression": "hingeZ + sqrt(rodL ^ 2 - ( hingeX - crankR ) ^ 2)",
+      "unit": "mm",
+      "comment": "Closed slider pin elevation.",
+      "value_internal": 5.1941556863549545
+    },
+    {
+      "name": "linkT",
+      "expression": "4 mm",
+      "unit": "mm",
+      "comment": "External rod thickness.",
+      "value_internal": 0.4
+    },
+    {
+      "name": "linkW",
+      "expression": "9 mm",
+      "unit": "mm",
+      "comment": "External rod width.",
+      "value_internal": 0.9
+    },
+    {
+      "name": "openAngle",
+      "expression": "90 deg - closedSlope",
+      "unit": "deg",
+      "comment": "Editable shell opening travel. Native hinge limits follow this parameter. Default makes bottom panels vertical.",
+      "value_internal": 1.1344640137963142
+    },
+    {
+      "name": "bridgeZ",
+      "expression": "bucketHeight - 12 mm",
+      "unit": "mm",
+      "comment": "Weighed bridge underside.",
+      "value_internal": 1.9478034012603778
+    },
+    {
+      "name": "cellZ",
+      "expression": "bridgeZ - 7.3 mm - 12.7 mm",
+      "unit": "mm",
+      "comment": "Provisional beam bottom elevation.",
+      "value_internal": -0.052196598739622235
+    },
+    {
+      "name": "cellL",
+      "expression": "80 mm",
+      "unit": "mm",
+      "comment": "Supplier may instead deliver 75 mm.",
+      "value_internal": 8.0
+    },
+    {
+      "name": "cellW",
+      "expression": "12.7 mm",
+      "unit": "mm",
+      "comment": "Supplier nominal width.",
+      "value_internal": 1.27
+    },
+    {
+      "name": "cellLoadY",
+      "expression": "75 mm",
+      "unit": "mm",
+      "comment": "PROVISIONAL loaded end centre.",
+      "value_internal": 7.5
+    },
+    {
+      "name": "cellFixedY",
+      "expression": "135 mm",
+      "unit": "mm",
+      "comment": "PROVISIONAL fixed end centre.",
+      "value_internal": 13.5
+    },
+    {
+      "name": "cellPitch",
+      "expression": "10 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED hole pitch. Measure delivered cell.",
+      "value_internal": 1.0
+    },
+    {
+      "name": "cellHole",
+      "expression": "4.5 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED M4 clearance; mixed M5 version requires changes.",
+      "value_internal": 0.45
+    },
+    {
+      "name": "cellHeadD",
+      "expression": "8 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED screw-head recess diameter.",
+      "value_internal": 0.8
+    },
+    {
+      "name": "cellHeadDepth",
+      "expression": "4.5 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED screw-head recess depth.",
+      "value_internal": 0.45
+    },
+    {
+      "name": "servoBodyX",
+      "expression": "23 mm",
+      "unit": "mm",
+      "comment": "SG90 comparison envelope, pending torque check.",
+      "value_internal": 2.3000000000000003
+    },
+    {
+      "name": "servoBodyZ",
+      "expression": "12.2 mm",
+      "unit": "mm",
+      "comment": "Published SG90 body envelope.",
+      "value_internal": 1.22
+    },
+    {
+      "name": "servoDepth",
+      "expression": "29 mm",
+      "unit": "mm",
+      "comment": "Published SG90 body envelope.",
+      "value_internal": 2.9000000000000004
+    },
+    {
+      "name": "servoOffsetX",
+      "expression": "6 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED shaft offset.",
+      "value_internal": 0.6000000000000001
+    },
+    {
+      "name": "servoPitch",
+      "expression": "28 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED ear spacing.",
+      "value_internal": 2.8000000000000003
+    },
+    {
+      "name": "servoHole",
+      "expression": "2.2 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED ear fixing clearance.",
+      "value_internal": 0.22000000000000003
+    },
+    {
+      "name": "adapterBolt",
+      "expression": "3.4 mm",
+      "unit": "mm",
+      "comment": "M3 interface clearance.",
+      "value_internal": 0.34
+    },
+    {
+      "name": "hornPitch",
+      "expression": "12 mm",
+      "unit": "mm",
+      "comment": "Custom door-to-coupler interface. Actual horn pattern still needs measurement.",
+      "value_internal": 1.2000000000000002
+    },
+    {
+      "name": "hornBore",
+      "expression": "2.2 mm",
+      "unit": "mm",
+      "comment": "M2 custom flange clearance.",
+      "value_internal": 0.22000000000000003
+    },
+    {
+      "name": "upperWallClearance",
+      "expression": "1.5 mm",
+      "unit": "mm",
+      "comment": "Open clearance below fixed outer wall. Keeps the moving upstand away from a close shearing edge.",
+      "value_internal": 0.15000000000000002
+    },
+    {
+      "name": "frameJoinY",
+      "expression": "58 mm",
+      "unit": "mm",
+      "comment": "Planar bucket/frame joint faces.",
+      "value_internal": 5.800000000000001
+    },
+    {
+      "name": "frameJoinZ",
+      "expression": "12 mm",
+      "unit": "mm",
+      "comment": "M3 bucket/frame interface centres.",
+      "value_internal": 1.2000000000000002
+    },
+    {
+      "name": "framePlateT",
+      "expression": "6 mm",
+      "unit": "mm",
+      "comment": "Flat front/rear frame thickness.",
+      "value_internal": 0.6000000000000001
+    },
+    {
+      "name": "linkageShift",
+      "expression": "8 mm",
+      "unit": "mm",
+      "comment": "Linkage is moved toward bucket for compact printed guide.",
+      "value_internal": 0.8
+    },
+    {
+      "name": "guideShoeT",
+      "expression": "4 mm",
+      "unit": "mm",
+      "comment": "Flat guide shoe thickness.",
+      "value_internal": 0.4
+    },
+    {
+      "name": "guideClearance",
+      "expression": "0.3 mm",
+      "unit": "mm",
+      "comment": "Guide clearance per face.",
+      "value_internal": 0.03
+    },
+    {
+      "name": "driveKeyAF",
+      "expression": "8 mm",
+      "unit": "mm",
+      "comment": "Hex drive key across flats.",
+      "value_internal": 0.8
+    },
+    {
+      "name": "driveKeyFit",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "comment": "Total hex socket clearance across flats.",
+      "value_internal": 0.020000000000000004
+    }
+  ],
+  "unconstrained_points": [],
+  "feature_issues": []
+}

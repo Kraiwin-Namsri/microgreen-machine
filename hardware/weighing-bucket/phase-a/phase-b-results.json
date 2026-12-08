@@ -1,0 +1,55 @@
+{
+  "coupon_round": "R1",
+  "date": null,
+  "print": {
+    "printer": "Prusa MK4",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "perimeters": 3,
+    "hole_compensation": false,
+    "pla_brand": null,
+    "pla_colour": null
+  },
+  "bearing_seat_h": {
+    "variant": "H-FT D8.20",
+    "dia_mm": null,
+    "base_dia_mm": null,
+    "notes": "Erin stevig (duim), wiebelt niet, draait vrij, eruit met moeite. Gekozen omdat H-CR D8.00 stroef draait (ribs vervormen de buitenring) en H-FT D8.10 / H-CR D7.90 veel kracht vragen."
+  },
+  "bearing_seat_v": {
+    "variant": "V D8.10",
+    "dia_mm": null,
+    "notes": "Erin stevig (duim), wiebelt niet, draait vrij, eruit met moeite."
+  },
+  "insert_pilot": {
+    "variant": "I1 D3.90",
+    "dia_mm": null,
+    "notes": "I1-I4: recht, vlak, boss heel, houdt 3x vast/los. I5 scheef. Getest met de inserts die er waren (m3-4.0mm-20); type nog te bevestigen tegen 5 OD x 6 lang."
+  },
+  "m3_clearance": {
+    "variant": "C3 D3.30",
+    "dia_mm": null,
+    "screw": "M3 x 10 DIN 912",
+    "notes": "C1 alleen met draaien, C2 vrij met weinig speling, C3 beste speling, C4 veel speling."
+  },
+  "measured": {
+    "bearing_race_land_dia_mm": null,
+    "bearing_seal_id_mm": null
+  },
+  "failed_variants": [
+    "H-FT D7.90: gaat er niet in",
+    "H-FT D8.00: gaat er niet in",
+    "H-FT D8.10: erin met veel kracht",
+    "H-FT D8.30: valt erin",
+    "H-CR D7.80: gaat er niet in",
+    "H-CR D7.90: erin met veel kracht",
+    "H-CR D8.00: stevig maar draait stroef",
+    "V D7.90: gaat er niet in",
+    "V D8.00: gaat er niet in",
+    "V D8.20: valt erin, wiebelt",
+    "V D8.30: valt erin, wiebelt",
+    "I5 D4.40: insert scheef",
+    "C1 D3.10: schroef alleen met draaien door het gat"
+  ],
+  "notes": "Verticaal geprinte lagerzittingen zijn iets minder goed afgewerkt, waardoor ze iets minder goed passen. Passed but not chosen: H-FT none; I2-I4 (all pass); C2 D3.20 and C4 D3.40."
+}

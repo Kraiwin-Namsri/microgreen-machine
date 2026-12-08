@@ -1,0 +1,96 @@
+{
+  "collections": [
+    {
+      "file": "weighing-bucket-v2-COMPLETE-40-parts.3mf",
+      "objects": 40,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    },
+    {
+      "file": "weighing-bucket-v2-MAIN-37-parts.3mf",
+      "objects": 37,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    },
+    {
+      "file": "OPTIONAL-3-mounting-parts.3mf",
+      "objects": 3,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    },
+    {
+      "file": "plates/plate-01.3mf",
+      "objects": 6,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    },
+    {
+      "file": "plates/plate-02.3mf",
+      "objects": 19,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    },
+    {
+      "file": "plates/plate-03.3mf",
+      "objects": 12,
+      "geometry_roundtrip": true,
+      "object_settings_checked": true
+    }
+  ],
+  "plates": [
+    {
+      "file": "plates/plate-01.3mf",
+      "PrusaSlicer_imported_objects": 6,
+      "sliced": true,
+      "support_cm3": 2.6105543792754116,
+      "extrusion_cm3": 110.27865585363962,
+      "types_cm3": {
+        "Skirt/Brim": 1.3683710404921439,
+        "Perimeter": 64.54062583398235,
+        "External perimeter": 30.392511377291058,
+        "Solid infill": 7.936819656137429,
+        "Support material": 1.997466261271301,
+        "Support material interface": 0.613088118004039,
+        "Internal infill": 1.780503365901588,
+        "Overhang perimeter": 0.15794071770039844,
+        "Bridge infill": 0.8932614362143259,
+        "Top solid infill": 0.5980680466992468
+      }
+    },
+    {
+      "file": "plates/plate-02.3mf",
+      "PrusaSlicer_imported_objects": 19,
+      "sliced": true,
+      "support_cm3": 2.241887806425031,
+      "extrusion_cm3": 79.23635358497839,
+      "types_cm3": {
+        "Skirt/Brim": 1.508012060997827,
+        "Support material": 1.4473296375139675,
+        "Perimeter": 35.362457716054855,
+        "External perimeter": 15.41501074751088,
+        "Solid infill": 13.955412633053413,
+        "Support material interface": 0.7945581689111241,
+        "Overhang perimeter": 0.32861742698388247,
+        "Bridge infill": 3.2678384212575438,
+        "Internal infill": 5.508133257602053,
+        "Top solid infill": 1.648983515067233
+      }
+    },
+    {
+      "file": "plates/plate-03.3mf",
+      "PrusaSlicer_imported_objects": 12,
+      "sliced": true,
+      "support_cm3": 0.0,
+      "extrusion_cm3": 8.446358633549096,
+      "types_cm3": {
+        "Skirt/Brim": 0.647165766769674,
+        "External perimeter": 1.5618928524472202,
+        "Perimeter": 3.2742696639359967,
+        "Solid infill": 2.5842292666809055,
+        "Internal infill": 0.04760182716647161,
+        "Bridge infill": 0.13481224877106981,
+        "Top solid infill": 0.19638700777787352
+      }
+    }
+  ]
+}

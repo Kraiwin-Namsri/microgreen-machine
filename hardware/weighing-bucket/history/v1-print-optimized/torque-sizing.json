@@ -1,0 +1,42 @@
+{
+  "peak": {
+    "deg": 0.0,
+    "gravity_Nm": 0.031190599424203935,
+    "friction_Nm": 0.024,
+    "dynamic_allowance_Nm": 0.002,
+    "total_Nm": 0.05719059942420394
+  },
+  "target_stall_Nm": 0.17157179827261182,
+  "target_stall_kgf_cm": 1.7495454438836078,
+  "moving_clamp_hardware_allowance_g": 14,
+  "PLA_density_g_cm3": 1.24,
+  "product_g": 15,
+  "friction_each_hinge_Nm": 0.005,
+  "friction_each_rod_pin_Nm": 0.001,
+  "slider_breakaway_N": 0.5,
+  "dynamic_allowance_Nm": 0.002,
+  "SG90_stall_kgf_cm": 1.8,
+  "SG90_ratio": 3.086515996985584,
+  "SG90_passes_three_times": true,
+  "weighed_load": {
+    "printed_upper_bound_g": 204.0719717059538,
+    "servo_g": 9,
+    "hardware_allowance_g": 65,
+    "product_g": 15,
+    "total_upper_bound_g": 293.07197170595384,
+    "COM_y_mm": -8.165743439424334,
+    "COM_x_mm": -4.226795337866802,
+    "moment_about_load_end_Nm": 0.2390228584971135,
+    "torsion_Nm": 0.01214803911029872,
+    "note": "Hardware mass location is approximate. Actual cell moment/torsion limits remain unverified."
+  },
+  "central_pin_check": {
+    "smooth_steel_diameter_mm": 3,
+    "conservative_span_mm": 22,
+    "force_N": 10,
+    "steel_modulus_N_mm2": 200000,
+    "cantilever_tip_deflection_mm": 0.04463359562910292,
+    "maximum_bending_stress_MPa": 82.99635550866246,
+    "note": "Assumes a smooth 3 mm steel bearing section. Does not apply to a threaded M3 section."
+  }
+}
