@@ -32,6 +32,7 @@ Hand-packed trays vary in weight and need rework.
 
 ## Repository layout
 
+- `design/` - the mock report (the leading design document) and the team's design choices; see `design/README.md`.
 - `docs/` - requirements, design specifications, decisions, research, test plans, figures and the parts list (`docs/bom.md`).
   The design history, research and meeting notes come from the team's Notion workspace and shared drive and are in Dutch.
 - `hardware/` - Fusion 360 sources (`.f3d`), specifications and verification data per module:
@@ -45,6 +46,24 @@ Hand-packed trays vary in weight and need rework.
 
 CAD sources are stored with Git LFS. Run `git lfs install` before cloning.
 Only editable sources (`.f3d`, and `.step` where available) are kept in the repository; print meshes (`.stl`, `.3mf`) and G-code are generated from them and are not included.
+
+## How to navigate this repo
+
+The quickest way to find your way around is to let your own AI assistant (for example Claude, ChatGPT or GitHub Copilot) search the repository and answer your questions.
+Give it access to the repository (clone it, or open it in a tool that can read GitHub repositories) and ask, for example:
+
+- "Which version of the weighing bucket is current, and which files describe it?"
+- "Why did the team choose the Da Vinci branching instead of the cyclone with Murray branching?"
+- "Which parts and CAD files do I need to build the weighing-bucket test frame?"
+
+Most design history, research and meeting notes are in Dutch; you can ask the assistant to answer in English.
+
+## Design decisions
+
+The team's mock report is the leading document for the whole design, and the repository follows it.
+It will be kept as `design/mock-report.md`, so team members can edit it on the GitHub website; a PDF export is added next to it when it is final.
+Every team member can record their own design choices, also without AI or git, with a short template in `design/decisions/`.
+See `design/README.md` for how this works.
 
 ## Context
 
