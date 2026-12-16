@@ -16,7 +16,7 @@ Besteld is: 2_Vibration_Motor_Order_€31,43_Group_1.xlsx
 
 - Tril motor
 
-<img src="../../assets/design-choices-tree/780a4cc5ba529edab50609db954fb7b0ae84f99e.png" style="width:4.80675in;height:2.83589in" />
+Maattekening van de leverancier (niet opgenomen, bron van derden): [Tril motor 24Vdc 0.35A | Ben's Electronics](https://www.benselectronics.nl/products/tril-motor-24vdc-035a?Title=Default+Title)
 
 ## Vertakkingssysteem:
 

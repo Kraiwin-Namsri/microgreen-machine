@@ -30,7 +30,7 @@ Breedte: 136 mm
 
 Voor de trechter moet er van een lengte van 11 cm omdat dat meer dan 53% angle is.
 
-<img src="../../assets/expansion-chamber/image2.png" style="width:2.43472in;height:2.46597in" />
+Berekend met een online driehoekscalculator (screenshot niet opgenomen, bron van derden; de URL is niet bewaard): rechthoekige driehoek met a = 11 en b = 5,5 geeft c = 12,298, hoek alfa = 63,435 graden en hoek beta = 26,565 graden.
 
 Voor de maat van de onderkant is gekozen voor 136 bij 180 omdat de jerrycan maar 136 breed is. er is gekozen om eerst vierkant te doen zodat er van die klepjes in kunnen die open en dicht kunnen en dat kan niet met een ronde buis.
 

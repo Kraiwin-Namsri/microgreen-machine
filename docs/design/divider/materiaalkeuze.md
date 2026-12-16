@@ -38,7 +38,7 @@ Spiegellassen is de meest gebruikte techniek als het aankomt op PE lassen. Hierm
 
 <https://www.youtube.com/watch?v=AhJVuWZPvhU>
 
-<img src="../../assets/materiaalkeuze/9575d726eb534c68dea811192c3884f7d0df5766.jpg" title="Video met titel: pe spiegellassen" style="width:6.07292in;height:3.52083in" />
+Video (afbeelding niet opgenomen, bron van derden): [pe spiegellassen](https://www.youtube.com/watch?v=AhJVuWZPvhU)
 
 Voorbeeldvideo van hoe spieggellassen werkt :)
 
