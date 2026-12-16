@@ -61,7 +61,7 @@ Most design history, research and meeting notes are in Dutch; you can ask the as
 ## Design decisions
 
 The team's mock report is the leading document for the whole design, and the repository follows it.
-It will be kept as `design/mock-report.md`, so team members can edit it on the GitHub website; a PDF export is added next to it when it is final.
+It is written in Word and will be added later as a PDF export, `design/mock-report.pdf`.
 Every team member can record their own design choices, also without AI or git, with a short template in `design/decisions/`.
 See `design/README.md` for how this works.
 

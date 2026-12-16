@@ -8,11 +8,9 @@ The team's mock report is the leading document for the whole design.
 The rest of the repository (specifications, CAD, test plans, parts list) follows it.
 If a file in the repository disagrees with the mock report, the mock report wins and the file is updated.
 
-- `mock-report.md` - the mock report as a Markdown file, so every team member can edit it on the GitHub website.
-  It is a placeholder until the report is available.
-- When the report is final, a PDF export is added next to it as `mock-report.pdf`.
-
-To edit the mock report on the GitHub website: open `design/mock-report.md`, click the pencil icon (**Edit this file**), make your changes and click **Commit changes**.
+- `mock-report.pdf` - the mock report, exported to PDF from Word.
+  This is a placeholder: the file is added here later, when the report is available.
+  The Word document itself stays with the team; only the PDF export goes into the repository.
 
 ## Recording a design choice (no AI or git needed)
 
@@ -27,7 +25,7 @@ You can add one on the GitHub website:
    If GitHub asks, choose **Create a new branch and start a pull request**; a teammate then merges it.
 
 A few lines are enough; the choice does not need to be complete.
-If the choice changes the design, also update the mock report.
+If the choice changes the design, also tell the team, so the mock report can be updated.
 
 ## Related folders
 
