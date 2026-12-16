@@ -52,7 +52,12 @@ This project started in the Minor Biomimicry (Science, Technology and Innovation
 
 ## Team
 
-Team: names will follow once each team member has agreed.
+UvA minor Biomimicry, group 1 (Tree-Trunk):
+
+- Veerle Langeveld
+- Amora van Deursen
+- Kars Koopmanschap
+- Kraiwin Namsri
 
 ## License
 
