@@ -42,11 +42,21 @@ Hand-packed trays vary in weight and need rework.
   - `hardware/divider/` - Da Vinci Y-branch and its tests.
   - `hardware/phase2-assembly/` - assembly with four buckets and the segmented divider.
   - `hardware/fusion-models.md` - the shared Fusion models, exported as `.f3d` and `.step`.
+- `docs/proposal/project-proposal.md` - the project proposal (16 October 2026), without the personal learning objectives and the cover image.
 - `docs/presentations/` - proposal, stand-up and midterm presentations (PDF), and the poster text.
 - `docs/planning/` - project planning. The planning in the midterm presentation (`docs/presentations/midterm-presentation.pdf`) is the current, leading version.
 - `docs/meetings/` - meeting notes (team member names left out).
 
 CAD sources are stored with Git LFS. Run `git lfs install` before cloning.
+
+Models that do not have a `.step` export yet (only the `.f3d`; the STEP files will be exported from Fusion later):
+
+- Divider: `hardware/divider/y-branch-v3/` (current and previous version) and `hardware/divider/print-test/`.
+- Weighing bucket: `v2-round-heads`, `v2` (prototype, fit tests, collar revision A), the `phase-a` R1 coupons, the `phase-c` assembly, `history/v1-opposed-shells` (and the flat-door iteration) and the `history/v1-print-optimized` source files.
+- Phase 2 assembly: the development and segmented assemblies, the upper and lower Y, the segmented divider print parts, the divider joint fit tests and the integration fit coupons.
+
+The four shared team models in `hardware/fusion-models.md` do have a `.step`.
+The Growy tray model is missing: it lives in a different Fusion hub and is not included.
 Only editable sources (`.f3d`, and `.step` where available) are kept in the repository; print meshes (`.stl`, `.3mf`) and G-code are generated from them and are not included.
 
 ## How to navigate this repo
@@ -79,6 +89,11 @@ UvA minor Biomimicry, group 1 (Tree-Trunk):
 - Amora van Deursen
 - Kars Koopmanschap
 - Kraiwin Namsri
+
+## Before this repository becomes public
+
+Before this repository becomes public: ask Growy (Laura) and the team members for approval.
+The repository contains Growy's figures, requirements and tray dimensions, and the names of the team members.
 
 ## License
 
