@@ -1,0 +1,586 @@
+[
+  {
+    "file": "01_01_Bucket_and_weighed_frame.stl",
+    "support_enabled": true,
+    "support_cm3": 0.07031314806014845,
+    "extrusion_cm3": 59.0994534590122,
+    "types_cm3": {
+      "Skirt/Brim": 0.48648459116453235,
+      "Perimeter": 37.84455096931305,
+      "External perimeter": 19.02378731542054,
+      "Solid infill": 1.421667348445788,
+      "Internal infill": 0.2310943833913069,
+      "Top solid infill": 0.009373142940264504,
+      "Support material interface": 0.06156581135822671,
+      "Support material": 0.008747336701921725,
+      "Overhang perimeter": 0.005886013382940308,
+      "Bridge infill": 0.006296546893434389
+    },
+    "warnings": ""
+  },
+  {
+    "file": "02_14_Front_bearing_and_guide_plate.stl",
+    "support_enabled": true,
+    "support_cm3": 0.4948262289725289,
+    "extrusion_cm3": 14.923310206390175,
+    "types_cm3": {
+      "Skirt/Brim": 0.422086007183184,
+      "Support material": 0.28793249295933276,
+      "External perimeter": 2.389759196399297,
+      "Perimeter": 6.372491311474108,
+      "Solid infill": 3.1176323684837315,
+      "Internal infill": 1.3743131931540329,
+      "Support material interface": 0.20689373601319944,
+      "Overhang perimeter": 0.05662615612916481,
+      "Bridge infill": 0.39408633734696674,
+      "Top solid infill": 0.3014894072464943
+    },
+    "warnings": ""
+  },
+  {
+    "file": "03_15_Flat_guide_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 2.3705383724574816,
+    "types_cm3": {
+      "Skirt/Brim": 0.18271120040760977,
+      "External perimeter": 0.2962709557952538,
+      "Perimeter": 0.814832073363537,
+      "Solid infill": 0.7985193795260603,
+      "Internal infill": 0.04760182716647161,
+      "Bridge infill": 0.13481224877106981,
+      "Top solid infill": 0.09579068742745447
+    },
+    "warnings": ""
+  },
+  {
+    "file": "04_16_Rear_bearing_and_load_bridge.stl",
+    "support_enabled": true,
+    "support_cm3": 0.2682985618555043,
+    "extrusion_cm3": 16.137049210875812,
+    "types_cm3": {
+      "Skirt/Brim": 0.3795509543928896,
+      "Support material": 0.10973711306151927,
+      "Perimeter": 6.007165410567536,
+      "External perimeter": 2.288011515720657,
+      "Solid infill": 3.4000692734142453,
+      "Internal infill": 2.416086858592622,
+      "Support material interface": 0.158561448793985,
+      "Overhang perimeter": 0.02038452336586711,
+      "Bridge infill": 0.92458366622195,
+      "Top solid infill": 0.4328984467448716
+    },
+    "warnings": ""
+  },
+  {
+    "file": "05_02_Shell_Left.stl",
+    "support_enabled": true,
+    "support_cm3": 1.6867203432028,
+    "extrusion_cm3": 30.30088351119634,
+    "types_cm3": {
+      "Skirt/Brim": 0.07212066928387793,
+      "Support material": 1.3347121272482414,
+      "External perimeter": 8.206442133241804,
+      "Perimeter": 18.16952507143043,
+      "Solid infill": 1.3509696198666112,
+      "Support material interface": 0.352008215954545,
+      "Overhang perimeter": 0.09762096261772445,
+      "Bridge infill": 0.4574674389893811,
+      "Internal infill": 0.0861140941257886,
+      "Top solid infill": 0.17390317844397174
+    },
+    "warnings": ""
+  },
+  {
+    "file": "06_17_Removable_front_cheek_Left.stl",
+    "support_enabled": true,
+    "support_cm3": 0.15473510233377114,
+    "extrusion_cm3": 3.4196814367171515,
+    "types_cm3": {
+      "Skirt/Brim": 0.053260348989635976,
+      "Support material interface": 0.13479606122404741,
+      "Support material": 0.019939041109723454,
+      "Perimeter": 0.7845594602607021,
+      "External perimeter": 0.32249100567749533,
+      "Overhang perimeter": 0.10446026136634395,
+      "Bridge infill": 0.48849478143908176,
+      "Solid infill": 1.260244335804667,
+      "Internal infill": 0.07682927313598881,
+      "Top solid infill": 0.17460686770943956
+    },
+    "warnings": ""
+  },
+  {
+    "file": "07_18_Removable_crank_Left.stl",
+    "support_enabled": true,
+    "support_cm3": 0.005684811554062715,
+    "extrusion_cm3": 1.9894712967400803,
+    "types_cm3": {
+      "Skirt/Brim": 0.10517862285125248,
+      "Perimeter": 0.9711289252190026,
+      "External perimeter": 0.5816372294688877,
+      "Solid infill": 0.20296071530181017,
+      "Support material interface": 0.005684811554062715,
+      "Internal infill": 0.06293217983318834,
+      "Overhang perimeter": 0.0004340090615980202,
+      "Bridge infill": 0.034967314425708204,
+      "Top solid infill": 0.02454748902454257
+    },
+    "warnings": ""
+  },
+  {
+    "file": "08_02_Shell_Right.stl",
+    "support_enabled": true,
+    "support_cm3": 1.97138725711826,
+    "extrusion_cm3": 29.72301374688988,
+    "types_cm3": {
+      "Skirt/Brim": 0.07212223271709681,
+      "Support material": 1.6273832419774052,
+      "Perimeter": 17.561039123557443,
+      "External perimeter": 7.96633287364655,
+      "Solid infill": 1.3509973046609984,
+      "Support material interface": 0.3440040151408476,
+      "Overhang perimeter": 0.09559318973266477,
+      "Bridge infill": 0.4439555034732882,
+      "Internal infill": 0.08761325821309086,
+      "Top solid infill": 0.17397300377681452
+    },
+    "warnings": ""
+  },
+  {
+    "file": "09_17_Removable_front_cheek_Right.stl",
+    "support_enabled": true,
+    "support_cm3": 0.15909159697214212,
+    "extrusion_cm3": 3.4264988714534916,
+    "types_cm3": {
+      "Skirt/Brim": 0.05326056546500477,
+      "Support material interface": 0.13495245265158645,
+      "Support material": 0.024139144320555132,
+      "Perimeter": 0.7845414687522652,
+      "External perimeter": 0.32248148076126965,
+      "Overhang perimeter": 0.1044632679686882,
+      "Bridge infill": 0.4893759564541368,
+      "Solid infill": 1.2621859514929474,
+      "Internal infill": 0.07674068660451784,
+      "Top solid infill": 0.17435789698251658
+    },
+    "warnings": ""
+  },
+  {
+    "file": "10_18_Removable_crank_Right.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 2.4463436930462725,
+    "types_cm3": {
+      "Skirt/Brim": 0.0972290459889463,
+      "Perimeter": 1.0788122402455835,
+      "External perimeter": 0.901895941143459,
+      "Solid infill": 0.2361692635674037,
+      "Internal infill": 0.06322783708131303,
+      "Bridge infill": 0.040481976339904746,
+      "Top solid infill": 0.028527388679680937
+    },
+    "warnings": ""
+  },
+  {
+    "file": "11_03_Synchronising_rod_Left.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 4.367327186088722,
+    "types_cm3": {
+      "Skirt/Brim": 0.22454944303859922,
+      "Perimeter": 1.9660160702679814,
+      "External perimeter": 0.6560568190636461,
+      "Solid infill": 1.2667106234400518,
+      "Internal infill": 0.15319627514834339,
+      "Bridge infill": 0.0320614452863943,
+      "Top solid infill": 0.0687365098436398
+    },
+    "warnings": ""
+  },
+  {
+    "file": "12_03_Synchronising_rod_Right.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 4.366127672017392,
+    "types_cm3": {
+      "Skirt/Brim": 0.2245482163448429,
+      "Perimeter": 1.965489650276714,
+      "External perimeter": 0.6560650932332943,
+      "Solid infill": 1.2670362505003365,
+      "Internal infill": 0.1528851759905786,
+      "Bridge infill": 0.03148523596032234,
+      "Top solid infill": 0.06861804971127614
+    },
+    "warnings": ""
+  },
+  {
+    "file": "13_04_Guided_synchronising_slider.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.6913747514283336,
+    "types_cm3": {
+      "Skirt/Brim": 0.06772896131885153,
+      "Perimeter": 0.2943304705894511,
+      "External perimeter": 0.09954415384684165,
+      "Solid infill": 0.21832909547497784,
+      "Top solid infill": 0.011442070198212615
+    },
+    "warnings": ""
+  },
+  {
+    "file": "14_19_Keyed_servo_drive_shaft.stl",
+    "support_enabled": true,
+    "support_cm3": 0.007606006399223454,
+    "extrusion_cm3": 3.2587178810197575,
+    "types_cm3": {
+      "Skirt/Brim": 0.09097807918705063,
+      "Perimeter": 1.6546951695670182,
+      "External perimeter": 0.5747441967231885,
+      "Solid infill": 0.714672047092501,
+      "Internal infill": 0.10247222373786583,
+      "Bridge infill": 0.06422740007027491,
+      "Top solid infill": 0.04806898101231253,
+      "Support material interface": 0.006581789271038631,
+      "Support material": 0.0010242171281848228,
+      "Overhang perimeter": 0.0012537772303734458
+    },
+    "warnings": ""
+  },
+  {
+    "file": "15_08_Fixed_support_base.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 10.516733317971378,
+    "types_cm3": {
+      "Skirt/Brim": 0.22570243895839295,
+      "Perimeter": 2.707813202653917,
+      "External perimeter": 0.8345344347367241,
+      "Solid infill": 3.4609233378127056,
+      "Internal infill": 2.2590179593609157,
+      "Bridge infill": 0.6007041875290559,
+      "Top solid infill": 0.4280377569197804
+    },
+    "warnings": ""
+  },
+  {
+    "file": "16_V2_Left_rear_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0737804386678762,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156440724718528,
+      "Perimeter": 0.40018786398594386,
+      "External perimeter": 0.17835552356507753,
+      "Solid infill": 0.3913717362223856,
+      "Top solid infill": 0.022300907647277095
+    },
+    "warnings": ""
+  },
+  {
+    "file": "17_V2_Left_front_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.4438769229144151,
+    "types_cm3": {
+      "Skirt/Brim": 0.07046994838560662,
+      "Perimeter": 0.20861748126920554,
+      "External perimeter": 0.16478949325960776
+    },
+    "warnings": ""
+  },
+  {
+    "file": "18_V2_Right_rear_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0737467647216206,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156426293027286,
+      "Perimeter": 0.400194045560364,
+      "External perimeter": 0.17835968470272176,
+      "Solid infill": 0.3913220912044767,
+      "Top solid infill": 0.022306680323778052
+    },
+    "warnings": ""
+  },
+  {
+    "file": "19_V2_Right_front_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.4438769229144151,
+    "types_cm3": {
+      "Skirt/Brim": 0.07046994838560662,
+      "Perimeter": 0.20861748126920554,
+      "External perimeter": 0.16478949325960776
+    },
+    "warnings": ""
+  },
+  {
+    "file": "20_V2_Left_crank_link_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0747427197877726,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156397429644784,
+      "Perimeter": 0.4004956919603565,
+      "External perimeter": 0.17867443988893658,
+      "Solid infill": 0.39172949784853267,
+      "Top solid infill": 0.02227911579348593
+    },
+    "warnings": ""
+  },
+  {
+    "file": "21_V2_Left_slider_link_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0744572368819798,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156397429644789,
+      "Perimeter": 0.40034047912093756,
+      "External perimeter": 0.17882019997058637,
+      "Solid infill": 0.39143853090006425,
+      "Top solid infill": 0.022294052593932186
+    },
+    "warnings": ""
+  },
+  {
+    "file": "22_V2_Right_crank_link_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0742002806192252,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156414266617908,
+      "Perimeter": 0.40043505480427816,
+      "External perimeter": 0.17857996041687094,
+      "Solid infill": 0.3913454945971247,
+      "Top solid infill": 0.0222756281347666
+    },
+    "warnings": ""
+  },
+  {
+    "file": "23_V2_Right_slider_link_bearing_cover.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 1.0744572368819798,
+    "types_cm3": {
+      "Skirt/Brim": 0.08156397429644789,
+      "Perimeter": 0.40034047912093756,
+      "External perimeter": 0.17882019997058637,
+      "Solid infill": 0.39143853090006425,
+      "Top solid infill": 0.022294052593932186
+    },
+    "warnings": ""
+  },
+  {
+    "file": "24_V2_Collar_Left_hinge_front.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.07201659273712908,
+    "types_cm3": {
+      "Perimeter": 0.02903100659875317,
+      "External perimeter": 0.04298558613837594
+    },
+    "warnings": ""
+  },
+  {
+    "file": "25_V2_Collar_Right_hinge_front.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.07201659273712908,
+    "types_cm3": {
+      "Perimeter": 0.02903100659875317,
+      "External perimeter": 0.04298558613837594
+    },
+    "warnings": ""
+  },
+  {
+    "file": "26_V2_Collar_Left_hinge_rear.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.07203119279811289,
+    "types_cm3": {
+      "Perimeter": 0.029045967452018196,
+      "External perimeter": 0.04298522534609461
+    },
+    "warnings": ""
+  },
+  {
+    "file": "27_V2_Collar_Right_hinge_rear.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.07203119279811289,
+    "types_cm3": {
+      "Perimeter": 0.029045967452018196,
+      "External perimeter": 0.04298522534609461
+    },
+    "warnings": ""
+  },
+  {
+    "file": "28_V2_Collar_Left_outer_in.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.04064231242971927,
+    "types_cm3": {
+      "Perimeter": 0.016224251622892198,
+      "External perimeter": 0.024418060806827017
+    },
+    "warnings": ""
+  },
+  {
+    "file": "29_V2_Collar_Left_outer_out.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.18262682311942013,
+    "types_cm3": {
+      "Perimeter": 0.10586759179164316,
+      "External perimeter": 0.07675923132777718
+    },
+    "warnings": ""
+  },
+  {
+    "file": "30_V2_Collar_Right_outer_in.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.04064231242971927,
+    "types_cm3": {
+      "Perimeter": 0.016224251622892198,
+      "External perimeter": 0.024418060806827017
+    },
+    "warnings": ""
+  },
+  {
+    "file": "31_V2_Collar_Right_outer_out.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.18263160963035235,
+    "types_cm3": {
+      "Perimeter": 0.10587394173579436,
+      "External perimeter": 0.07675766789455829
+    },
+    "warnings": ""
+  },
+  {
+    "file": "32_V2_Collar_Centre_neck.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.011032450694831185,
+    "types_cm3": {
+      "External perimeter": 0.011032450694831185
+    },
+    "warnings": "print warning: Detected print stability issues:\n\n32_V2_Collar_Centre_neck.stl\nLow bed adhesion\n\nConsider enabling supports.\nAlso consider enabling brim.\n89 => Calculating overhanging perimeters\n88 => Generating skirt and brim\n90 => Exporting G-code to hardware/weighing-bucket/v2-round-heads/verification/slice/32_V2_Collar_Centre_neck.gcode\nSlicing result exported to hardware/weighing-bucket/v2-round-heads/verification/slice/32_V2_Collar_Centre_neck.gcode\n"
+  },
+  {
+    "file": "33_V2_Collar_Centre_in_boss.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.03282161057029722,
+    "types_cm3": {
+      "Perimeter": 0.013047331269038958,
+      "External perimeter": 0.019774279301258253
+    },
+    "warnings": ""
+  },
+  {
+    "file": "34_V2_Collar_Centre_middle_near_half.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.05242699097826461,
+    "types_cm3": {
+      "Perimeter": 0.02103936135644606,
+      "External perimeter": 0.0313876296218184
+    },
+    "warnings": ""
+  },
+  {
+    "file": "35_V2_Collar_Centre_middle_far_half.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.052464994431896,
+    "types_cm3": {
+      "Perimeter": 0.021077677496721244,
+      "External perimeter": 0.0313873169351746
+    },
+    "warnings": ""
+  },
+  {
+    "file": "36_V2_Collar_Centre_out.stl",
+    "support_enabled": false,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 0.19451459204914479,
+    "types_cm3": {
+      "Perimeter": 0.11078593622328947,
+      "External perimeter": 0.08372865582585584
+    },
+    "warnings": ""
+  },
+  {
+    "file": "37_11_Servo_horn_coupling.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 2.5158924425264297,
+    "types_cm3": {
+      "Skirt/Brim": 0.1357172360766904,
+      "Perimeter": 0.8591119176262573,
+      "External perimeter": 0.2964850739878018,
+      "Solid infill": 0.8011541974508583,
+      "Internal infill": 0.19262428102326454,
+      "Bridge infill": 0.1354008693516184,
+      "Top solid infill": 0.09539886700995087
+    },
+    "warnings": ""
+  },
+  {
+    "file": "38_05_Load_end_adapter.stl",
+    "support_enabled": true,
+    "support_cm3": 0.0,
+    "extrusion_cm3": 4.198982205160911,
+    "types_cm3": {
+      "Skirt/Brim": 0.13771778117092076,
+      "Perimeter": 1.688371184365079,
+      "External perimeter": 0.5527623978223191,
+      "Solid infill": 0.9165027609692392,
+      "Internal infill": 0.6049090772508153,
+      "Bridge infill": 0.1843914100616739,
+      "Top solid infill": 0.114327593520729
+    },
+    "warnings": ""
+  },
+  {
+    "file": "39_07_Fixed_end_adapter.stl",
+    "support_enabled": true,
+    "support_cm3": 0.15835007262277312,
+    "extrusion_cm3": 3.9319165186362683,
+    "types_cm3": {
+      "Skirt/Brim": 0.12771818256620704,
+      "Support material": 0.1146074480669324,
+      "External perimeter": 0.5786116975562743,
+      "Perimeter": 1.6953721180557215,
+      "Solid infill": 0.6341805639314747,
+      "Internal infill": 0.5018891948827361,
+      "Support material interface": 0.043742624555840895,
+      "Overhang perimeter": 0.019143975185808463,
+      "Bridge infill": 0.13606843128331844,
+      "Top solid infill": 0.08058228255182057
+    },
+    "warnings": ""
+  },
+  {
+    "file": "40_09_Servo_mounting_adapter.stl",
+    "support_enabled": true,
+    "support_cm3": 0.45826317839221997,
+    "extrusion_cm3": 5.4718203803898025,
+    "types_cm3": {
+      "Skirt/Brim": 0.17571267199883844,
+      "Perimeter": 2.0071130290778108,
+      "External perimeter": 0.7934082276992989,
+      "Solid infill": 1.408877310178996,
+      "Internal infill": 0.29152964010963855,
+      "Bridge infill": 0.17745965227776367,
+      "Top solid infill": 0.14386924146163096,
+      "Support material interface": 0.16172367287558007,
+      "Support material": 0.2965395055166434,
+      "Overhang perimeter": 0.015587429193560062
+    },
+    "warnings": ""
+  }
+]

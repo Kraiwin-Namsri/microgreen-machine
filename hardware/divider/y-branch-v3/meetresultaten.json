@@ -1,0 +1,2530 @@
+{
+  "regeneration": [
+    {
+      "test": "baseline",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            4.379057701015053e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            62.11657082460483,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.728262457625042e-10,
+      "volume_mm3": 382922.6543443898,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "alpha_1.8",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            4.379057701015053e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            62.11657082460483,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            58.78937969102395,
+            60.98937969102394
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 1.058014580526787e-09,
+      "volume_mm3": 391706.2375068892,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9258747122872905
+    },
+    {
+      "test": "alpha_2.5",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            4.379057701015053e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            62.11657082460483,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            52.78031643091577,
+            54.98031643091576
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 6.173606243694646e-10,
+      "volume_mm3": 368582.6576152607,
+      "l_out_mm": 240.0,
+      "area_ratio": 1.148698354997035
+    },
+    {
+      "test": "r_end_30",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            30.0,
+            32.2
+          ],
+          "center_mm": [
+            -46.587428118453566,
+            -2.1895288505075267e-46,
+            -323.86664873203233
+          ]
+        },
+        {
+          "radii_mm": [
+            30.0,
+            32.2
+          ],
+          "center_mm": [
+            46.587428118453644,
+            0.0,
+            -323.8666487320322
+          ]
+        },
+        {
+          "radii_mm": [
+            42.42640687119285,
+            44.626406871192856
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.728262457625042e-10,
+      "volume_mm3": 216477.10362793878,
+      "l_out_mm": 180.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "r_end_45",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            45.0,
+            47.199999999999996
+          ],
+          "center_mm": [
+            -69.8811421776804,
+            0.0,
+            -485.79997309804855
+          ]
+        },
+        {
+          "radii_mm": [
+            45.0,
+            47.199999999999996
+          ],
+          "center_mm": [
+            69.88114217768043,
+            0.0,
+            -485.79997309804855
+          ]
+        },
+        {
+          "radii_mm": [
+            63.63961030678929,
+            65.83961030678928
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.727908311078699e-10,
+      "volume_mm3": 484073.8267932312,
+      "l_out_mm": 270.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "theta_10",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -47.199999999999925,
+            0.0,
+            -467.6845018859559
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            47.19999999999986,
+            0.0,
+            -467.68450188595585
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 2.942053271468535e-12,
+      "volume_mm3": 397765.66437217797,
+      "l_out_mm": 271.8139668043795,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "theta_20",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -82.08483439816034,
+            -2.1895288505075267e-46,
+            -425.52622898861796
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            82.08483439816038,
+            0.0,
+            -425.52622898861813
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 2.2099959249117354e-12,
+      "volume_mm3": 392935.88743325864,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "wall_1.5",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            41.5
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            2.1895288505075267e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            41.5
+          ],
+          "center_mm": [
+            62.11657082460484,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.06854249492382
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 5.95124871635119e-10,
+      "volume_mm3": 259520.4063184384,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "wall_3",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            43.0
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            2.1895288505075267e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            43.0
+          ],
+          "center_mm": [
+            62.11657082460484,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            59.568542494923804
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 1.190249852925402e-09,
+      "volume_mm3": 526038.1543348371,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "length_300",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -77.64571353075598,
+            2.1895288505075267e-46,
+            -489.7777478867205
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            77.64571353075607,
+            0.0,
+            -489.7777478867206
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.728262457625042e-10,
+      "volume_mm3": 451098.0487851822,
+      "l_out_mm": 300.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "blend_6",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            2.1895288505075267e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            62.11657082460484,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.728262457625042e-10,
+      "volume_mm3": 382643.2349736301,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    },
+    {
+      "test": "baseline_restored",
+      "bad": [],
+      "ports": [
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            -62.11657082460479,
+            2.1895288505075267e-46,
+            -431.8221983093764
+          ]
+        },
+        {
+          "radii_mm": [
+            40.0,
+            42.199999999999996
+          ],
+          "center_mm": [
+            62.11657082460484,
+            0.0,
+            -431.82219830937635
+          ]
+        },
+        {
+          "radii_mm": [
+            56.568542494923804,
+            58.768542494923814
+          ],
+          "center_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "faces": 45,
+      "solid": true,
+      "wall_samples": 42,
+      "max_wall_offset_error_mm": 8.728262457625042e-10,
+      "volume_mm3": 382922.6542633604,
+      "l_out_mm": 240.0,
+      "area_ratio": 0.9999999999999998
+    }
+  ],
+  "baseline_detail": {
+    "wall_samples": 354,
+    "max_wall_offset_residual_mm": 3.876911438167748e-09,
+    "max_mirror_residual_mm": 6.140907065531968e-06,
+    "tangency_samples": 240,
+    "max_tangent_angle_deg": 0.0002857247614629684,
+    "sketches": [
+      {
+        "name": "Centerlines_XZ",
+        "fully_constrained": true
+      },
+      {
+        "name": "Inlet_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Junction_ellipse",
+        "fully_constrained": true
+      },
+      {
+        "name": "Inlet_transition_tangent_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_lumen_profile",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_01",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_02",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_03",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_04",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_05",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_06",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_07",
+        "fully_constrained": true
+      },
+      {
+        "name": "Right_area_08",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_01",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_02",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_03",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_04",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_05",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_06",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_07",
+        "fully_constrained": true
+      },
+      {
+        "name": "Left_area_08",
+        "fully_constrained": true
+      }
+    ],
+    "features": [
+      {
+        "name": "Sketch1",
+        "health": "0"
+      },
+      {
+        "name": " Microgreens_Y_01:1",
+        "health": "0"
+      },
+      {
+        "name": "Centerlines_XZ",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Junction_ellipse_plane",
+        "health": "0"
+      },
+      {
+        "name": "Junction_ellipse",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_transition_tangent_plane",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_transition_tangent_profile",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_area_transition",
+        "health": "0"
+      },
+      {
+        "name": "Right_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Right_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Left_normal_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_lumen_profile",
+        "health": "0"
+      },
+      {
+        "name": "Left_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_01_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_01",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_02_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_02",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_03_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_03",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_04_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_04",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_05_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_05",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_06_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_06",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_07_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_07",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_08_plane",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_08",
+        "health": "0"
+      },
+      {
+        "name": "Right_area_preserving_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_01_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_01",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_02_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_02",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_03_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_03",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_04_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_04",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_05_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_05",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_06_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_06",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_07_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_07",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_08_plane",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_08",
+        "health": "0"
+      },
+      {
+        "name": "Left_area_preserving_lumen",
+        "health": "0"
+      },
+      {
+        "name": "Lumen_crotch_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Inlet_to_branches_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Branches_to_cylinders_Rblend",
+        "health": "0"
+      },
+      {
+        "name": "Constant_wall_outward",
+        "health": "0"
+      }
+    ]
+  },
+  "section_area_sweep": {
+    "inlet_area_mm2": 10053.09649148734,
+    "min": {
+      "z_mm": -132.0,
+      "area_mm2": 10052.46341615393,
+      "inlet_ratio": 0.9999370268320864,
+      "connected_sections": 1
+    },
+    "max": {
+      "z_mm": -362.0,
+      "area_mm2": 10517.238065858844,
+      "inlet_ratio": 1.0461690161597996,
+      "connected_sections": 1
+    },
+    "samples": 213,
+    "rows": [
+      {
+        "z_mm": -420.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -418.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -416.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -414.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -412.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -410.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -408.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -406.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -404.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -402.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -400.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -398.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -396.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -394.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -392.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -390.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -388.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -386.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -384.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -382.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -380.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -378.00000000000006,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -376.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -374.0,
+        "area_mm2": 10407.731337001018,
+        "inlet_ratio": 1.0352761804100827,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -372.0,
+        "area_mm2": 10407.987808070562,
+        "inlet_ratio": 1.0353016920591316,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -370.0,
+        "area_mm2": 10420.34353763231,
+        "inlet_ratio": 1.0365307392061684,
+        "connected_sections": 2
+      },
+      {
+        "z_mm": -368.00000000000006,
+        "area_mm2": 10477.734798258942,
+        "inlet_ratio": 1.0422395534680455,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -366.0,
+        "area_mm2": 10504.641523516982,
+        "inlet_ratio": 1.044916014922566,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -364.0,
+        "area_mm2": 10515.529264504932,
+        "inlet_ratio": 1.0459990385459013,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -362.0,
+        "area_mm2": 10517.238065858844,
+        "inlet_ratio": 1.0461690161597996,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -360.0,
+        "area_mm2": 10512.16191524918,
+        "inlet_ratio": 1.0456640821214203,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -358.00000000000006,
+        "area_mm2": 10501.66837110586,
+        "inlet_ratio": 1.0446202699833187,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -356.0,
+        "area_mm2": 10486.781124647727,
+        "inlet_ratio": 1.0431394081940442,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -354.0,
+        "area_mm2": 10468.073155788543,
+        "inlet_ratio": 1.0412784921195766,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -352.0,
+        "area_mm2": 10445.826279306468,
+        "inlet_ratio": 1.0390655543942784,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -350.0,
+        "area_mm2": 10420.50432001829,
+        "inlet_ratio": 1.03654673252585,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -348.00000000000006,
+        "area_mm2": 10392.346289995876,
+        "inlet_ratio": 1.0337458014847267,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -346.0,
+        "area_mm2": 10361.510937821353,
+        "inlet_ratio": 1.03067855228438,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -344.0,
+        "area_mm2": 10328.252679851035,
+        "inlet_ratio": 1.027370292187754,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -342.0,
+        "area_mm2": 10292.547548779257,
+        "inlet_ratio": 1.0238186371228681,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -340.0,
+        "area_mm2": 10254.751285856704,
+        "inlet_ratio": 1.02005897332629,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -338.00000000000006,
+        "area_mm2": 10257.567771225431,
+        "inlet_ratio": 1.0203391343066517,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -336.0,
+        "area_mm2": 10288.972265949084,
+        "inlet_ratio": 1.0234629971632596,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -334.0,
+        "area_mm2": 10314.129648988266,
+        "inlet_ratio": 1.0259654483294736,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -332.0,
+        "area_mm2": 10337.13392387917,
+        "inlet_ratio": 1.028253725867681,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -330.0,
+        "area_mm2": 10363.27143576814,
+        "inlet_ratio": 1.030853672253464,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -328.00000000000006,
+        "area_mm2": 10376.841206385458,
+        "inlet_ratio": 1.0322034822974449,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -326.0,
+        "area_mm2": 10385.121918921495,
+        "inlet_ratio": 1.0330271800052155,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -324.0,
+        "area_mm2": 10386.219654552973,
+        "inlet_ratio": 1.0331363737876893,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -322.0,
+        "area_mm2": 10381.296191549061,
+        "inlet_ratio": 1.0326466278663127,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -320.0,
+        "area_mm2": 10372.517335533763,
+        "inlet_ratio": 1.0317733789103585,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -318.0,
+        "area_mm2": 10361.917951693595,
+        "inlet_ratio": 1.0307190387029264,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -316.0,
+        "area_mm2": 10350.790026135035,
+        "inlet_ratio": 1.0296121234785494,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -314.0,
+        "area_mm2": 10341.182615977104,
+        "inlet_ratio": 1.0286564567179581,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -312.0,
+        "area_mm2": 10333.181091534998,
+        "inlet_ratio": 1.0278605303634383,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -310.0,
+        "area_mm2": 10323.958732975298,
+        "inlet_ratio": 1.0269431653935994,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -308.0,
+        "area_mm2": 10316.187771410428,
+        "inlet_ratio": 1.0261701735525832,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -306.0,
+        "area_mm2": 10309.358583342719,
+        "inlet_ratio": 1.025490861653658,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -304.0,
+        "area_mm2": 10302.690406318605,
+        "inlet_ratio": 1.0248275658194084,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -302.0,
+        "area_mm2": 10296.167408386687,
+        "inlet_ratio": 1.0241787112165064,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -300.0,
+        "area_mm2": 10289.73934260069,
+        "inlet_ratio": 1.0235392996887804,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -298.0,
+        "area_mm2": 10282.527663464183,
+        "inlet_ratio": 1.0228219406996757,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -296.0,
+        "area_mm2": 10275.341523354597,
+        "inlet_ratio": 1.022107122124556,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -294.0,
+        "area_mm2": 10268.263533065798,
+        "inlet_ratio": 1.021403061411044,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -292.0,
+        "area_mm2": 10261.091200137234,
+        "inlet_ratio": 1.0206896162616181,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -290.0,
+        "area_mm2": 10254.132934622048,
+        "inlet_ratio": 1.0199974647915633,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -288.0,
+        "area_mm2": 10247.393366694754,
+        "inlet_ratio": 1.0193270675728556,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -286.0,
+        "area_mm2": 10240.89038067605,
+        "inlet_ratio": 1.0186802035917717,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -284.0,
+        "area_mm2": 10234.03117913924,
+        "inlet_ratio": 1.0179979061978675,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -282.0,
+        "area_mm2": 10226.480169018232,
+        "inlet_ratio": 1.0172467933315579,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -280.0,
+        "area_mm2": 10218.302071888427,
+        "inlet_ratio": 1.0164333029669992,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -278.0,
+        "area_mm2": 10210.356730534768,
+        "inlet_ratio": 1.015642965247632,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -276.0,
+        "area_mm2": 10202.745101486358,
+        "inlet_ratio": 1.0148858225051094,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -274.0,
+        "area_mm2": 10195.420426041856,
+        "inlet_ratio": 1.014157223565399,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -272.0,
+        "area_mm2": 10188.052410926462,
+        "inlet_ratio": 1.013424313548905,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -270.0,
+        "area_mm2": 10180.907188503903,
+        "inlet_ratio": 1.012713565131379,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -268.0,
+        "area_mm2": 10173.93514763203,
+        "inlet_ratio": 1.0120200434012556,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -266.0,
+        "area_mm2": 10162.88149602206,
+        "inlet_ratio": 1.0109205163431667,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -264.0,
+        "area_mm2": 10156.278793679274,
+        "inlet_ratio": 1.010263733395905,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -262.0,
+        "area_mm2": 10149.89489123782,
+        "inlet_ratio": 1.0096287148772962,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -260.0,
+        "area_mm2": 10143.481318747294,
+        "inlet_ratio": 1.0089907450243305,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -258.0,
+        "area_mm2": 10137.403099287012,
+        "inlet_ratio": 1.0083861333541422,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -256.0,
+        "area_mm2": 10132.077096312654,
+        "inlet_ratio": 1.00785634604146,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -254.00000000000003,
+        "area_mm2": 10126.29137410371,
+        "inlet_ratio": 1.0072808296108913,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -252.00000000000003,
+        "area_mm2": 10121.16334769691,
+        "inlet_ratio": 1.006770735391549,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -250.0,
+        "area_mm2": 10115.76672704276,
+        "inlet_ratio": 1.0062339236083615,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -248.0,
+        "area_mm2": 10111.62043542817,
+        "inlet_ratio": 1.005821484354635,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -246.0,
+        "area_mm2": 10106.629890277,
+        "inlet_ratio": 1.0053250656486774,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -244.00000000000003,
+        "area_mm2": 10102.584780673587,
+        "inlet_ratio": 1.0049226911557203,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -242.00000000000003,
+        "area_mm2": 10097.946514210971,
+        "inlet_ratio": 1.0044613142589058,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -240.0,
+        "area_mm2": 10093.630695933372,
+        "inlet_ratio": 1.0040320118761772,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -238.0,
+        "area_mm2": 10089.741815985897,
+        "inlet_ratio": 1.00364517783447,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -236.0,
+        "area_mm2": 10085.552407617215,
+        "inlet_ratio": 1.0032284496779036,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -234.00000000000003,
+        "area_mm2": 10081.469996112259,
+        "inlet_ratio": 1.0028223646961854,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -232.00000000000003,
+        "area_mm2": 10077.75547630045,
+        "inlet_ratio": 1.0024528745778964,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -230.0,
+        "area_mm2": 10074.385011506989,
+        "inlet_ratio": 1.0021176082451486,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -228.0,
+        "area_mm2": 10071.334704119628,
+        "inlet_ratio": 1.0018141885584935,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -226.0,
+        "area_mm2": 10068.580580087913,
+        "inlet_ratio": 1.0015402307750338,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -224.00000000000003,
+        "area_mm2": 10066.954050868439,
+        "inlet_ratio": 1.0013784369216818,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -222.00000000000003,
+        "area_mm2": 10064.445234410294,
+        "inlet_ratio": 1.0011288803337919,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -220.0,
+        "area_mm2": 10062.154368173065,
+        "inlet_ratio": 1.0009010036552812,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -218.0,
+        "area_mm2": 10060.1485052413,
+        "inlet_ratio": 1.0007014767798093,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -216.0,
+        "area_mm2": 10058.406863467877,
+        "inlet_ratio": 1.0005282324689744,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -214.00000000000003,
+        "area_mm2": 10056.958060421928,
+        "inlet_ratio": 1.0003841173650185,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -212.00000000000003,
+        "area_mm2": 10055.71319765323,
+        "inlet_ratio": 1.0002602885755751,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -210.0,
+        "area_mm2": 10054.599240322974,
+        "inlet_ratio": 1.0001494811908853,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -208.0,
+        "area_mm2": 10053.828594592247,
+        "inlet_ratio": 1.0000728236424992,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -206.0,
+        "area_mm2": 10053.42036397862,
+        "inlet_ratio": 1.0000322161924489,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -204.00000000000003,
+        "area_mm2": 10053.26666017633,
+        "inlet_ratio": 1.0000169269925074,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -202.00000000000003,
+        "area_mm2": 10053.163970755013,
+        "inlet_ratio": 1.000006712286879,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -200.10000000000002,
+        "area_mm2": 10052.935343254203,
+        "inlet_ratio": 0.9999839702888286,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -200.0,
+        "area_mm2": 10053.093609979009,
+        "inlet_ratio": 0.999999713371066,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -199.89999999999998,
+        "area_mm2": 10052.901048125395,
+        "inlet_ratio": 0.9999805588892824,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -198.0,
+        "area_mm2": 10054.03147246621,
+        "inlet_ratio": 1.0000930042778025,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -196.0,
+        "area_mm2": 10054.276623303782,
+        "inlet_ratio": 1.0001173898825542,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -194.00000000000003,
+        "area_mm2": 10054.509574041427,
+        "inlet_ratio": 1.000140561920925,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -192.00000000000003,
+        "area_mm2": 10054.415283167988,
+        "inlet_ratio": 1.0001311826343022,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -190.0,
+        "area_mm2": 10054.940212949696,
+        "inlet_ratio": 1.0001833983652615,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -188.0,
+        "area_mm2": 10055.138584908476,
+        "inlet_ratio": 1.0002031307888932,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -186.0,
+        "area_mm2": 10055.326123297622,
+        "inlet_ratio": 1.0002217855774256,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -184.00000000000003,
+        "area_mm2": 10055.5031802175,
+        "inlet_ratio": 1.0002393977549302,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -182.0,
+        "area_mm2": 10055.670109936116,
+        "inlet_ratio": 1.000256002561097,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -180.0,
+        "area_mm2": 10055.827267934621,
+        "inlet_ratio": 1.0002716353562897,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -178.0,
+        "area_mm2": 10055.975009969372,
+        "inlet_ratio": 1.0002863315282478,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -176.0,
+        "area_mm2": 10056.113691151186,
+        "inlet_ratio": 1.0003001264004976,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -174.00000000000003,
+        "area_mm2": 10056.243665042188,
+        "inlet_ratio": 1.000313055142514,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -172.0,
+        "area_mm2": 10056.365282770585,
+        "inlet_ratio": 1.000325152681665,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -170.0,
+        "area_mm2": 10056.478892163552,
+        "inlet_ratio": 1.00033645361696,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -168.0,
+        "area_mm2": 10056.584838873065,
+        "inlet_ratio": 1.0003469923310373,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -166.0,
+        "area_mm2": 10056.683464129885,
+        "inlet_ratio": 1.0003568027667475,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -164.00000000000003,
+        "area_mm2": 10056.775098295328,
+        "inlet_ratio": 1.0003659177857391,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -162.0,
+        "area_mm2": 10056.860067384032,
+        "inlet_ratio": 1.0003743698172876,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -160.0,
+        "area_mm2": 10056.94863391781,
+        "inlet_ratio": 1.0003831796933145,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -158.0,
+        "area_mm2": 10057.011276850562,
+        "inlet_ratio": 1.000389410901063,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -156.0,
+        "area_mm2": 10052.594404572746,
+        "inlet_ratio": 0.9999500564910504,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -154.0,
+        "area_mm2": 10052.58623304439,
+        "inlet_ratio": 0.9999492436540938,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -152.0,
+        "area_mm2": 10052.576609382066,
+        "inlet_ratio": 0.9999482863707002,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -150.0,
+        "area_mm2": 10052.56585631864,
+        "inlet_ratio": 0.9999472167437019,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -148.0,
+        "area_mm2": 10052.554281174842,
+        "inlet_ratio": 0.9999460653428566,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -146.0,
+        "area_mm2": 10052.542175259276,
+        "inlet_ratio": 0.999944861145167,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -144.0,
+        "area_mm2": 10052.529813283172,
+        "inlet_ratio": 0.9999436314766651,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -142.0,
+        "area_mm2": 10052.517452790147,
+        "inlet_ratio": 0.9999424019556876,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -140.0,
+        "area_mm2": 10052.505333600984,
+        "inlet_ratio": 0.999941196437649,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -138.0,
+        "area_mm2": 10052.493677273278,
+        "inlet_ratio": 0.9999400369612912,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -136.0,
+        "area_mm2": 10052.482686575913,
+        "inlet_ratio": 0.9999389436964077,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -134.0,
+        "area_mm2": 10052.472544978313,
+        "inlet_ratio": 0.9999379348930396,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -132.0,
+        "area_mm2": 10052.46341615393,
+        "inlet_ratio": 0.9999370268320864,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -130.0,
+        "area_mm2": 10057.521643971171,
+        "inlet_ratio": 1.0004401780573355,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -128.0,
+        "area_mm2": 10056.861401100277,
+        "inlet_ratio": 1.0003745024844957,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -126.00000000000001,
+        "area_mm2": 10057.541002358244,
+        "inlet_ratio": 1.0004421036717064,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -124.0,
+        "area_mm2": 10057.54695067069,
+        "inlet_ratio": 1.0004426953612866,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -122.00000000000001,
+        "area_mm2": 10057.550493426434,
+        "inlet_ratio": 1.0004430477657174,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -120.0,
+        "area_mm2": 10053.096491486911,
+        "inlet_ratio": 0.9999999999999571,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -118.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -116.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -114.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -112.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -110.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -108.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -106.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -104.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -102.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -100.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -98.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -96.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -94.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -92.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -90.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -88.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -86.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -84.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -82.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -80.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -78.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -76.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -74.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -72.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -70.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -68.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -66.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -64.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -62.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -60.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -58.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -56.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -54.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -52.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -50.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -48.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -46.00000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -44.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -42.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -40.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -38.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -36.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -34.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -32.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -30.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -28.000000000000004,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -26.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -24.000000000000004,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -22.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -20.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -18.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -16.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -14.000000000000002,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -12.000000000000002,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -10.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -8.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -6.000000000000001,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -4.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -2.0,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      },
+      {
+        "z_mm": -0.1,
+        "area_mm2": 10053.09649148734,
+        "inlet_ratio": 1.0,
+        "connected_sections": 1
+      }
+    ]
+  },
+  "tangency_regeneration": "baseline 0.00016728953330331914\n{\"parameter\": \"theta\", \"expression\": \"10 deg\", \"changed_angle\": 5.251228492329046e-05, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n{\"parameter\": \"theta\", \"expression\": \"20 deg\", \"changed_angle\": 0.00037050825299302955, \"restored_angle\": 0.00016728735464285188, \"restored_health\": []}\n{\"parameter\": \"alpha\", \"expression\": \"1.8\", \"changed_angle\": 0.00018849458253980067, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n{\"parameter\": \"alpha\", \"expression\": \"2.5\", \"changed_angle\": 0.00015418830582797073, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n{\"parameter\": \"r_end\", \"expression\": \"30 mm\", \"changed_angle\": 0.0001644240370637487, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n{\"parameter\": \"r_end\", \"expression\": \"45 mm\", \"changed_angle\": 0.00016841429096802426, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n{\"parameter\": \"r_blend\", \"expression\": \"6 mm\", \"changed_angle\": 0.00016693185293658195, \"restored_angle\": 0.00016728953330331914, \"restored_health\": []}\n",
+  "export": {
+    "native_file": "hardware/divider/y-branch-v3/Microgreens_Y_01.f3d",
+    "size": 496433,
+    "parameters": [
+      {
+        "name": "theta",
+        "expression": "15 deg",
+        "comment": ""
+      },
+      {
+        "name": "r_end",
+        "expression": "40 mm",
+        "comment": ""
+      },
+      {
+        "name": "alpha",
+        "expression": "2",
+        "comment": ""
+      },
+      {
+        "name": "wall",
+        "expression": "2.2 mm",
+        "comment": "Constant outward wall thickness"
+      },
+      {
+        "name": "r_blend",
+        "expression": "5 mm",
+        "comment": "Nominal lumen transition fillet radius"
+      },
+      {
+        "name": "outlet_gap",
+        "expression": "10 mm",
+        "comment": "Minimum outlet envelope clearance"
+      },
+      {
+        "name": "r_in",
+        "expression": "r_end * 2 ^ ( 1 / alpha )",
+        "comment": "Inlet lumen radius"
+      },
+      {
+        "name": "r_outer_end",
+        "expression": "r_end + wall",
+        "comment": "Outlet outer radius"
+      },
+      {
+        "name": "r_outer_in",
+        "expression": "r_in + wall",
+        "comment": "Inlet outer radius"
+      },
+      {
+        "name": "d_end",
+        "expression": "2 * r_end",
+        "comment": "Outlet inner diameter"
+      },
+      {
+        "name": "d_in",
+        "expression": "2 * r_in",
+        "comment": "Inlet inner diameter"
+      },
+      {
+        "name": "d_outer_end",
+        "expression": "2 * r_outer_end",
+        "comment": "Outlet outer diameter"
+      },
+      {
+        "name": "d_outer_in",
+        "expression": "2 * r_outer_in",
+        "comment": "Inlet outer diameter"
+      },
+      {
+        "name": "l_in",
+        "expression": "5 * r_end",
+        "comment": "Inlet centerline length"
+      },
+      {
+        "name": "l_out_base",
+        "expression": "6 * r_end",
+        "comment": "Preferred outlet length"
+      },
+      {
+        "name": "l_out_min",
+        "expression": "( r_outer_end + outlet_gap / 2 ) / sin(theta)",
+        "comment": "Minimum separated outlet length"
+      },
+      {
+        "name": "l_out",
+        "expression": "max(l_out_base; l_out_min)",
+        "comment": "Actual outlet length with minimum bound"
+      },
+      {
+        "name": "x_end",
+        "expression": "l_out * sin(theta)",
+        "comment": "Outlet lateral displacement"
+      },
+      {
+        "name": "drop_out",
+        "expression": "l_out * cos(theta)",
+        "comment": "Outlet vertical displacement"
+      },
+      {
+        "name": "outlet_spacing",
+        "expression": "2 * x_end",
+        "comment": "Outlet center distance"
+      },
+      {
+        "name": "l_transition",
+        "expression": "2 * r_end * input_validity",
+        "comment": "Inlet taper length before theoretical junction"
+      },
+      {
+        "name": "input_validity",
+        "expression": "1 + 0 * ( sqrt(( alpha - 1 ) * ( 3 - alpha )) + sqrt(r_end / ( 1 mm )) + ( 1 mm ) / r_end + sqrt(wall / ( 1 mm )) + ( 1 mm ) / wall + sqrt(theta / ( 1 deg )) + ( 1 deg ) / theta + sqrt(( 90 deg - theta ) / ( 1 deg )) + ( 1 deg ) / ( 90 deg - theta ) + sqrt(( r_blend - wall ) / ( 1 mm )) + ( 1 mm ) / ( r_blend - wall ) )",
+        "comment": "Input bounds: 1 <= alpha <= 3; r_end > 0; wall > 0; 0 < theta < 90 deg; r_blend > wall. Value is 1 for valid input. Undefined expressions report invalid input."
+      },
+      {
+        "name": "area_s01_u",
+        "expression": "0.1",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s01_mix",
+        "expression": "area_s01_u ^ 2 * ( 3 - 2 * area_s01_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s01_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s01_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s01_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s01_u) / ( 1 rad ) + area_s01_u * sqrt(1 - area_s01_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s01_a",
+        "expression": "area_s01_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s01_x",
+        "expression": "area_s01_u * area_s01_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s01_drop",
+        "expression": "area_s01_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s02_u",
+        "expression": "0.22",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s02_mix",
+        "expression": "area_s02_u ^ 2 * ( 3 - 2 * area_s02_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s02_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s02_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s02_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s02_u) / ( 1 rad ) + area_s02_u * sqrt(1 - area_s02_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s02_a",
+        "expression": "area_s02_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s02_x",
+        "expression": "area_s02_u * area_s02_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s02_drop",
+        "expression": "area_s02_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s03_u",
+        "expression": "0.34",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s03_mix",
+        "expression": "area_s03_u ^ 2 * ( 3 - 2 * area_s03_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s03_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s03_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s03_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s03_u) / ( 1 rad ) + area_s03_u * sqrt(1 - area_s03_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s03_a",
+        "expression": "area_s03_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s03_x",
+        "expression": "area_s03_u * area_s03_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s03_drop",
+        "expression": "area_s03_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s04_u",
+        "expression": "0.46",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s04_mix",
+        "expression": "area_s04_u ^ 2 * ( 3 - 2 * area_s04_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s04_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s04_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s04_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s04_u) / ( 1 rad ) + area_s04_u * sqrt(1 - area_s04_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s04_a",
+        "expression": "area_s04_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s04_x",
+        "expression": "area_s04_u * area_s04_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s04_drop",
+        "expression": "area_s04_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s05_u",
+        "expression": "0.58",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s05_mix",
+        "expression": "area_s05_u ^ 2 * ( 3 - 2 * area_s05_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s05_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s05_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s05_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s05_u) / ( 1 rad ) + area_s05_u * sqrt(1 - area_s05_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s05_a",
+        "expression": "area_s05_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s05_x",
+        "expression": "area_s05_u * area_s05_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s05_drop",
+        "expression": "area_s05_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s06_u",
+        "expression": "0.7",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s06_mix",
+        "expression": "area_s06_u ^ 2 * ( 3 - 2 * area_s06_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s06_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s06_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s06_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s06_u) / ( 1 rad ) + area_s06_u * sqrt(1 - area_s06_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s06_a",
+        "expression": "area_s06_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s06_x",
+        "expression": "area_s06_u * area_s06_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s06_drop",
+        "expression": "area_s06_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s07_u",
+        "expression": "0.8",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s07_mix",
+        "expression": "area_s07_u ^ 2 * ( 3 - 2 * area_s07_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s07_b",
+        "expression": "sqrt(PI * ( r_in ^ 2 * ( 1 - area_s07_mix ) + 2 * r_end ^ 2 / cos(theta) * area_s07_mix ) * cos(theta) / ( 2 * ( PI - acos(area_s07_u) / ( 1 rad ) + area_s07_u * sqrt(1 - area_s07_u ^ 2) ) ))",
+        "comment": "Minor semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s07_a",
+        "expression": "area_s07_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s07_x",
+        "expression": "area_s07_u * area_s07_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s07_drop",
+        "expression": "area_s07_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      },
+      {
+        "name": "area_s08_u",
+        "expression": "0.9",
+        "comment": "Normalized overlap separation, from coincident profiles (0) to separated profiles (1)"
+      },
+      {
+        "name": "area_s08_mix",
+        "expression": "area_s08_u ^ 2 * ( 3 - 2 * area_s08_u )",
+        "comment": "Smooth progression from inlet to outlet area"
+      },
+      {
+        "name": "area_s08_b",
+        "expression": "r_end",
+        "comment": "Terminal transition minor semiaxis equals the nominal outlet radius. Remaining overlap opens into the cylindrical outlets."
+      },
+      {
+        "name": "area_s08_a",
+        "expression": "area_s08_b / cos(theta)",
+        "comment": "Major semiaxis of each overlapping lumen ellipse"
+      },
+      {
+        "name": "area_s08_x",
+        "expression": "area_s08_u * area_s08_a",
+        "comment": "Lateral station center on the daughter centerline"
+      },
+      {
+        "name": "area_s08_drop",
+        "expression": "area_s08_x / tan(theta)",
+        "comment": "Station drop below the theoretical junction"
+      }
+    ]
+  },
+  "fusion_document": "Vertakking v3",
+  "fusion_data_file_id": "urn:adsk.wipprod:dm.lineage:TbdtcUysR_yt5Odh8RhD_w"
+}

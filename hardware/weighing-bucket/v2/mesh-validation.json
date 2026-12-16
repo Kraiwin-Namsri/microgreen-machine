@@ -1,0 +1,1090 @@
+[
+  {
+    "component": "01 Bucket and weighed frame - PLA",
+    "file": "01_01_Bucket_and_weighed_frame.stl",
+    "rotation_deg": [
+      180,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        124.0,
+        117.28255462646484,
+        51.478034973144545
+      ]
+    ],
+    "extents_mm": [
+      124.0,
+      117.28255462646484,
+      51.478034973144545
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 59.54499421813494
+  },
+  {
+    "component": "14 Front bearing and guide plate - PLA",
+    "file": "02_14_Front_bearing_and_guide_plate.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        140.0,
+        74.5,
+        23.0
+      ]
+    ],
+    "extents_mm": [
+      140.0,
+      74.5,
+      23.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 18.229812803244034
+  },
+  {
+    "component": "15 Flat guide cover - PLA",
+    "file": "03_15_Flat_guide_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        18.0,
+        65.5,
+        2.4000015258789062
+      ]
+    ],
+    "extents_mm": [
+      18.0,
+      65.5,
+      2.4000015258789062
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.2216558500766364
+  },
+  {
+    "component": "16 Rear bearing and load bridge - PLA",
+    "file": "04_16_Rear_bearing_and_load_bridge.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        139.98704528808594,
+        41.97688102722168,
+        32.0
+      ]
+    ],
+    "extents_mm": [
+      139.98704528808594,
+      41.97688102722168,
+      32.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 22.42183487131396
+  },
+  {
+    "component": "02 Shell Left - PLA",
+    "file": "05_02_Shell_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        67.39999997615814,
+        37.15356969833375,
+        114.0
+      ]
+    ],
+    "extents_mm": [
+      67.39999997615814,
+      37.15356969833375,
+      114.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 28.99354072976206
+  },
+  {
+    "component": "17 Removable front cheek Left - PLA",
+    "file": "06_17_Removable_front_cheek_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        62.0,
+        36.76829528808594,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      62.0,
+      36.76829528808594,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 3.0684723377946006
+  },
+  {
+    "component": "18 Removable crank Left - PLA",
+    "file": "07_18_Removable_crank_Left.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        31.498172760009766,
+        22.148399353027344,
+        14.599998474121094
+      ]
+    ],
+    "extents_mm": [
+      31.498172760009766,
+      22.148399353027344,
+      14.599998474121094
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.0403913136291405
+  },
+  {
+    "component": "02 Shell Right - PLA",
+    "file": "08_02_Shell_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        65.79989318549633,
+        35.787356853485115,
+        114.0
+      ]
+    ],
+    "extents_mm": [
+      65.79989318549633,
+      35.787356853485115,
+      114.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 28.122133478913963
+  },
+  {
+    "component": "17 Removable front cheek Right - PLA",
+    "file": "09_17_Removable_front_cheek_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        62.0,
+        36.76829528808594,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      62.0,
+      36.76829528808594,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 3.0684480589230194
+  },
+  {
+    "component": "18 Removable crank Right - PLA",
+    "file": "10_18_Removable_crank_Right.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        28.499988555908203,
+        20.148588180541992,
+        24.599998474121094
+      ]
+    ],
+    "extents_mm": [
+      28.499988555908203,
+      20.148588180541992,
+      24.599998474121094
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.581093713159593
+  },
+  {
+    "component": "03 Synchronising rod Left - PLA",
+    "file": "11_03_Synchronising_rod_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        57.997958183288574,
+        74.43920516967773,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      57.997958183288574,
+      74.43920516967773,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 4.386244009799042
+  },
+  {
+    "component": "03 Synchronising rod Right - PLA",
+    "file": "12_03_Synchronising_rod_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        57.99795913696289,
+        74.43920516967773,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      57.99795913696289,
+      74.43920516967773,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 4.386244003422591
+  },
+  {
+    "component": "04 Guided synchronising slider - PLA",
+    "file": "13_04_Guided_synchronising_slider.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        10.0,
+        16.0,
+        4.0
+      ]
+    ],
+    "extents_mm": [
+      10.0,
+      16.0,
+      4.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.6078556389809793
+  },
+  {
+    "component": "19 Keyed servo drive shaft - PLA",
+    "file": "14_19_Keyed_servo_drive_shaft.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        24.0,
+        24.0,
+        24.699996948242188
+      ]
+    ],
+    "extents_mm": [
+      24.0,
+      24.0,
+      24.699996948242188
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 3.5961951219747625
+  },
+  {
+    "component": "08 Fixed support base - PLA",
+    "file": "15_08_Fixed_support_base.stl",
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        60.0,
+        45.0,
+        7.0
+      ]
+    ],
+    "extents_mm": [
+      60.0,
+      45.0,
+      7.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 18.32890098743423
+  },
+  {
+    "component": "V2 Left rear bearing cover - PLA",
+    "file": "16_V2_Left_rear_bearing_cover.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998519897460938,
+        20.99925994873047,
+        1.7999992370605469
+      ]
+    ],
+    "extents_mm": [
+      20.998519897460938,
+      20.99925994873047,
+      1.7999992370605469
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.49066295086158285
+  },
+  {
+    "component": "V2 Left front bearing cover - PLA",
+    "file": "17_V2_Left_front_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        12.0,
+        20.997608184814453,
+        1.7999992370605469
+      ]
+    ],
+    "extents_mm": [
+      12.0,
+      20.997608184814453,
+      1.7999992370605469
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.19439251189152137
+  },
+  {
+    "component": "V2 Right rear bearing cover - PLA",
+    "file": "18_V2_Right_rear_bearing_cover.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998519897460938,
+        20.99925994873047,
+        1.7999992370605469
+      ]
+    ],
+    "extents_mm": [
+      20.998519897460938,
+      20.99925994873047,
+      1.7999992370605469
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.490662933260466
+  },
+  {
+    "component": "V2 Right front bearing cover - PLA",
+    "file": "19_V2_Right_front_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        12.0,
+        20.997608184814453,
+        1.7999992370605469
+      ]
+    ],
+    "extents_mm": [
+      12.0,
+      20.997608184814453,
+      1.7999992370605469
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.19439251189152137
+  },
+  {
+    "component": "V2 Left crank link bearing cover - PLA",
+    "file": "20_V2_Left_crank_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.99925994873047,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.99925994873047,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.4906639079647761
+  },
+  {
+    "component": "V2 Left slider link bearing cover - PLA",
+    "file": "21_V2_Left_slider_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.999256134033203,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.999256134033203,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.4906639225295332
+  },
+  {
+    "component": "V2 Right crank link bearing cover - PLA",
+    "file": "22_V2_Right_crank_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998519897460938,
+        20.99925994873047,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998519897460938,
+      20.99925994873047,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.4906639097851335
+  },
+  {
+    "component": "V2 Right slider link bearing cover - PLA",
+    "file": "23_V2_Right_slider_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.999256134033203,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.999256134033203,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.4906639225295332
+  },
+  {
+    "component": "V2 Collar Left hinge front - PROVISIONAL PLA",
+    "file": "24_V2_Collar_Left_hinge_front.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.200000762939453
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.200000762939453
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.038279405404012465
+  },
+  {
+    "component": "V2 Collar Right hinge front - PROVISIONAL PLA",
+    "file": "25_V2_Collar_Right_hinge_front.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.200000762939453
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.200000762939453
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.038279405404012465
+  },
+  {
+    "component": "V2 Collar Left hinge rear - PROVISIONAL PLA",
+    "file": "26_V2_Collar_Left_hinge_rear.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.200000762939453
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.200000762939453
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.03827940540401246
+  },
+  {
+    "component": "V2 Collar Right hinge rear - PROVISIONAL PLA",
+    "file": "27_V2_Collar_Right_hinge_rear.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.200000762939453
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.200000762939453
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.03827940540401246
+  },
+  {
+    "component": "V2 Collar Left outer in - PROVISIONAL PLA",
+    "file": "28_V2_Collar_Left_outer_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.3000030517578125
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.3000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.040328400124105414
+  },
+  {
+    "component": "V2 Collar Left outer out - PROVISIONAL PLA",
+    "file": "29_V2_Collar_Left_outer_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        9.0,
+        8.998659133911133,
+        4.399993896484375
+      ]
+    ],
+    "extents_mm": [
+      9.0,
+      8.998659133911133,
+      4.399993896484375
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.15143361462720964
+  },
+  {
+    "component": "V2 Collar Right outer in - PROVISIONAL PLA",
+    "file": "30_V2_Collar_Right_outer_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        6.0,
+        2.3000030517578125
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      6.0,
+      2.3000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.040328400124105414
+  },
+  {
+    "component": "V2 Collar Right outer out - PROVISIONAL PLA",
+    "file": "31_V2_Collar_Right_outer_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        9.0,
+        8.998659133911133,
+        4.399993896484375
+      ]
+    ],
+    "extents_mm": [
+      9.0,
+      8.998659133911133,
+      4.399993896484375
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.1514336146272096
+  },
+  {
+    "component": "V2 Collar Centre in - PROVISIONAL PLA",
+    "file": "32_V2_Collar_Centre_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        5.999019622802734,
+        5.0
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      5.999019622802734,
+      5.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.046519442256776254
+  },
+  {
+    "component": "V2 Collar Centre middle - PROVISIONAL PLA",
+    "file": "33_V2_Collar_Centre_middle.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        5.999481678009033,
+        5.999744415283203,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      5.999481678009033,
+      5.999744415283203,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.10932405327599601
+  },
+  {
+    "component": "V2 Collar Centre out - PROVISIONAL PLA",
+    "file": "34_V2_Collar_Centre_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        8.999322414398193,
+        8.99966049194336,
+        5.0
+      ]
+    ],
+    "extents_mm": [
+      8.999322414398193,
+      8.99966049194336,
+      5.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.16371960696177618
+  }
+]

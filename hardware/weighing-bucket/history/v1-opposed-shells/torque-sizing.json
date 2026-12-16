@@ -1,0 +1,63 @@
+{
+  "peak": {
+    "deg": 1.75,
+    "jac_mm_per_rad": 20.413693356484316,
+    "gravity_Nm": 0.02850821296954067,
+    "friction_Nm": 0.02420684667824216,
+    "dynamic_allowance_Nm": 0.002,
+    "total_Nm": 0.05471505964778284,
+    "transmission_angle_deg": 57.04339610440344
+  },
+  "target_stall_Nm": 0.1641451789433485,
+  "target_stall_kgf_cm": 1.6738150025069571,
+  "minimum_slider_jacobian_mm_per_rad": 20.0,
+  "minimum_transmission_angle_deg": 55.30339764373478,
+  "maximum_rod_vertical_projection_mm": 53.44155686354955,
+  "minimum_rod_vertical_projection_mm": 43.221836595708226,
+  "slider_stroke_mm": 28.345876008574322,
+  "old_flat_stroke_mm": 42.200558159922934,
+  "opening_angle_deg": 65,
+  "old_flat_angle_deg": 90,
+  "assumptions": {
+    "PLA_density_g_cm3": 1.24,
+    "product_g": 15,
+    "product_horizontal_bound_mm": 57,
+    "product_upper_z_bound_above_pivot_mm": 4.5,
+    "outer_pin_hardware_g": 4,
+    "slider_pin_hardware_g": 2,
+    "friction_each_hinge_Nm": 0.005,
+    "friction_each_rod_pivot_Nm": 0.001,
+    "slider_breakaway_N": 0.5,
+    "dynamic_allowance_Nm": 0.002
+  },
+  "candidates": [
+    {
+      "servo": "TowerPro SG51R",
+      "mass_g": 5,
+      "stall_kgf_cm": 0.6,
+      "source": "https://towerpro.com.tw/product/sg51r/",
+      "ratio": 1.075387660705663,
+      "meets_target": false
+    },
+    {
+      "servo": "TowerPro SG90 Digital",
+      "mass_g": 9,
+      "stall_kgf_cm": 1.8,
+      "source": "https://towerpro.com.tw/product/sg90-7/",
+      "ratio": 3.226162982116989,
+      "meets_target": true
+    }
+  ],
+  "weighed_load": {
+    "printed_upper_bound_g": 170.98945792126054,
+    "servo_g": 9,
+    "hardware_allowance_g": 40,
+    "product_g": 15,
+    "total_upper_bound_g": 234.98945792126054,
+    "loaded_COM_y_mm": -9.916920576533368,
+    "loaded_COM_x_mm": -4.7958161201278475,
+    "moment_about_load_end_Nm": 0.19568759308384387,
+    "torsion_about_beam_axis_Nm": 0.011051763382948967,
+    "note": "Vertical mass does not establish allowable eccentric moment, torsion, accuracy, overload or dynamic response."
+  }
+}

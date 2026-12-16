@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "date": "2026-11-05",
+      "source": "user physical print feedback",
+      "part_11": {
+        "status": "failed",
+        "observation": "Broke because support could not be removed."
+      },
+      "seats": {
+        "02": {
+          "observation": "Fits best; does not fall out.",
+          "status": "candidate; removal, covered rotation and ring contact pending"
+        },
+        "01": {
+          "observation": "Too loose; bearing falls out."
+        },
+        "03": {
+          "observation": "Tight fit."
+        }
+      },
+      "identification": "User can look up export numbers and names in PrusaSlicer project.",
+      "note": "Reported 01/03 fit order is opposite nominal CAD seat diameter order; preserve observations without inferring actual printed bore diameters."
+    },
+    {
+      "date": "2026-11-05",
+      "source": "user physical fit feedback",
+      "02": {
+        "removal": "Pushed out using a small screw. Hand removal not confirmed."
+      },
+      "04": {
+        "rotation": "User reported no added resistance.",
+        "fasteners": "Countersunk screws unavailable; seated-fastener test not established."
+      },
+      "05_and_07": {
+        "observation": "Both require approximately the same force to insert bearing.",
+        "force_level": "Not quantified; no assertion of equal force to 02."
+      },
+      "14_horn": {
+        "holes": "User reports fitment fits.",
+        "hub": "A bit loose around hub.",
+        "seating": "Flat, no rocking.",
+        "overall_size": "Reported suitable."
+      },
+      "user_preference": "Minimum testing; start V2 prints for 6 November 2026. Fitment tests only at this stage.",
+      "unverified": [
+        "Free rotation with retaining nut seated",
+        "Actual cover screw-head clearance",
+        "Printed collar strength and creep",
+        "SG90 assembled breakaway torque"
+      ]
+    }
+  ]
+}

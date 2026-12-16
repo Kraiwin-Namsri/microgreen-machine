@@ -1,0 +1,27 @@
+{
+  "stl": {
+    "vertices": 27591,
+    "triangles": 55186,
+    "nonmanifold_edges": 0,
+    "closed": true,
+    "size_mm": [
+      36.20559310913086,
+      23.6124267578125,
+      44.452415466308594
+    ],
+    "volume_mm3": 4007.381051228585
+  },
+  "3mf": {
+    "vertices": 27591,
+    "triangles": 55186,
+    "nonmanifold_edges": 0,
+    "closed": true,
+    "size_mm": [
+      36.205592,
+      23.612427,
+      44.452416
+    ],
+    "volume_mm3": 4007.381203019441,
+    "unit": "millimeter"
+  }
+}

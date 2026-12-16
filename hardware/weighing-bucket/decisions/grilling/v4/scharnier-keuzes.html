@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="nl" data-theme="corporate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighing Bucket - scharnierkeuzes Q1 en Q2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, li, td, th, h1, h2, h3, figcaption) { overflow-wrap: anywhere; }
+  svg { max-width: 100%; height: auto; display: block; }
+  .door { fill: var(--color-primary); fill-opacity: .55; stroke: var(--color-primary); stroke-width: 1.2; }
+  .body { fill: var(--color-base-300); stroke: var(--color-base-content); stroke-opacity: .5; stroke-width: 1.2; }
+  .hw { fill: #9aa3ad; stroke: #4a525b; stroke-width: 1; }
+  .hw-dark { fill: #6b737c; stroke: #3a4048; stroke-width: 1; }
+  .spacer { fill: #22a06b; fill-opacity: .6; stroke: #22a06b; stroke-width: 1; }
+  .insert { fill: #c9a24a; stroke: #7a5f20; stroke-width: 1; }
+  .rot { stroke: var(--color-accent) !important; stroke-width: 2.6 !important; stroke-dasharray: 5 3; }
+  .axis { stroke: var(--color-base-content); stroke-opacity: .5; stroke-dasharray: 10 4 2 4; stroke-width: 1; }
+  .lbl { fill: var(--color-base-content); font: 12px ui-sans-serif, system-ui, sans-serif; }
+  .lbl-s { fill: var(--color-base-content); fill-opacity: .7; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .lead { stroke: var(--color-base-content); stroke-opacity: .45; stroke-width: .8; fill: none; }
+  .bed { stroke: var(--color-base-content); stroke-width: 2; }
+  .layer { stroke: var(--color-base-content); stroke-opacity: .12; stroke-width: 1; }
+  .void { fill: var(--color-base-100); }
+  .sag { fill: var(--color-error); fill-opacity: .55; }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px; }
+</style>
+<script type="application/json" data-lavish-revisions>
+[{ "id": "r1", "label": "Ronde 1", "timestamp": "2026-11-18T12:00:00Z", "summary": "Overzicht met vier scharnierpunten toegevoegd, twee nieuwe tabelrijen, Q2 als beantwoord gemarkeerd" }]
+</script>
+</head>
+<body class="bg-base-100 text-base-content">
+<main class="max-w-5xl mx-auto p-6 space-y-10">
+
+<header class="space-y-2">
+  <p class="text-sm opacity-70">Weighing Bucket · grilling ronde 1 · uitleg bij Q1 en Q2</p>
+  <h1 class="text-3xl font-bold">Waar komt het lager, en hoe printen we de deur?</h1>
+  <p class="opacity-80 max-w-3xl">Deze pagina gaat over één scharnierpunt van één deur.
+  Elke deur heeft er twee, aan elke X-eind één.
+  De tekeningen zijn doorsneden over de scharnieras, op schaal, met geschatte maten.
+  Het zijn nog geen CAD-maten.</p>
+</header>
+
+<!-- ================= Q1 ================= -->
+<section id="q1" class="space-y-5">
+  <h2 class="text-2xl font-semibold">Q1 - Welke ring draait mee?</h2>
+  <p class="max-w-3xl opacity-85">Beide opties gebruiken dezelfde stack: kop, spacer, lager, spacer, insert.
+  Het verschil zit in <b>welk onderdeel het lager vasthoudt</b> en <b>welk onderdeel de insert vasthoudt</b>.
+  Daaruit volgt wat er meedraait.</p>
+
+  <section id="overview" data-lavish-revision="r1" class="space-y-4">
+    <h3 class="text-xl font-semibold">Overzicht: waar zit dit scharnierpunt?</h3>
+    <p class="max-w-3xl opacity-85">Er zijn twee deuren, aan weerszijden van de naad Y = 0.
+    Elke deur draait om zijn eigen as langs de lange rand.
+    Dat geeft vier scharnierpunten, één op elke hoek.
+    De doorsneden verderop tonen alleen <b>P1</b>: de achterkant (servokant) van de deur aan de kant Y−.
+    De andere drie punten zijn spiegelingen van P1.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+      <figure class="card card-border bg-base-200" id="fig-end"><div class="card-body p-4">
+        <h4 class="font-semibold">Vooraanzicht (je kijkt naar de achterkant, −X)</h4>
+        <div id="svg-end"></div>
+        <figcaption class="text-sm opacity-80">De deuren zijn dicht (vol) en 95° open (gestippeld).
+        Elke as staat hier als een punt, want hij loopt de tekening in.</figcaption>
+      </div></figure>
+      <figure class="card card-border bg-base-200" id="fig-bottom"><div class="card-body p-4">
+        <h4 class="font-semibold">Onderaanzicht (je kijkt omhoog)</h4>
+        <div class="join mb-2">
+          <button type="button" class="btn btn-sm join-item btn-primary" id="btn-a" onclick="showBottom('a')">variant (a)</button>
+          <button type="button" class="btn btn-sm join-item" id="btn-b" onclick="showBottom('b')">variant (b)</button>
+        </div>
+        <div id="svg-bottom"></div>
+        <figcaption class="text-sm opacity-80" id="cap-bottom"></figcaption>
+      </div></figure>
+    </div>
+  </section>
+
+  <div class="alert alert-soft alert-warning max-w-3xl">
+    <span><b>Correctie op ronde 1:</b> ik schreef dat bij (b) de schroef in de insert loopt en losdraait.
+    Dat klopt niet.
+    De schroef, de spacers, de binnenring en de deur draaien bij (b) als één geklemd geheel.
+    Er is geen relatieve beweging in de schroefdraad.
+    Het echte verschil staat hieronder.</span>
+  </div>
+
+  <div class="flex flex-wrap gap-4 text-sm opacity-90">
+    <span><span class="swatch" style="background:var(--color-primary);opacity:.7"></span>deur (geprint)</span>
+    <span><span class="swatch" style="background:var(--color-base-300);border:1px solid currentColor"></span>body (geprint)</span>
+    <span><span class="swatch" style="background:#9aa3ad"></span>M3-schroef en lager</span>
+    <span><span class="swatch" style="background:#22a06b;opacity:.7"></span>spacer (alleen binnenring)</span>
+    <span><span class="swatch" style="background:#c9a24a"></span>M3-insert</span>
+    <span><span class="swatch" style="border:2px dashed var(--color-accent)"></span>draait mee met de deur</span>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <figure class="card card-border bg-base-200" id="fig-a">
+      <div class="card-body p-4">
+        <h3 class="card-title">(a) Lager in de deur</h3>
+        <div id="svg-a"></div>
+        <figcaption class="text-sm opacity-80">De deur zit <b>buiten</b> de body-boss.
+        De schroef staat stil.
+        Alleen de deur en de buitenring draaien.</figcaption>
+      </div>
+    </figure>
+    <figure class="card card-border bg-base-200" id="fig-b">
+      <div class="card-body p-4">
+        <h3 class="card-title">(b) Lager in de body</h3>
+        <div id="svg-b"></div>
+        <figcaption class="text-sm opacity-80">De body-boss zit <b>buiten</b> de deur.
+        De schroef, de spacers en de binnenring draaien met de deur mee.
+        Alleen de buitenring staat stil.</figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <p class="text-sm opacity-75 max-w-3xl" data-lavish-revision="r1"><b>Beide doorsneden tonen P1.</b> Links is buiten (de achterkant, waar de servo zit) en rechts is binnen (richting het midden van de deur).
+  De snede loopt over de scharnieras, in de X-richting.</p>
+  <p class="text-sm opacity-75 max-w-3xl">De kop zit in beide gevallen buiten, zodat je de schroef langs de X-as bereikt.
+  Daardoor ligt de volgorde vast: het onderdeel met de insert ligt binnen, het onderdeel met het lager ligt buiten.
+  De schroef is in deze schets een M3×12.</p>
+
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table">
+      <thead><tr><th class="w-1/4">Aspect</th><th>(a) Lager in de deur</th><th>(b) Lager in de body</th></tr></thead>
+      <tbody>
+        <tr id="row-reprint"><td><b>Mislukte lagerzitting</b></td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>Je print één deur opnieuw: klein en snel.</td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>Je print de hele body opnieuw: dat is de grootste print van het ontwerp.</td></tr>
+        <tr id="row-insert"><td><b>Waar zit de insert?</b></td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>In de vaste body-boss. Die mag groot en stevig zijn, want hij beweegt niet.</td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>In de bewegende deur. De boss moet in de draaicirkel passen en de deur wordt zwaarder.</td></tr>
+        <tr id="row-sweep"><td><b>Draaicirkel deur</b></td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>Het deuroog draagt het lager van 8 mm, dus het oog is ongeveer 13 mm diameter.</td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>Het deuroog draagt alleen een insert van 5 mm, dus het oog is ongeveer 10 mm diameter.</td></tr>
+        <tr id="row-length"><td><b>Lengte in X</b></td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>De deur grijpt om de body heen en is dus langer. Aan de achterkant zit het oog dicht bij de servo en de linkage.</td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>De deur blijft binnen de bosses van de body.</td></tr>
+        <tr id="row-rotating"><td><b>Wat draait er?</b></td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>Alleen de deur en de buitenring. De kop staat stil, dus geen draaiende kop naast een vast vlak.</td>
+          <td><span class="badge badge-neutral badge-sm mr-1">0</span>De kop draait mee, op 1 mm van de vaste boss. Dat werkt, maar die speling is kritisch.</td></tr>
+        <tr id="row-notch" data-lavish-revision="r1"><td><b>Botsing met het deurblad</b></td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>De body-lug zit binnen de lengte van de deur. Het deurblad heeft daar een uitsparing nodig, of de as moet verder naar buiten.</td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>De body-boss zit voorbij het einde van de deur. Er is geen uitsparing nodig.</td></tr>
+        <tr id="row-arm" data-lavish-revision="r1"><td><b>Aandrijfarm (achterkant)</b></td>
+          <td><span class="badge badge-success badge-sm mr-1">+</span>Het deuroog is het buitenste onderdeel. De arm naar de linkage komt direct aan het oog.</td>
+          <td><span class="badge badge-error badge-sm mr-1">-</span>De body-boss zit buiten het deuroog. De arm moet om de boss heen naar de linkage.</td></tr>
+        <tr id="row-print"><td><b>Printrichting zitting</b></td>
+          <td><span class="badge badge-neutral badge-sm mr-1">0</span>Horizontaal gat (deur plat geprint).</td>
+          <td><span class="badge badge-neutral badge-sm mr-1">0</span>Ook horizontaal (body rechtop geprint, as langs X). Dit geeft dus geen voordeel.</td></tr>
+        <tr id="row-service"><td><b>Deur wisselen</b></td>
+          <td><span class="badge badge-neutral badge-sm mr-1">0</span>Twee schroeven los. De lagers blijven in de deur.</td>
+          <td><span class="badge badge-neutral badge-sm mr-1">0</span>Twee schroeven los. De lagers blijven in de body.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card bg-base-200 border-l-4 border-primary">
+    <div class="card-body p-4">
+      <p><b>Mijn advies: (a).</b>
+      De doorslag geeft de herprint: de lagerzitting is de onzekerste passing, en een fout in die zitting kost bij (a) alleen een deur.
+      De aandrijfarm helpt (a) ook.
+      De nadelen van (a) zijn ongeveer 3 mm meer oogdiameter, een iets langere deur en een uitsparing in het deurblad bij de lug.
+      Die nadelen controleren we in Phase C met de bewegingsstudie.
+      Dit advies is minder sterk dan eerst: (b) is een redelijk alternatief.</p>
+    </div>
+  </div>
+
+  <form data-lavish-question="q1" class="flex flex-wrap items-center gap-4"
+    onsubmit="event.preventDefault(); const c = new FormData(event.currentTarget).get('q1'); const n = event.currentTarget.querySelector('textarea').value.trim(); if (c) window.lavish.queuePrompt('Q1 antwoord: ' + c + (n ? ' - toelichting: ' + n : ''), { tag: 'choice', text: 'Q1: ' + c, element: event.currentTarget, data: { question: 'q1', answer: c, note: n } });">
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q1" value="(a) lager in de deur" class="radio radio-primary"> (a) lager in de deur</label>
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q1" value="(b) lager in de body" class="radio radio-primary"> (b) lager in de body</label>
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q1" value="nog niet, ik heb een vraag" class="radio"> nog niet, ik heb een vraag</label>
+    <textarea class="textarea textarea-sm w-full" rows="2" placeholder="Toelichting (optioneel)"></textarea>
+    <button class="btn btn-primary btn-sm" type="submit">Antwoord Q1 versturen</button>
+  </form>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= Q2 ================= -->
+<section id="q2" class="space-y-5">
+  <h2 class="text-2xl font-semibold">Q2 - Good practices als plat printen onzeker is</h2>
+  <p class="max-w-3xl opacity-85">De deur ligt plat, met het productvlak op het bed.
+  Het scharnieroog groeit vanuit de plaat omhoog.
+  De scharnieras ligt dan <b>evenwijdig aan het bed</b>, en de lagerzitting is een horizontaal gat.
+  Het risico zit vooral aan de bovenkant van dat gat.</p>
+
+  <figure class="card card-border bg-base-200" id="fig-print">
+    <div class="card-body p-4">
+      <h3 class="card-title">Deur in printoriëntatie (doorsnede loodrecht op de as)</h3>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="t-print">
+        <title id="t-print">Deur plat op het bed met scharnieroog</title>
+        <g id="layers"></g>
+        <path id="knuckle" class="door" d="M 64 200 L 136 200 A 42 42 0 1 0 64 200 Z"><title>Scharnieroog, platte voet op het bed</title></path>
+        <rect id="plate" class="door" x="100" y="186" width="470" height="14"><title>Deurblad 2,4 mm</title></rect>
+        <circle class="void" cx="100" cy="166" r="24"/>
+        <circle cx="100" cy="166" r="24" fill="none" stroke="#4a525b" stroke-width="1"/>
+        <line class="axis" x1="40" y1="166" x2="160" y2="166"/>
+        <line class="bed" x1="20" y1="200" x2="620" y2="200"/>
+        <text class="lbl-s" x="560" y="218" text-anchor="end">printbed = productvlak (glad)</text>
+        <path class="lead" d="M 100 142 L 100 30 L 170 30"/><text class="lbl" x="175" y="34">bovenkant gat: overhang, hier zakt het filament door</text>
+        <path class="lead" d="M 136 196 L 200 120 L 230 120"/><text class="lbl" x="235" y="124">platte voet: oog print zonder support</text>
+        <path class="lead" d="M 120 186 L 260 80 L 290 80"/><text class="lbl" x="295" y="84">ruime overgang (fillet) van oog naar plaat</text>
+        <path class="lead" d="M 400 186 L 400 160 L 420 160"/><text class="lbl" x="425" y="164">layers liggen evenwijdig aan de plaat: plaat sterk in buiging</text>
+        <text class="lbl-s" x="100" y="226" text-anchor="middle">as ∥ bed</text>
+      </svg>
+      <figcaption class="text-sm opacity-80">Maten indicatief: oog ongeveer 13 mm, zitting 8 mm, plaat 2,4 mm.</figcaption>
+    </div>
+  </figure>
+
+  <h3 class="text-xl font-semibold">1. Kies een gatprofiel dat de overhang verdraagt</h3>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="profiles">
+    <figure class="card card-border bg-base-200" id="prof-round"><div class="card-body p-3 items-center">
+      <svg viewBox="0 0 120 120"><title>Rond gat</title>
+        <rect class="door" x="10" y="10" width="100" height="100" rx="8"/>
+        <circle class="void" cx="60" cy="62" r="34"/>
+        <path class="sag" d="M 38 36 Q 60 44 82 36 Q 72 28 60 28 Q 48 28 38 36 Z"/>
+        <line class="bed" x1="0" y1="112" x2="120" y2="112"/></svg>
+      <p class="font-semibold">Rond</p>
+      <p class="text-xs opacity-80 text-center">De bovenkant zakt door. Het lager klemt boven en heeft speling opzij. <span class="text-error">Niet gebruiken.</span></p>
+    </div></figure>
+    <figure class="card card-border bg-base-200" id="prof-tear"><div class="card-body p-3 items-center">
+      <svg viewBox="0 0 120 120"><title>Teardrop</title>
+        <rect class="door" x="10" y="10" width="100" height="100" rx="8"/>
+        <path class="void" d="M 60 14 L 84 38 A 34 34 0 1 1 36 38 Z"/>
+        <line class="bed" x1="0" y1="112" x2="120" y2="112"/></svg>
+      <p class="font-semibold">Teardrop</p>
+      <p class="text-xs opacity-80 text-center">De punt van 45° print zonder support. Het lager steunt alleen onder en opzij, dus het kan omhoog bewegen.</p>
+    </div></figure>
+    <figure class="card card-border bg-base-200 ring-2 ring-primary" id="prof-flat"><div class="card-body p-3 items-center">
+      <svg viewBox="0 0 120 120"><title>Flat-top</title>
+        <rect class="door" x="10" y="10" width="100" height="100" rx="8"/>
+        <path class="void" d="M 46 30 L 74 30 L 87 43 A 34 34 0 1 1 33 43 Z"/>
+        <line x1="46" y1="30" x2="74" y2="30" stroke="var(--color-accent)" stroke-width="2"/>
+        <line class="bed" x1="0" y1="112" x2="120" y2="112"/></svg>
+      <p class="font-semibold">Flat-top</p>
+      <p class="text-xs opacity-80 text-center">Een teardrop met een korte brug van ongeveer 4 mm erop. Bijna rond, en de brug print schoon.</p>
+    </div></figure>
+    <figure class="card card-border bg-base-200 ring-2 ring-primary" id="prof-ribs"><div class="card-body p-3 items-center">
+      <svg viewBox="0 0 120 120"><title>Crush ribs</title>
+        <rect class="door" x="10" y="10" width="100" height="100" rx="8"/>
+        <path class="void" d="M 46 26 L 74 26 L 89 41 A 36 36 0 1 1 31 41 Z"/>
+        <g class="door" id="ribs"></g>
+        <line class="bed" x1="0" y1="112" x2="120" y2="112"/></svg>
+      <p class="font-semibold">Flat-top + crush ribs</p>
+      <p class="text-xs opacity-80 text-center">Een iets ruimere zitting met 5 tot 6 smalle ribben. De ribben vervormen bij het inpersen. Dit is minder gevoelig voor print-afwijking.</p>
+    </div></figure>
+  </div>
+
+  <h3 class="text-xl font-semibold">2. Overige good practices</h3>
+  <ul class="list bg-base-200 rounded-box">
+    <li class="list-row" id="gp-coupon"><span class="badge badge-primary">A</span><div><b>De coupon kopieert het echte oog.</b> Gebruik hetzelfde profiel, dezelfde wanddikte rond de zitting, dezelfde oriëntatie en dezelfde afstand tot het bed. Een los gat in een blok zegt weinig over het oog.</div></li>
+    <li class="list-row" id="gp-retain"><span class="badge badge-primary">B</span><div><b>Borg axiaal met geometrie, niet met perspassing.</b> Een schouder aan één kant houdt de buitenring tegen. Zo mag de radiale passing licht blijven, en vervormt de lagerring niet.</div></li>
+    <li class="list-row" id="gp-lug"><span class="badge badge-primary">C</span><div><b>Maak het oog laag en breed.</b> De belasting op het oog trekt de layers uit elkaar. Een oog dat diep in de plaat doorloopt, met een fillet, is sterker dan een los oog op de plaat.</div></li>
+    <li class="list-row" id="gp-param"><span class="badge badge-primary">D</span><div><b>Houd het zittingprofiel parametrisch.</b> Gebruik één parameterset (diameter, brugbreedte, aantal ribben). Zo vervang je het profiel zonder het oog opnieuw te modelleren.</div></li>
+    <li class="list-row" id="gp-elephant"><span class="badge badge-primary">E</span><div><b>Let op de eerste layer.</b> Het productvlak ligt op het bed. Elephant's foot maakt de plaatrand breder, en dat raakt de middennaad van 0,5 mm. Geef de onderrand een kleine afschuining.</div></li>
+  </ul>
+
+  <h3 class="text-xl font-semibold">3. Terugvalladder als plat printen faalt</h3>
+  <ul class="steps steps-vertical md:steps-horizontal w-full">
+    <li class="step step-primary" id="ladder-1"><span class="text-sm"><b>Stap 1</b><br>Plat, oog integraal, flat-top of crush ribs</span></li>
+    <li class="step" id="ladder-2"><span class="text-sm"><b>Stap 2</b><br>Plat deurblad + aparte lagerdrager, rechtop geprint (zitting verticaal)</span></li>
+    <li class="step" id="ladder-3"><span class="text-sm"><b>Stap 3</b><br>Deur rechtop printen: <span class="text-error">valt af</span></span></li>
+  </ul>
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table table-sm">
+      <thead><tr><th>Stap</th><th>Wint</th><th>Kost</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Minste onderdelen, past bij "flat-printed doors"</td><td>De passing is het minst voorspelbaar</td></tr>
+        <tr><td>2</td><td>Ronde zitting van verticaal printen; de drager is klein en snel opnieuw te printen</td><td>4 extra onderdelen, extra inserts of schroeven, en een uitlijnfout tussen de drager en de deur</td></tr>
+        <tr><td>3</td><td>-</td><td>Een plaat van 160 × 2,4 mm rechtop wiebelt en print slecht. Het productvlak heeft layer lines. Dit gaat in tegen een agreed punt</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm opacity-80 max-w-3xl">Daarom de coupon met twee banken (Q3): R1-H test stap 1, en R1-V levert de maat voor stap 2.
+  Faalt R1-H, dan ga je zonder nieuwe coupon door naar stap 2.</p>
+
+  <div class="card bg-base-200 border-l-4 border-primary">
+    <div class="card-body p-4">
+      <p><b>Mijn advies:</b> begin met stap 1.
+      Zet in de H-bank zowel <b>flat-top</b> als <b>flat-top + crush ribs</b>, elk in de diameterreeks.
+      Houd stap 2 klaar als gedocumenteerde fallback.</p>
+    </div>
+  </div>
+
+  <div role="alert" class="alert alert-success alert-soft" data-lavish-revision="r1"><span><b>Q2 beantwoord:</b> stap 1 (flat-top en flat-top + crush ribs in de H-bank), met stap 2 als fallback.</span></div>
+  <form data-lavish-question="q2" class="hidden flex flex-wrap items-center gap-4"
+    onsubmit="event.preventDefault(); const c = new FormData(event.currentTarget).get('q2'); const n = event.currentTarget.querySelector('textarea').value.trim(); if (c) window.lavish.queuePrompt('Q2 antwoord: ' + c + (n ? ' - toelichting: ' + n : ''), { tag: 'choice', text: 'Q2: ' + c, element: event.currentTarget, data: { question: 'q2', answer: c, note: n } });">
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q2" value="stap 1 met flat-top en crush ribs in de H-bank, stap 2 als fallback" class="radio radio-primary"> Advies volgen (stap 1, fallback stap 2)</label>
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q2" value="direct stap 2: aparte lagerdragers" class="radio radio-primary"> Direct stap 2</label>
+    <label class="label cursor-pointer gap-2"><input type="radio" name="q2" value="nog niet, ik heb een vraag" class="radio"> Nog niet, ik heb een vraag</label>
+    <textarea class="textarea textarea-sm w-full" rows="2" placeholder="Toelichting (optioneel)"></textarea>
+    <button class="btn btn-primary btn-sm" type="submit">Antwoord Q2 versturen</button>
+  </form>
+</section>
+
+<p class="text-sm opacity-60">Q3 tot en met Q7 uit ronde 1 staan nog open in de chat.</p>
+</main>
+
+<script>
+// Section through the hinge axis. Units: mm, scale k px/mm.
+const k = 11, X0 = 40, AY = 125;
+const px = mm => X0 + mm * k;
+function ring(x1, x2, r1, r2, cls, title, id) {
+  const w = (x2 - x1) * k, h = (r2 - r1) * k;
+  return `<g id="${id}" class="${cls}"><title>${title}</title>` +
+    `<rect x="${px(x1)}" y="${AY - r2 * k}" width="${w}" height="${h}"/>` +
+    (r1 === 0 ? '' : `<rect x="${px(x1)}" y="${AY + r1 * k}" width="${w}" height="${h}"/>`) +
+    (r1 === 0 ? `<rect x="${px(x1)}" y="${AY}" width="${w}" height="${h}" />` : '') + `</g>`;
+}
+function solid(x1, x2, r, cls, title, id) {
+  return `<g id="${id}" class="${cls}"><title>${title}</title><rect x="${px(x1)}" y="${AY - r * k}" width="${(x2 - x1) * k}" height="${2 * r * k}"/></g>`;
+}
+function label(xmm, rmm, tx, ty, text, anchor = 'start') {
+  const x = px(xmm), y = AY - rmm * k;
+  return `<path class="lead" d="M ${x} ${y} L ${tx} ${ty + 4}"/><text class="lbl" x="${tx + (anchor === 'end' ? -4 : 4)}" y="${ty + 8}" text-anchor="${anchor}">${text}</text>`;
+}
+function section(v) {
+  const A = v === 'a';
+  const outer = A ? 'door' : 'body', inner = A ? 'body' : 'door';
+  const rotScrew = A ? '' : ' rot', rotInner = A ? '' : ' rot', rotOuter = A ? ' rot' : '';
+  const outerName = A ? 'deuroog met lagerzitting' : 'body-boss met lagerzitting';
+  const innerName = A ? 'body-boss met insert' : 'deuroog met insert';
+  let s = `<svg viewBox="0 0 400 250" role="img"><title>Doorsnede variant ${v}</title>`;
+  s += `<text class="lbl-s" x="6" y="244">buiten</text><text class="lbl-s" x="394" y="244" text-anchor="end">binnen (richting bak)</text>`;
+  // outer part (bearing holder): bearing zone 4..8 r4..6.5, shoulder 8..9 r3..6.5
+  s += `<g class="${outer}${rotOuter}" id="${v}-outer"><title>${outerName}</title>` +
+       `<rect x="${px(4)}" y="${AY - 6.5 * k}" width="${4 * k}" height="${2.5 * k}"/><rect x="${px(4)}" y="${AY + 4 * k}" width="${4 * k}" height="${2.5 * k}"/>` +
+       `<rect x="${px(8)}" y="${AY - 6.5 * k}" width="${1 * k}" height="${3.5 * k}"/><rect x="${px(8)}" y="${AY + 3 * k}" width="${1 * k}" height="${3.5 * k}"/></g>`;
+  // inner part (insert holder) 10..22, r 7 (door knuckle in B is smaller: r5)
+  const R = A ? 7 : 5;
+  s += `<g class="${inner}${A ? '' : ' rot'}" id="${v}-inner"><title>${innerName}</title>` +
+       `<rect x="${px(10)}" y="${AY - R * k}" width="${7 * k}" height="${(R - 2.5) * k}"/><rect x="${px(10)}" y="${AY + 2.5 * k}" width="${7 * k}" height="${(R - 2.5) * k}"/>` +
+       `<rect x="${px(17)}" y="${AY - R * k}" width="${5 * k}" height="${2 * R * k}"/></g>`;
+  s += ring(10, 16, 1.5, 2.5, 'insert' + (A ? '' : ' rot'), 'M3-insert 5 × 6', v + '-insert');
+  // bearing
+  s += ring(4, 8, 3.2, 4, 'hw' + rotOuter, 'Buitenring lager 8 mm', v + '-outer-race');
+  s += ring(4, 8, 1.5, 2.4, 'hw-dark' + rotInner, 'Binnenring lager 3 mm', v + '-inner-race');
+  s += `<g class="hw" id="${v}-balls"><title>Kogels</title><circle cx="${px(6)}" cy="${AY - 2.8 * k}" r="${0.75 * k}"/><circle cx="${px(6)}" cy="${AY + 2.8 * k}" r="${0.75 * k}"/></g>`;
+  // spacers
+  s += ring(3, 4, 1.6, 2.4, 'spacer' + rotInner, 'Spacer S1: raakt alleen de binnenring', v + '-s1');
+  s += ring(8, 10, 1.6, 2.4, 'spacer' + rotInner, 'Spacer S2: raakt alleen de binnenring', v + '-s2');
+  // screw
+  s += solid(3, 15, 1.5, 'hw' + rotScrew, 'M3 × 12 schroef', v + '-shank');
+  s += solid(0, 3, 2.75, 'hw' + rotScrew, 'Schroefkop', v + '-head');
+  s += `<line class="axis" x1="${px(-1.5)}" y1="${AY}" x2="${px(23.5)}" y2="${AY}"/>`;
+  // labels
+  s += label(1.5, 2.75, 14, 18, 'kop');
+  s += label(6, 6.5, 70, 6, outerName);
+  s += label(19, R, 250, 40, innerName);
+  s += label(3.5, -2.4, 30, 214, 'S1');
+  s += label(9, -2.4, 120, 214, 'S2 (1 mm luchtspleet)');
+  s += label(6, -4, 70, 196, 'lager 3×8×4');
+  s += `<text class="lbl-s" x="250" y="214">${A ? 'klem: kop → S1 → binnenring → S2 → insert' : 'klem: idem, maar alles draait mee'}</text>`;
+  s += `</svg>`;
+  return s;
+}
+document.getElementById('svg-a').innerHTML = section('a');
+document.getElementById('svg-b').innerHTML = section('b');
+
+// ---------- Overview: end view (Y right, Z up), seen from the front looking toward -X ----------
+(function () {
+  const s = 1.8, cx = 230, cz = 200;
+  const P = (y, z) => [cx + y * s, cz - z * s];
+  const pt = (y, z) => P(y, z).map(v => v.toFixed(1)).join(',');
+  const poly = (pts, cls, extra = '') => `<polyline class="${cls}" points="${pts.map(p => pt(p[0], p[1])).join(' ')}" ${extra}/>`;
+  let g = `<svg viewBox="0 0 460 390" role="img"><title>Vooraanzicht bak met deuren</title>`;
+  // body walls
+  g += `<g id="end-body"><title>Body (wand 2,4 mm)</title>` +
+    poly([[-80, 100], [-80, 80], [-22.5, 0]], '', 'fill="none" stroke="var(--color-base-content)" stroke-opacity=".6" stroke-width="4"') +
+    poly([[80, 100], [80, 80], [22.5, 0]], '', 'fill="none" stroke="var(--color-base-content)" stroke-opacity=".6" stroke-width="4"') + `</g>`;
+  // package (bottom unknown)
+  g += `<g id="end-pkg"><title>Verpakking: opening 60 breed, bodem onbekend</title>` +
+    poly([[-30, -50], [-24, -95], [24, -95], [30, -50]], '', 'fill="none" stroke="var(--color-base-content)" stroke-opacity=".45" stroke-dasharray="5 4" stroke-width="1.5"') + `</g>`;
+  // doors closed and open (95 deg)
+  const ax = 28, az = -6, rk = 6.5;
+  function door(sy, open) {
+    // plate corners in local coords relative to axis, closed: Y from 0.25 to 25 (toward centre), Z -2.4..0
+    const pts = [[0.25, 0], [25, 0], [25, -2.4], [0.25, -2.4]].map(([y, z]) => [sy * y, z]);
+    const A = [sy * ax, az];
+    const th = open ? sy * 95 * Math.PI / 180 : 0; // free edge swings down
+    const c = Math.cos(th), sn = Math.sin(th);
+    return pts.map(([y, z]) => {
+      const dy = y - A[0], dz = z - A[1];
+      return [A[0] + dy * c - dz * sn, A[1] + dy * sn + dz * c];
+    });
+  }
+  for (const sy of [-1, 1]) {
+    const name = sy < 0 ? 'Y−' : 'Y+';
+    const closed = door(sy, false), opened = door(sy, true);
+    g += `<g id="end-door-${sy < 0 ? 'neg' : 'pos'}"><title>Deur ${name}</title>` +
+      `<polygon class="door" points="${closed.map(p => pt(p[0], p[1])).join(' ')}"/>` +
+      `<circle class="door" cx="${P(sy * ax, az)[0]}" cy="${P(sy * ax, az)[1]}" r="${rk * s}"/></g>`;
+    g += `<polygon points="${opened.map(p => pt(p[0], p[1])).join(' ')}" fill="none" stroke="var(--color-primary)" stroke-dasharray="4 3" stroke-width="1.5"><title>Deur ${name} 95° open</title></polygon>`;
+    g += `<circle cx="${P(sy * ax, az)[0]}" cy="${P(sy * ax, az)[1]}" r="2" fill="var(--color-base-content)"/>`;
+  }
+  // highlight P1 (Y- axis)
+  const [p1x, p1y] = P(-ax, az);
+  g += `<circle cx="${p1x}" cy="${p1y}" r="${rk * s + 6}" fill="none" stroke="var(--color-accent)" stroke-width="2.5"><title>P1</title></circle>`;
+  // labels
+  const L = (x, y, tx, ty, t, anchor = 'start') => `<path class="lead" d="M ${x} ${y} L ${tx} ${ty}"/><text class="lbl" x="${tx + (anchor === 'end' ? -4 : 4)}" y="${ty + 4}" text-anchor="${anchor}">${t}</text>`;
+  g += L(p1x - 14, p1y + 4, 20, 230, 'P1 (as loopt de tekening in)', 'start');
+  g += L(P(-12, -1)[0], P(-12, -1)[1], 150, 285, 'deur Y−', 'end');
+  g += L(P(12, -1)[0], P(12, -1)[1], 310, 285, 'deur Y+');
+  g += L(P(-60, 50)[0], P(-60, 50)[1], 60, 40, 'body', 'start');
+  g += `<text class="lbl-s" x="${P(0, -97)[0]}" y="${P(0, -97)[1] + 14}" text-anchor="middle">verpakking (bodem onbekend)</text>`;
+  g += `<text class="lbl-s" x="${P(0, 3)[0]}" y="${P(0, 3)[1]}" text-anchor="middle">naad Y = 0</text>`;
+  g += `<text class="lbl-s" x="455" y="16" text-anchor="end">Y → rechts, Z ↑</text>`;
+  g += `</svg>`;
+  document.getElementById('svg-end').innerHTML = g;
+})();
+
+// ---------- Overview: bottom view (X right, Y down), per variant ----------
+function bottomView(v) {
+  const s = 1.6, cx = 200, cy = 150;
+  const R = (x1, x2, y1, y2, cls, t, extra = '') => {
+    const xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2);
+    return `<rect class="${cls}" x="${(cx + xa * s).toFixed(1)}" y="${(cy + ya * s).toFixed(1)}" width="${((xb - xa) * s).toFixed(1)}" height="${((yb - ya) * s).toFixed(1)}" ${extra}><title>${t}</title></rect>`;
+  };
+  let g = `<svg viewBox="0 0 400 300" role="img"><title>Onderaanzicht variant ${v}</title>`;
+  g += R(-82.4, 82.4, -82.4, 82.4, '', 'Bovenrand body (van onder gezien)', 'fill="none" stroke="var(--color-base-content)" stroke-opacity=".25" stroke-dasharray="3 3"');
+  g += R(-82.4, 82.4, -24.9, 24.9, 'body', 'Onderrand body rond de uitlaat', 'fill-opacity=".5"');
+  g += R(-80, 80, -25, -0.25, 'door', 'Deur Y−');
+  g += R(-80, 80, 0.25, 25, 'door', 'Deur Y+');
+  g += R(-80, 80, -22.5, 22.5, '', 'Uitlaat 160 × 45', 'fill="none" stroke="var(--color-base-content)" stroke-dasharray="6 3" stroke-width="1"');
+  for (const sy of [-1, 1]) {
+    g += `<line class="axis" x1="${cx - 100 * s}" y1="${cy + sy * 28 * s}" x2="${cx + 100 * s}" y2="${cy + sy * 28 * s}"/>`;
+    for (const sx of [-1, 1]) {
+      if (v === 'a') {
+        g += R(sx * 72, sx * 82.4, sy * 21, sy * 35, 'body', 'Body-lug met insert (vast)');
+        g += R(sx * 83, sx * 89, sy * 21.5, sy * 34.5, 'door', 'Deuroog met lager (draait)');
+        g += R(sx * 80, sx * 89, sy * 24, sy * 25, 'door', 'Verbinding deurblad naar oog');
+      } else {
+        g += R(sx * 83, sx * 91, sy * 21, sy * 35, 'body', 'Body-boss met lager (vast)');
+        g += R(sx * 72, sx * 82, sy * 23, sy * 33, 'door', 'Deuroog met insert (draait)');
+      }
+    }
+  }
+  // P1 highlight: rear (X-), Y-
+  const p1x = cx - 82 * s, p1y = cy - 28 * s;
+  g += `<circle cx="${p1x}" cy="${p1y}" r="22" fill="none" stroke="var(--color-accent)" stroke-width="2.5"><title>P1: de doorsnede</title></circle>`;
+  g += `<text class="lbl" x="${p1x - 4}" y="${p1y - 28}" text-anchor="middle">P1</text>`;
+  g += `<text class="lbl-s" x="8" y="292">← achter (servo, −X)</text><text class="lbl-s" x="392" y="292" text-anchor="end">voor (+X) →</text>`;
+  g += `<text class="lbl-s" x="${cx}" y="${cy - 8 * s}" text-anchor="middle">deur Y−</text><text class="lbl-s" x="${cx}" y="${cy + 14 * s}" text-anchor="middle">deur Y+</text>`;
+  g += `<text class="lbl-s" x="392" y="${cy - 28 * s - 4}" text-anchor="end">as Y−</text><text class="lbl-s" x="392" y="${cy + 28 * s + 12}" text-anchor="end">as Y+</text>`;
+  if (v === 'a') g += `<text class="lbl-s" x="${cx - 66 * s}" y="${cy - 17 * s}" fill="var(--color-error)">← lug overlapt deurblad</text>`;
+  g += `</svg>`;
+  return g;
+}
+function showBottom(v) {
+  document.getElementById('svg-bottom').innerHTML = bottomView(v);
+  document.getElementById('btn-a').classList.toggle('btn-primary', v === 'a');
+  document.getElementById('btn-b').classList.toggle('btn-primary', v === 'b');
+  document.getElementById('cap-bottom').textContent = v === 'a'
+    ? 'Variant (a): de deuroog zit buiten de body-lug. De lug ligt binnen de deurlengte, dus het deurblad heeft daar een uitsparing nodig.'
+    : 'Variant (b): de body-boss zit buiten het deuroog, voorbij het einde van de deur. Het deurblad blijft heel.';
+}
+showBottom('a');
+
+// layer lines in print figure
+let L = '';
+for (let y = 196; y > 100; y -= 6) L += `<line class="layer" x1="40" y1="${y}" x2="600" y2="${y}"/>`;
+document.getElementById('layers').innerHTML = L;
+
+// crush ribs
+let rb = '';
+for (let i = 0; i < 6; i++) {
+  const a = (i * 60 + 30) * Math.PI / 180, cx = 60, cy = 62, r = 36;
+  const x = cx + Math.cos(a) * (r - 2.5), y = cy + Math.sin(a) * (r - 2.5);
+  rb += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>`;
+}
+document.getElementById('ribs').innerHTML = rb;
+</script>
+</body>
+</html>

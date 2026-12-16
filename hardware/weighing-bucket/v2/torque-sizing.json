@@ -1,0 +1,802 @@
+{
+  "method": "Native component centres transformed at 93 joint poses. Numerical derivative of gravitational potential, plus stated product, friction and dynamic allowances.",
+  "peak": {
+    "angle_deg": 1.6,
+    "native_mass_gravity_Nm": 0.0270285458255195,
+    "product_gravity_Nm": 0.008399899384475941,
+    "friction_allowance_Nm": 0.0241894755263087,
+    "dynamic_allowance_Nm": 0.002,
+    "total_Nm": 0.06161792073630414
+  },
+  "three_times_target_Nm": 0.18485376220891242,
+  "SG90_published_stall_Nm": 0.1765197,
+  "SG90_ratio": 2.864746130519751,
+  "SG90_passes_three_times": false,
+  "bearing_mass_assumption_g_each": 1.5,
+  "moving_extra_hardware_mass_by_component_g": {
+    "V2 Left rear bearing cover - PLA": 1.0,
+    "V2 Left front bearing cover - PLA": 1.0,
+    "V2 Right rear bearing cover - PLA": 1.0,
+    "V2 Right front bearing cover - PLA": 1.0,
+    "V2 Left crank link bearing cover - PLA": 1.0,
+    "V2 Left slider link bearing cover - PLA": 1.0,
+    "V2 Right crank link bearing cover - PLA": 1.0,
+    "V2 Right slider link bearing cover - PLA": 1.0,
+    "18 Removable crank Left - PLA": 7.0,
+    "18 Removable crank Right - PLA": 7.0,
+    "V2 Collar Left outer in - PROVISIONAL PLA": 3.0,
+    "V2 Collar Right outer in - PROVISIONAL PLA": 3.0,
+    "V2 Collar Centre in - PROVISIONAL PLA": 4.0,
+    "11 Servo horn coupling - PROVISIONAL PLA": 2.0
+  },
+  "friction_each_hinge_Nm": 0.005,
+  "friction_each_link_pivot_Nm": 0.001,
+  "slider_breakaway_N": 0.5,
+  "dynamic_allowance_Nm": 0.002,
+  "product_g": 15,
+  "actuator_travel_deg": 65,
+  "slider_travel_mm": 28.345876008574038,
+  "weighed_load": {
+    "solid_printed_upper_bound_g": 249.76224810056664,
+    "hardware_allowance_g": 90,
+    "servo_g": 9,
+    "product_g": 15,
+    "total_g": 363.76224810056664,
+    "COM_x_mm": -3.9264007024130225,
+    "COM_y_mm": -8.344886148134918,
+    "moment_about_load_end_Nm": 0.29731529975769405,
+    "torsion_Nm": 0.014006606232947284,
+    "note": "Actual cell moment and torsion ratings remain unknown. Hardware/product centroid at bucket origin is an estimate. Bearing mass and breakaway friction require measurement."
+  },
+  "sources": {
+    "servo": "https://towerpro.com.tw/product/sg90-7/",
+    "checked_date": "2026-11-05"
+  },
+  "rows": [
+    {
+      "angle_deg": 0.0,
+      "native_mass_gravity_Nm": 0.02721527938833912,
+      "product_gravity_Nm": 0.008384685749999999,
+      "friction_allowance_Nm": 0.024,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06159996513833912
+    },
+    {
+      "angle_deg": 0.1,
+      "native_mass_gravity_Nm": 0.02720418875725006,
+      "product_gravity_Nm": 0.008385828297544858,
+      "friction_allowance_Nm": 0.02401206847926008,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061602085534055
+    },
+    {
+      "angle_deg": 0.2,
+      "native_mass_gravity_Nm": 0.027193056722349063,
+      "product_gravity_Nm": 0.008386945300402415,
+      "friction_allowance_Nm": 0.02402410654832566,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06160410857107714
+    },
+    {
+      "angle_deg": 0.3,
+      "native_mass_gravity_Nm": 0.027181841910849158,
+      "product_gravity_Nm": 0.008388036755170082,
+      "friction_allowance_Nm": 0.024036114258829074,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061605992924848314
+    },
+    {
+      "angle_deg": 0.4,
+      "native_mass_gravity_Nm": 0.027170544385844764,
+      "product_gravity_Nm": 0.008389102658523103,
+      "friction_allowance_Nm": 0.024048091662495094,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061607738706862966
+    },
+    {
+      "angle_deg": 0.5,
+      "native_mass_gravity_Nm": 0.027159164211305153,
+      "product_gravity_Nm": 0.00839014300721455,
+      "friction_allowance_Nm": 0.024060038811140702,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06160934602966041
+    },
+    {
+      "angle_deg": 0.6,
+      "native_mass_gravity_Nm": 0.02714770145082568,
+      "product_gravity_Nm": 0.008391157798075337,
+      "friction_allowance_Nm": 0.02407195575667493,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161081500557595
+    },
+    {
+      "angle_deg": 0.7,
+      "native_mass_gravity_Nm": 0.02713615616826015,
+      "product_gravity_Nm": 0.00839214702801424,
+      "friction_allowance_Nm": 0.024083842551098664,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161214574737306
+    },
+    {
+      "angle_deg": 0.8,
+      "native_mass_gravity_Nm": 0.027124528428035255,
+      "product_gravity_Nm": 0.008393110694017889,
+      "friction_allowance_Nm": 0.024095699246504447,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161333836855759
+    },
+    {
+      "angle_deg": 0.9,
+      "native_mass_gravity_Nm": 0.027112818294681595,
+      "product_gravity_Nm": 0.008394048793150794,
+      "friction_allowance_Nm": 0.024107525895076292,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161439298290869
+    },
+    {
+      "angle_deg": 1.0,
+      "native_mass_gravity_Nm": 0.02710102583294738,
+      "product_gravity_Nm": 0.008394961322555338,
+      "friction_allowance_Nm": 0.02411932254908951,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061615309704592225
+    },
+    {
+      "angle_deg": 1.1,
+      "native_mass_gravity_Nm": 0.02708915110780641,
+      "product_gravity_Nm": 0.008395848279451803,
+      "friction_allowance_Nm": 0.024131089260910493,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161608864816871
+    },
+    {
+      "angle_deg": 1.2,
+      "native_mass_gravity_Nm": 0.02707719418459753,
+      "product_gravity_Nm": 0.008396709661138362,
+      "friction_allowance_Nm": 0.02414282608299655,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161672992873245
+    },
+    {
+      "angle_deg": 1.3,
+      "native_mass_gravity_Nm": 0.02706515512893315,
+      "product_gravity_Nm": 0.008397545464991097,
+      "friction_allowance_Nm": 0.024154533067895702,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061617233661819946
+    },
+    {
+      "angle_deg": 1.4,
+      "native_mass_gravity_Nm": 0.027053034006441656,
+      "product_gravity_Nm": 0.008398355688464004,
+      "friction_allowance_Nm": 0.024166210268246495,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161759996315216
+    },
+    {
+      "angle_deg": 1.5,
+      "native_mass_gravity_Nm": 0.027040830883174216,
+      "product_gravity_Nm": 0.008399140329089004,
+      "friction_allowance_Nm": 0.024177857736777816,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161782894904104
+    },
+    {
+      "angle_deg": 1.6,
+      "native_mass_gravity_Nm": 0.0270285458255195,
+      "product_gravity_Nm": 0.008399899384475941,
+      "friction_allowance_Nm": 0.0241894755263087,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161792073630414
+    },
+    {
+      "angle_deg": 1.7,
+      "native_mass_gravity_Nm": 0.027016178899917698,
+      "product_gravity_Nm": 0.008400632852312606,
+      "friction_allowance_Nm": 0.02420106368974813,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061617875441978436
+    },
+    {
+      "angle_deg": 1.8,
+      "native_mass_gravity_Nm": 0.02700373017313229,
+      "product_gravity_Nm": 0.008401340730364725,
+      "friction_allowance_Nm": 0.024212622280094867,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061617693183591886
+    },
+    {
+      "angle_deg": 1.9,
+      "native_mass_gravity_Nm": 0.026991199712275815,
+      "product_gravity_Nm": 0.008402023016475984,
+      "friction_allowance_Nm": 0.024224151350437234,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161737407918903
+    },
+    {
+      "angle_deg": 2.0,
+      "native_mass_gravity_Nm": 0.026978587584601144,
+      "product_gravity_Nm": 0.008402679708568013,
+      "friction_allowance_Nm": 0.024235650953952956,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061616918247122114
+    },
+    {
+      "angle_deg": 2.1,
+      "native_mass_gravity_Nm": 0.026965893857576972,
+      "product_gravity_Nm": 0.00840331080464042,
+      "friction_allowance_Nm": 0.024247121143908944,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161632580612634
+    },
+    {
+      "angle_deg": 2.2,
+      "native_mass_gravity_Nm": 0.02695311859891536,
+      "product_gravity_Nm": 0.008403916302770773,
+      "friction_allowance_Nm": 0.024258561973661122,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061615596875347255
+    },
+    {
+      "angle_deg": 2.3,
+      "native_mass_gravity_Nm": 0.026940261876732485,
+      "product_gravity_Nm": 0.008404496201114624,
+      "friction_allowance_Nm": 0.024269973496654218,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161473157450133
+    },
+    {
+      "angle_deg": 2.4,
+      "native_mass_gravity_Nm": 0.02692732375939144,
+      "product_gravity_Nm": 0.0084050504979055,
+      "friction_allowance_Nm": 0.02428135576642159,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161373002371853
+    },
+    {
+      "angle_deg": 2.5,
+      "native_mass_gravity_Nm": 0.026914304315303283,
+      "product_gravity_Nm": 0.008405579191454918,
+      "friction_allowance_Nm": 0.024292708836585037,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161259234334324
+    },
+    {
+      "angle_deg": 2.6,
+      "native_mass_gravity_Nm": 0.026901203613190816,
+      "product_gravity_Nm": 0.008406082280152383,
+      "friction_allowance_Nm": 0.02430403276085459,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06161131865419779
+    },
+    {
+      "angle_deg": 2.7,
+      "native_mass_gravity_Nm": 0.026888021722124122,
+      "product_gravity_Nm": 0.008406559762465403,
+      "friction_allowance_Nm": 0.024315327593028346,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061609909077617875
+    },
+    {
+      "angle_deg": 2.8,
+      "native_mass_gravity_Nm": 0.026874758711348257,
+      "product_gravity_Nm": 0.00840701163693948,
+      "friction_allowance_Nm": 0.02432659338699225,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06160836373527999
+    },
+    {
+      "angle_deg": 2.9,
+      "native_mass_gravity_Nm": 0.026861414650342752,
+      "product_gravity_Nm": 0.008407437902198127,
+      "friction_allowance_Nm": 0.024337830196719937,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061606682749260816
+    },
+    {
+      "angle_deg": 3.0,
+      "native_mass_gravity_Nm": 0.026847868507933623,
+      "product_gravity_Nm": 0.00840783855694287,
+      "friction_allowance_Nm": 0.02434903807627251,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061604745141149
+    },
+    {
+      "angle_deg": 4,
+      "native_mass_gravity_Nm": 0.026707977560180063,
+      "product_gravity_Nm": 0.008410436296244722,
+      "friction_allowance_Nm": 0.024459537667781413,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.0615779515242062
+    },
+    {
+      "angle_deg": 5,
+      "native_mass_gravity_Nm": 0.026561281421175087,
+      "product_gravity_Nm": 0.00841047213517701,
+      "friction_allowance_Nm": 0.024567204351261133,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06153895790761323
+    },
+    {
+      "angle_deg": 6,
+      "native_mass_gravity_Nm": 0.026406639970979917,
+      "product_gravity_Nm": 0.008407946062822852,
+      "friction_allowance_Nm": 0.024672093601653584,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06148667963545636
+    },
+    {
+      "angle_deg": 7,
+      "native_mass_gravity_Nm": 0.026244129407814842,
+      "product_gravity_Nm": 0.008402858848648357,
+      "friction_allowance_Nm": 0.024774261727422177,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06142124998388538
+    },
+    {
+      "angle_deg": 8,
+      "native_mass_gravity_Nm": 0.026073828322466297,
+      "product_gravity_Nm": 0.008395212042268242,
+      "friction_allowance_Nm": 0.024873765852296212,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061342806217030754
+    },
+    {
+      "angle_deg": 9,
+      "native_mass_gravity_Nm": 0.025895817674237653,
+      "product_gravity_Nm": 0.008385007972973804,
+      "friction_allowance_Nm": 0.02497066389753441,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.061251489544745866
+    },
+    {
+      "angle_deg": 10,
+      "native_mass_gravity_Nm": 0.025710180766484236,
+      "product_gravity_Nm": 0.008372249749023404,
+      "friction_allowance_Nm": 0.025065014564844647,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06114744508035229
+    },
+    {
+      "angle_deg": 11,
+      "native_mass_gravity_Nm": 0.025517003221769974,
+      "product_gravity_Nm": 0.008356941256695647,
+      "friction_allowance_Nm": 0.02515687732009872,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06103082179856434
+    },
+    {
+      "angle_deg": 12,
+      "native_mass_gravity_Nm": 0.025316372956706745,
+      "product_gravity_Nm": 0.008339087159105594,
+      "friction_allowance_Nm": 0.025246312377982784,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06090177249379512
+    },
+    {
+      "angle_deg": 13,
+      "native_mass_gravity_Nm": 0.02510838015652106,
+      "product_gravity_Nm": 0.008318692894784324,
+      "friction_allowance_Nm": 0.025333380687726635,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06076045373903202
+    },
+    {
+      "angle_deg": 14,
+      "native_mass_gravity_Nm": 0.02489311724941723,
+      "product_gravity_Nm": 0.008295764676022315,
+      "friction_allowance_Nm": 0.025418143920057312,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06060702584549686
+    },
+    {
+      "angle_deg": 15,
+      "native_mass_gravity_Nm": 0.024670678880764574,
+      "product_gravity_Nm": 0.008270309486977113,
+      "friction_allowance_Nm": 0.0255006644555259,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06044165282326759
+    },
+    {
+      "angle_deg": 16,
+      "native_mass_gravity_Nm": 0.02444116188720058,
+      "product_gravity_Nm": 0.008242335081545892,
+      "friction_allowance_Nm": 0.02558100537435966,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06026450234310613
+    },
+    {
+      "angle_deg": 17,
+      "native_mass_gravity_Nm": 0.024204665270689096,
+      "product_gravity_Nm": 0.008211849981003537,
+      "friction_allowance_Nm": 0.02565923044799572,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.06007574569968835
+    },
+    {
+      "angle_deg": 18,
+      "native_mass_gravity_Nm": 0.02396129017258214,
+      "product_gravity_Nm": 0.008178863471406993,
+      "friction_allowance_Nm": 0.02573540413245714,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05987555777644627
+    },
+    {
+      "angle_deg": 19,
+      "native_mass_gravity_Nm": 0.02371113984778217,
+      "product_gravity_Nm": 0.008143385600766629,
+      "friction_allowance_Nm": 0.025809591563737244,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05966411701228604
+    },
+    {
+      "angle_deg": 20,
+      "native_mass_gravity_Nm": 0.023454319639031607,
+      "product_gravity_Nm": 0.008105427175985525,
+      "friction_allowance_Nm": 0.025881858555364068,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.0594416053703812
+    },
+    {
+      "angle_deg": 21,
+      "native_mass_gravity_Nm": 0.02319093695140928,
+      "product_gravity_Nm": 0.008064999759567577,
+      "friction_allowance_Nm": 0.025952271598323348,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05920820830930021
+    },
+    {
+      "angle_deg": 22,
+      "native_mass_gravity_Nm": 0.022921101227131924,
+      "product_gravity_Nm": 0.00802211566609546,
+      "friction_allowance_Nm": 0.026020897863526096,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05896411475675348
+    },
+    {
+      "angle_deg": 23,
+      "native_mass_gravity_Nm": 0.02264492392067663,
+      "product_gravity_Nm": 0.007976787958479468,
+      "friction_allowance_Nm": 0.026087805207015036,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.058709517086171135
+    },
+    {
+      "angle_deg": 24,
+      "native_mass_gravity_Nm": 0.022362518474341564,
+      "product_gravity_Nm": 0.007929030443978444,
+      "friction_allowance_Nm": 0.026153062178113928,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05844461109643394
+    },
+    {
+      "angle_deg": 25,
+      "native_mass_gravity_Nm": 0.022074000294321383,
+      "product_gravity_Nm": 0.007878857669993944,
+      "friction_allowance_Nm": 0.026216738030734398,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05816959599504973
+    },
+    {
+      "angle_deg": 26,
+      "native_mass_gravity_Nm": 0.021779486727357467,
+      "product_gravity_Nm": 0.007826284919638955,
+      "friction_allowance_Nm": 0.026278902738066996,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05788467438506342
+    },
+    {
+      "angle_deg": 27,
+      "native_mass_gravity_Nm": 0.021479097038072048,
+      "product_gravity_Nm": 0.007771328207082519,
+      "friction_allowance_Nm": 0.02633962701089662,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05759005225605119
+    },
+    {
+      "angle_deg": 28,
+      "native_mass_gravity_Nm": 0.021172952387066568,
+      "product_gravity_Nm": 0.007714004272671659,
+      "friction_allowance_Nm": 0.02639898231979778,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05728593897953601
+    },
+    {
+      "angle_deg": 29,
+      "native_mass_gravity_Nm": 0.02086117580990382,
+      "product_gravity_Nm": 0.007654330577832103,
+      "friction_allowance_Nm": 0.026457040921482006,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05697254730921793
+    },
+    {
+      "angle_deg": 30,
+      "native_mass_gravity_Nm": 0.020543892197043556,
+      "product_gravity_Nm": 0.007592325299749379,
+      "friction_allowance_Nm": 0.02651387588958897,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05665009338638191
+    },
+    {
+      "angle_deg": 31,
+      "native_mass_gravity_Nm": 0.02022122827486894,
+      "product_gravity_Nm": 0.007528007325831841,
+      "friction_allowance_Nm": 0.02656956115023401,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05631879675093479
+    },
+    {
+      "angle_deg": 32,
+      "native_mass_gravity_Nm": 0.01989331258794025,
+      "product_gravity_Nm": 0.007461396247957412,
+      "friction_allowance_Nm": 0.026624171522648923,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05597888035854659
+    },
+    {
+      "angle_deg": 33,
+      "native_mass_gravity_Nm": 0.019560275482555567,
+      "product_gravity_Nm": 0.007392512356505686,
+      "friction_allowance_Nm": 0.026677782765279545,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.055630570604340804
+    },
+    {
+      "angle_deg": 34,
+      "native_mass_gravity_Nm": 0.01922224909180792,
+      "product_gravity_Nm": 0.007321376634177293,
+      "friction_allowance_Nm": 0.02673047162773365,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05527409735371886
+    },
+    {
+      "angle_deg": 35,
+      "native_mass_gravity_Nm": 0.018879367322257257,
+      "product_gravity_Nm": 0.007248010749602362,
+      "friction_allowance_Nm": 0.026782315909006375,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.054909693980865995
+    },
+    {
+      "angle_deg": 36,
+      "native_mass_gravity_Nm": 0.018531765842402625,
+      "product_gravity_Nm": 0.007172437050740045,
+      "friction_allowance_Nm": 0.026833394522448095,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05453759741559076
+    },
+    {
+      "angle_deg": 37,
+      "native_mass_gravity_Nm": 0.018179582073116207,
+      "product_gravity_Nm": 0.007094678558071114,
+      "friction_allowance_Nm": 0.02688378756798159,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05415804819916892
+    },
+    {
+      "angle_deg": 38,
+      "native_mass_gravity_Nm": 0.017822955180229028,
+      "product_gravity_Nm": 0.007014758957585701,
+      "friction_allowance_Nm": 0.02693357641212312,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05377129054993785
+    },
+    {
+      "angle_deg": 39,
+      "native_mass_gravity_Nm": 0.01746202606951308,
+      "product_gravity_Nm": 0.006932702593568312,
+      "friction_allowance_Nm": 0.026982843776414626,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05337757243949602
+    },
+    {
+      "angle_deg": 40,
+      "native_mass_gravity_Nm": 0.017096937384244504,
+      "product_gravity_Nm": 0.006848534461182322,
+      "friction_allowance_Nm": 0.027031673834934232,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05297714568036106
+    },
+    {
+      "angle_deg": 41,
+      "native_mass_gravity_Nm": 0.016727833505619627,
+      "product_gravity_Nm": 0.006762280198856217,
+      "friction_allowance_Nm": 0.02708015232161886,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05257026602609471
+    },
+    {
+      "angle_deg": 42,
+      "native_mass_gravity_Nm": 0.016354860556322154,
+      "product_gravity_Nm": 0.006673966080473858,
+      "friction_allowance_Nm": 0.027128366648208096,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05215719328500411
+    },
+    {
+      "angle_deg": 43,
+      "native_mass_gravity_Nm": 0.015978166407522615,
+      "product_gravity_Nm": 0.006583619007371226,
+      "friction_allowance_Nm": 0.02717640603370317,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05173819144859701
+    },
+    {
+      "angle_deg": 44,
+      "native_mass_gravity_Nm": 0.015597900689643951,
+      "product_gravity_Nm": 0.006491266500142,
+      "friction_allowance_Nm": 0.027224361646330034,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.051313528836115986
+    },
+    {
+      "angle_deg": 45,
+      "native_mass_gravity_Nm": 0.015214214807292653,
+      "product_gravity_Nm": 0.006396936690254519,
+      "friction_allowance_Nm": 0.027272326759103203,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05088347825665038
+    },
+    {
+      "angle_deg": 46,
+      "native_mass_gravity_Nm": 0.014827261958738208,
+      "product_gravity_Nm": 0.006300658311482668,
+      "friction_allowance_Nm": 0.027320396920208323,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.0504483171904292
+    },
+    {
+      "angle_deg": 47,
+      "native_mass_gravity_Nm": 0.01443719716042663,
+      "product_gravity_Nm": 0.006202460691153295,
+      "friction_allowance_Nm": 0.027368670139558515,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.05000832799113844
+    },
+    {
+      "angle_deg": 48,
+      "native_mass_gravity_Nm": 0.014044177277025505,
+      "product_gravity_Nm": 0.006102373741212809,
+      "friction_allowance_Nm": 0.02741724709303506,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04956379811127337
+    },
+    {
+      "angle_deg": 49,
+      "native_mass_gravity_Nm": 0.013648361057562869,
+      "product_gravity_Nm": 0.006000427949115729,
+      "friction_allowance_Nm": 0.027466231346098803,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.0491150203527774
+    },
+    {
+      "angle_deg": 50,
+      "native_mass_gravity_Nm": 0.013249909178308927,
+      "product_gravity_Nm": 0.005896654368537897,
+      "friction_allowance_Nm": 0.027515729598658695,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04866229314550552
+    },
+    {
+      "angle_deg": 51,
+      "native_mass_gravity_Nm": 0.012848984293100829,
+      "product_gravity_Nm": 0.005791084609917233,
+      "friction_allowance_Nm": 0.027565851953311224,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.048205920856329285
+    },
+    {
+      "angle_deg": 52,
+      "native_mass_gravity_Nm": 0.012445751091907237,
+      "product_gravity_Nm": 0.005683750830824894,
+      "friction_allowance_Nm": 0.0276167122093234,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04774621413205553
+    },
+    {
+      "angle_deg": 53,
+      "native_mass_gravity_Nm": 0.012040376368537054,
+      "product_gravity_Nm": 0.005574685726169756,
+      "friction_allowance_Nm": 0.02766842818502764,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.047283490279734455
+    },
+    {
+      "angle_deg": 54,
+      "native_mass_gravity_Nm": 0.01163302909848224,
+      "product_gravity_Nm": 0.005463922518239231,
+      "friction_allowance_Nm": 0.02772112207163492,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.046818073688356394
+    },
+    {
+      "angle_deg": 55,
+      "native_mass_gravity_Nm": 0.011223880528026087,
+      "product_gravity_Nm": 0.005351494946579445,
+      "friction_allowance_Nm": 0.027774920821859776,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04635029629646531
+    },
+    {
+      "angle_deg": 56,
+      "native_mass_gravity_Nm": 0.010813104275929603,
+      "product_gravity_Nm": 0.005237437257717837,
+      "friction_allowance_Nm": 0.027829956577195475,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04588049811084292
+    },
+    {
+      "angle_deg": 57,
+      "native_mass_gravity_Nm": 0.010400876449112972,
+      "product_gravity_Nm": 0.005121784194731332,
+      "friction_allowance_Nm": 0.027886367138189344,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04540902778203365
+    },
+    {
+      "angle_deg": 58,
+      "native_mass_gravity_Nm": 0.009987375773969687,
+      "product_gravity_Nm": 0.005004570986663275,
+      "friction_allowance_Nm": 0.0279442964826581,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04493624324329107
+    },
+    {
+      "angle_deg": 59,
+      "native_mass_gravity_Nm": 0.009572783745236235,
+      "product_gravity_Nm": 0.004885833337792312,
+      "friction_allowance_Nm": 0.028003895337465275,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04446251242049382
+    },
+    {
+      "angle_deg": 60,
+      "native_mass_gravity_Nm": 0.009157284794497178,
+      "product_gravity_Nm": 0.00476560741675653,
+      "friction_allowance_Nm": 0.028065321810272898,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04398821402152661
+    },
+    {
+      "angle_deg": 61,
+      "native_mass_gravity_Nm": 0.008741066480773663,
+      "product_gravity_Nm": 0.004643929845536126,
+      "friction_allowance_Nm": 0.028128742088597686,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04351373841490748
+    },
+    {
+      "angle_deg": 62,
+      "native_mass_gravity_Nm": 0.008324319706026775,
+      "product_gravity_Nm": 0.004520837688298013,
+      "friction_allowance_Nm": 0.028194331214571197,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04303948860889599
+    },
+    {
+      "angle_deg": 63,
+      "native_mass_gravity_Nm": 0.007907238958719504,
+      "product_gravity_Nm": 0.0043963684401057065,
+      "friction_allowance_Nm": 0.028262273945052152,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.042565881343877364
+    },
+    {
+      "angle_deg": 64,
+      "native_mass_gravity_Nm": 0.007490022589154557,
+      "product_gravity_Nm": 0.004270560015497967,
+      "friction_allowance_Nm": 0.028332765708201618,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04209334831285415
+    },
+    {
+      "angle_deg": 65,
+      "native_mass_gravity_Nm": 0.0070727884970313015,
+      "product_gravity_Nm": 0.004143450736939662,
+      "friction_allowance_Nm": 0.028406013669349896,
+      "dynamic_allowance_Nm": 0.002,
+      "total_Nm": 0.04162225290332086
+    }
+  ],
+  "physical_validation": false
+}

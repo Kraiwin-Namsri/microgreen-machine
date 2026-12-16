@@ -1,0 +1,945 @@
+{
+  "capacity_checks": [
+    {
+      "ml": 300,
+      "height_mm": 33.94400462219378,
+      "fill_height_mm": 38.36669100706593,
+      "issues": [],
+      "bodies": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Left with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Right with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "ml": 410,
+      "height_mm": 45.48403998642205,
+      "fill_height_mm": 38.36669100706593,
+      "issues": [],
+      "bodies": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Left with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Right with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "ml": 600,
+      "height_mm": 64.4569195409909,
+      "fill_height_mm": 38.36669100706593,
+      "issues": [],
+      "bodies": [
+        [
+          "01 Bucket and weighed frame - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Left with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "02 Door Right with external crank - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Left - PLA",
+          1,
+          true
+        ],
+        [
+          "03 Synchronising rod Right - PLA",
+          1,
+          true
+        ],
+        [
+          "04 Guided synchronising slider - PLA",
+          1,
+          true
+        ],
+        [
+          "05 Load end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "06 1kg load cell - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "07 Fixed end adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "08 Fixed support base - PLA",
+          1,
+          true
+        ],
+        [
+          "09 Servo mounting adapter - PROVISIONAL PLA",
+          1,
+          true
+        ],
+        [
+          "10 SG90 comparison - PROVISIONAL envelope",
+          1,
+          true
+        ],
+        [
+          "11 Servo horn coupling - PROVISIONAL PLA",
+          1,
+          true
+        ]
+      ]
+    }
+  ],
+  "usable_volume_ml": 410.00000000000045,
+  "usable_volume_intrusions": [],
+  "total_volume_ml": 492.00000000000057,
+  "total_volume_intrusions": [],
+  "parts": [
+    {
+      "name": "01 Bucket and weighed frame - PLA",
+      "volume_cm3": 68.42893782259016,
+      "solid_PLA_mass_g": 84.85188290001179,
+      "com_cm": [
+        -0.16909045025989225,
+        0.4559186381787931,
+        2.516219459093772
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "02 Door Left with external crank - PLA",
+      "volume_cm3": 22.70505413937054,
+      "solid_PLA_mass_g": 28.154267132819466,
+      "com_cm": [
+        -3.561163253939215,
+        -0.903369683291185,
+        -0.1499999999999997
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "02 Door Right with external crank - PLA",
+      "volume_cm3": 21.541432833712125,
+      "solid_PLA_mass_g": 26.711376713803034,
+      "com_cm": [
+        3.441397729183495,
+        -0.5074109662953518,
+        -0.15000000000000005
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "03 Synchronising rod Left - PLA",
+      "volume_cm3": 1.6026784185201044,
+      "solid_PLA_mass_g": 1.9873212389649295,
+      "com_cm": [
+        -1.850000000000672,
+        -6.949999999999999,
+        2.5220778431774775
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "03 Synchronising rod Right - PLA",
+      "volume_cm3": 1.6026784185201048,
+      "solid_PLA_mass_g": 1.98732123896493,
+      "com_cm": [
+        1.8499999999993288,
+        -7.950000000000001,
+        2.5220778431774766
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "04 Guided synchronising slider - PLA",
+      "volume_cm3": 0.7369827636439734,
+      "solid_PLA_mass_g": 0.913858626918527,
+      "com_cm": [
+        -9.12980190672575e-13,
+        -7.2564079554662095,
+        5.6529542951512015
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "05 Load end adapter - PROVISIONAL PLA",
+      "volume_cm3": 6.205240672565962,
+      "solid_PLA_mass_g": 7.694498433981793,
+      "com_cm": [
+        -1.2601481908044044e-12,
+        7.745469814305706,
+        2.6350000000000002
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "06 1kg load cell - PROVISIONAL envelope",
+      "volume_cm3": 12.9032,
+      "solid_PLA_mass_g": 15.999967999999999,
+      "com_cm": [
+        0.0,
+        10.500000000000002,
+        1.635
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "07 Fixed end adapter - PROVISIONAL PLA",
+      "volume_cm3": 5.360263750757218,
+      "solid_PLA_mass_g": 6.64672705093895,
+      "com_cm": [
+        -1.5986424906901803e-12,
+        13.5,
+        0.6000000000000001
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "08 Fixed support base - PLA",
+      "volume_cm3": 18.32757040258938,
+      "solid_PLA_mass_g": 22.72618729921083,
+      "com_cm": [
+        -6.947416130521068e-13,
+        13.751733847367273,
+        -0.15
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "09 Servo mounting adapter - PROVISIONAL PLA",
+      "volume_cm3": 5.553438949886758,
+      "solid_PLA_mass_g": 6.886264297859579,
+      "com_cm": [
+        -6.073708104987608,
+        -8.680959287325573,
+        0.0900642611601885
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "10 SG90 comparison - PROVISIONAL envelope",
+      "volume_cm3": 8.137400000000003,
+      "solid_PLA_mass_g": 10.090376000000004,
+      "com_cm": [
+        -5.15,
+        -11.050000000000002,
+        -0.15000000000000002
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "11 Servo horn coupling - PROVISIONAL PLA",
+      "volume_cm3": 0.8984640830001855,
+      "solid_PLA_mass_g": 1.11409546292023,
+      "com_cm": [
+        -5.699999999890972,
+        -9.0,
+        -0.15000000000000013
+      ],
+      "bounds_cm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "headroom",
+      "expression": "0.20",
+      "unit": "",
+      "comment": "Extra volume above usable fill line, divided by usable volume.",
+      "value_internal": 0.2
+    },
+    {
+      "name": "opening",
+      "expression": "100 mm",
+      "unit": "mm",
+      "comment": "Square internal bottom opening. Keep fixed when changing capacity.",
+      "value_internal": 10.0
+    },
+    {
+      "name": "wall",
+      "expression": "2.4 mm",
+      "unit": "mm",
+      "comment": "Horizontal wall thickness.",
+      "value_internal": 0.24
+    },
+    {
+      "name": "taper",
+      "expression": "5 deg",
+      "unit": "deg",
+      "comment": "Outward wall angle from vertical. Must be positive.",
+      "value_internal": 0.08726646259971647
+    },
+    {
+      "name": "capacityMl",
+      "expression": "410",
+      "unit": "",
+      "comment": "Usable volume to fill line. No internal fillets.",
+      "value_internal": 410.0
+    },
+    {
+      "name": "fillHeight",
+      "expression": "opening * ( ( 1 + 6 * tan(taper) * ( capacityMl * 1000 mm^3 ) / ( opening ^ 3 ) ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) )",
+      "unit": "mm",
+      "comment": "Exact square frustum capacity equation.",
+      "value_internal": 3.8366691007065934
+    },
+    {
+      "name": "bucketHeight",
+      "expression": "opening * ( ( 1 + 6 * tan(taper) * ( capacityMl * 1000 mm^3 ) * ( 1 + headroom ) / ( opening ^ 3 ) ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) )",
+      "unit": "mm",
+      "comment": "Total height. Headroom is 20 percent of usable volume.",
+      "value_internal": 4.548403998642205
+    },
+    {
+      "name": "doorT",
+      "expression": "3 mm",
+      "unit": "mm",
+      "comment": "Door plate thickness.",
+      "value_internal": 0.30000000000000004
+    },
+    {
+      "name": "seam",
+      "expression": "0.4 mm",
+      "unit": "mm",
+      "comment": "Closed centre seam.",
+      "value_internal": 0.04000000000000001
+    },
+    {
+      "name": "hingeX",
+      "expression": "opening / 2 + 7 mm",
+      "unit": "mm",
+      "comment": "Door pivot offset from centre.",
+      "value_internal": 5.7
+    },
+    {
+      "name": "hingeZ",
+      "expression": "-doorT / 2",
+      "unit": "mm",
+      "comment": "Door hinge centre elevation.",
+      "value_internal": -0.15000000000000002
+    },
+    {
+      "name": "pinD",
+      "expression": "3 mm",
+      "unit": "mm",
+      "comment": "Metal hinge and link pins.",
+      "value_internal": 0.30000000000000004
+    },
+    {
+      "name": "pinBore",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "comment": "PLA bore. Ream and verify with a fit coupon.",
+      "value_internal": 0.32000000000000006
+    },
+    {
+      "name": "barrelD",
+      "expression": "8 mm",
+      "unit": "mm",
+      "comment": "Door hinge outside diameter.",
+      "value_internal": 0.8
+    },
+    {
+      "name": "crankR",
+      "expression": "20 mm",
+      "unit": "mm",
+      "comment": "Door crank radius. Inward horizontal when shut.",
+      "value_internal": 2.0
+    },
+    {
+      "name": "rodL",
+      "expression": "65 mm",
+      "unit": "mm",
+      "comment": "Centre distance of both synchronising rods.",
+      "value_internal": 6.5
+    },
+    {
+      "name": "sliderClosed",
+      "expression": "hingeZ + sqrt(rodL ^ 2 - ( hingeX - crankR ) ^ 2)",
+      "unit": "mm",
+      "comment": "Slider pin elevation at closed position.",
+      "value_internal": 5.1941556863549545
+    },
+    {
+      "name": "linkT",
+      "expression": "4 mm",
+      "unit": "mm",
+      "comment": "Printed rod thickness.",
+      "value_internal": 0.4
+    },
+    {
+      "name": "linkW",
+      "expression": "9 mm",
+      "unit": "mm",
+      "comment": "Printed rod width.",
+      "value_internal": 0.9
+    },
+    {
+      "name": "openAngle",
+      "expression": "90 deg",
+      "unit": "deg",
+      "comment": "Door opens vertically down. Mechanical stop limits travel.",
+      "value_internal": 1.5707963267948966
+    },
+    {
+      "name": "cellL",
+      "expression": "80 mm",
+      "unit": "mm",
+      "comment": "PROVISIONAL cell envelope. Supplier may ship 75 mm.",
+      "value_internal": 8.0
+    },
+    {
+      "name": "cellW",
+      "expression": "12.7 mm",
+      "unit": "mm",
+      "comment": "Supplier nominal square beam section.",
+      "value_internal": 1.27
+    },
+    {
+      "name": "cellLoadY",
+      "expression": "75 mm",
+      "unit": "mm",
+      "comment": "PROVISIONAL load end centre location.",
+      "value_internal": 7.5
+    },
+    {
+      "name": "cellFixedY",
+      "expression": "135 mm",
+      "unit": "mm",
+      "comment": "PROVISIONAL fixed end centre location.",
+      "value_internal": 13.5
+    },
+    {
+      "name": "cellPitch",
+      "expression": "10 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED placeholder hole pitch. Measure actual cell before making adapters.",
+      "value_internal": 1.0
+    },
+    {
+      "name": "cellHole",
+      "expression": "4.5 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED M4 clearance. M5 version needs changes.",
+      "value_internal": 0.45
+    },
+    {
+      "name": "servoBodyX",
+      "expression": "23 mm",
+      "unit": "mm",
+      "comment": "SG90 comparison envelope only. Mount and horn unverified.",
+      "value_internal": 2.3000000000000003
+    },
+    {
+      "name": "servoBodyZ",
+      "expression": "12.2 mm",
+      "unit": "mm",
+      "comment": "SG90 comparison envelope only.",
+      "value_internal": 1.22
+    },
+    {
+      "name": "servoDepth",
+      "expression": "29 mm",
+      "unit": "mm",
+      "comment": "SG90 comparison envelope only.",
+      "value_internal": 2.9000000000000004
+    },
+    {
+      "name": "servoOffsetX",
+      "expression": "6 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED shaft to body offset.",
+      "value_internal": 0.6000000000000001
+    },
+    {
+      "name": "servoPitch",
+      "expression": "28 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED servo ear hole spacing.",
+      "value_internal": 2.8000000000000003
+    },
+    {
+      "name": "servoHole",
+      "expression": "2.2 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED servo fixing clearance.",
+      "value_internal": 0.22000000000000003
+    },
+    {
+      "name": "adapterBolt",
+      "expression": "3.4 mm",
+      "unit": "mm",
+      "comment": "M3 clearance for printed adapter interfaces.",
+      "value_internal": 0.34
+    },
+    {
+      "name": "hornPitch",
+      "expression": "12 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED horn hole spacing. Measure selected horn.",
+      "value_internal": 1.2000000000000002
+    },
+    {
+      "name": "hornBore",
+      "expression": "2.2 mm",
+      "unit": "mm",
+      "comment": "UNVERIFIED horn attachment hole size.",
+      "value_internal": 0.22000000000000003
+    }
+  ],
+  "unconstrained_sketches": [
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Outer square"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "True internal opening"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Upper rim"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Hinge ear bridge"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Hinge ear bridge (1)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Hinge ear bridge (2)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Hinge ear bridge (3)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Front linkage carrier"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Guide carrier connection"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Slider guide rail"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Slider guide rail (1)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Slider retaining lip"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Slider retaining lip (1)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Weighed cantilever bridge"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Closed door stop"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Closed door stop (1)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Servo mount fixed tab"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Servo tab bridge"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Reinforced hinge root"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Reinforced hinge root (1)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Reinforced hinge root (2)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Reinforced hinge root (3)"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Clear slider travel through carrier"
+    ],
+    [
+      "01 Bucket and weighed frame - PLA",
+      "Central pivot head travel slot"
+    ],
+    [
+      "02 Door Left with external crank - PLA",
+      "Flat door plate"
+    ],
+    [
+      "02 Door Left with external crank - PLA",
+      "External crank connecting rib"
+    ],
+    [
+      "02 Door Left with external crank - PLA",
+      "Crank arm"
+    ],
+    [
+      "02 Door Left with external crank - PLA",
+      "Door stop contact tab"
+    ],
+    [
+      "02 Door Right with external crank - PLA",
+      "Flat door plate"
+    ],
+    [
+      "02 Door Right with external crank - PLA",
+      "External crank connecting rib"
+    ],
+    [
+      "02 Door Right with external crank - PLA",
+      "Crank arm"
+    ],
+    [
+      "02 Door Right with external crank - PLA",
+      "Door stop contact tab"
+    ],
+    [
+      "03 Synchronising rod Left - PLA",
+      "Rod web"
+    ],
+    [
+      "03 Synchronising rod Right - PLA",
+      "Rod web"
+    ],
+    [
+      "04 Guided synchronising slider - PLA",
+      "Slider guide shoe"
+    ],
+    [
+      "04 Guided synchronising slider - PLA",
+      "Overhead slider bridge"
+    ],
+    [
+      "04 Guided synchronising slider - PLA",
+      "Middle slider ear"
+    ],
+    [
+      "05 Load end adapter - PROVISIONAL PLA",
+      "Load end spacer"
+    ],
+    [
+      "06 1kg load cell - PROVISIONAL envelope",
+      "Supplier beam envelope"
+    ],
+    [
+      "07 Fixed end adapter - PROVISIONAL PLA",
+      "Fixed cell spacer"
+    ],
+    [
+      "08 Fixed support base - PLA",
+      "Fixed support plate"
+    ],
+    [
+      "09 Servo mounting adapter - PROVISIONAL PLA",
+      "Servo carrier arm"
+    ],
+    [
+      "09 Servo mounting adapter - PROVISIONAL PLA",
+      "Servo ear plate"
+    ],
+    [
+      "09 Servo mounting adapter - PROVISIONAL PLA",
+      "Provisional servo body window"
+    ],
+    [
+      "10 SG90 comparison - PROVISIONAL envelope",
+      "SG90 envelope only"
+    ]
+  ],
+  "feature_issues": []
+}

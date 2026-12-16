@@ -1,0 +1,441 @@
+{
+  "supplier_url": "https://www.bendur.com/nl/aluminium-corner-connector-bsb-slot-8-30x30-bp0209030208000.html",
+  "brackets": [
+    {
+      "id": "B01",
+      "joint": "Station rail to side top rail -1 y130",
+      "envelope_min_mm": [
+        -470,
+        85,
+        197.478
+      ],
+      "envelope_max_mm": [
+        -440,
+        115,
+        225.478
+      ],
+      "contact_faces": "Side rail inner X face and station rail outward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B02",
+      "joint": "Station rail to side top rail -1 y190",
+      "envelope_min_mm": [
+        -470,
+        205,
+        197.478
+      ],
+      "envelope_max_mm": [
+        -440,
+        235,
+        225.478
+      ],
+      "contact_faces": "Side rail inner X face and station rail outward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B03",
+      "joint": "Table leg to top rail -1 y-135",
+      "envelope_min_mm": [
+        -499,
+        -120,
+        166.478
+      ],
+      "envelope_max_mm": [
+        -471,
+        -90,
+        196.478
+      ],
+      "contact_faces": "Side top rail underside and table leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B04",
+      "joint": "Lower X stretcher to leg -1 y-135",
+      "envelope_min_mm": [
+        -470,
+        -149,
+        30
+      ],
+      "envelope_max_mm": [
+        -440,
+        -121,
+        60
+      ],
+      "contact_faces": "Lower X stretcher top and leg inward X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B05",
+      "joint": "Lower Y stretcher to leg -1 y-135",
+      "envelope_min_mm": [
+        -499,
+        -120,
+        30
+      ],
+      "envelope_max_mm": [
+        -471,
+        -90,
+        60
+      ],
+      "contact_faces": "Lower side stretcher top and leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B06",
+      "joint": "Table leg to top rail -1 y235",
+      "envelope_min_mm": [
+        -499,
+        190,
+        166.478
+      ],
+      "envelope_max_mm": [
+        -471,
+        220,
+        196.478
+      ],
+      "contact_faces": "Side top rail underside and table leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B07",
+      "joint": "Lower X stretcher to leg -1 y235",
+      "envelope_min_mm": [
+        -470,
+        221,
+        30
+      ],
+      "envelope_max_mm": [
+        -440,
+        249,
+        60
+      ],
+      "contact_faces": "Lower X stretcher top and leg inward X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B08",
+      "joint": "Lower Y stretcher to leg -1 y235",
+      "envelope_min_mm": [
+        -499,
+        190,
+        30
+      ],
+      "envelope_max_mm": [
+        -471,
+        220,
+        60
+      ],
+      "contact_faces": "Lower side stretcher top and leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B09",
+      "joint": "Rear mast to side top rail -1",
+      "envelope_min_mm": [
+        -499,
+        190,
+        226.478
+      ],
+      "envelope_max_mm": [
+        -471,
+        220,
+        256.478
+      ],
+      "contact_faces": "Top rail top and mast front Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B10",
+      "joint": "Station rail to side top rail 1 y130",
+      "envelope_min_mm": [
+        440,
+        85,
+        197.478
+      ],
+      "envelope_max_mm": [
+        470,
+        115,
+        225.478
+      ],
+      "contact_faces": "Side rail inner X face and station rail outward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B11",
+      "joint": "Station rail to side top rail 1 y190",
+      "envelope_min_mm": [
+        440,
+        205,
+        197.478
+      ],
+      "envelope_max_mm": [
+        470,
+        235,
+        225.478
+      ],
+      "contact_faces": "Side rail inner X face and station rail outward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B12",
+      "joint": "Table leg to top rail 1 y-135",
+      "envelope_min_mm": [
+        471,
+        -120,
+        166.478
+      ],
+      "envelope_max_mm": [
+        499,
+        -90,
+        196.478
+      ],
+      "contact_faces": "Side top rail underside and table leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B13",
+      "joint": "Lower X stretcher to leg 1 y-135",
+      "envelope_min_mm": [
+        440,
+        -149,
+        30
+      ],
+      "envelope_max_mm": [
+        470,
+        -121,
+        60
+      ],
+      "contact_faces": "Lower X stretcher top and leg inward X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B14",
+      "joint": "Lower Y stretcher to leg 1 y-135",
+      "envelope_min_mm": [
+        471,
+        -120,
+        30
+      ],
+      "envelope_max_mm": [
+        499,
+        -90,
+        60
+      ],
+      "contact_faces": "Lower side stretcher top and leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B15",
+      "joint": "Table leg to top rail 1 y235",
+      "envelope_min_mm": [
+        471,
+        190,
+        166.478
+      ],
+      "envelope_max_mm": [
+        499,
+        220,
+        196.478
+      ],
+      "contact_faces": "Side top rail underside and table leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B16",
+      "joint": "Lower X stretcher to leg 1 y235",
+      "envelope_min_mm": [
+        440,
+        221,
+        30
+      ],
+      "envelope_max_mm": [
+        470,
+        249,
+        60
+      ],
+      "contact_faces": "Lower X stretcher top and leg inward X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B17",
+      "joint": "Lower Y stretcher to leg 1 y235",
+      "envelope_min_mm": [
+        471,
+        190,
+        30
+      ],
+      "envelope_max_mm": [
+        499,
+        220,
+        60
+      ],
+      "contact_faces": "Lower side stretcher top and leg inward Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B18",
+      "joint": "Rear mast to side top rail 1",
+      "envelope_min_mm": [
+        471,
+        190,
+        226.478
+      ],
+      "envelope_max_mm": [
+        499,
+        220,
+        256.478
+      ],
+      "contact_faces": "Top rail top and mast front Y face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B19",
+      "joint": "lower left cantilever to crossbar side -1",
+      "envelope_min_mm": [
+        -305.93991375985536,
+        160,
+        554.3857862357725
+      ],
+      "envelope_max_mm": [
+        -275.93991375985536,
+        190,
+        582.3857862357725
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B20",
+      "joint": "lower left cantilever to crossbar side 1",
+      "envelope_min_mm": [
+        -245.93991375985536,
+        160,
+        554.3857862357725
+      ],
+      "envelope_max_mm": [
+        -215.93991375985536,
+        190,
+        582.3857862357725
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B21",
+      "joint": "lower right cantilever to crossbar side -1",
+      "envelope_min_mm": [
+        215.93991375985536,
+        160,
+        554.3857862357725
+      ],
+      "envelope_max_mm": [
+        245.93991375985536,
+        190,
+        582.3857862357725
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B22",
+      "joint": "lower right cantilever to crossbar side 1",
+      "envelope_min_mm": [
+        275.93991375985536,
+        160,
+        554.3857862357725
+      ],
+      "envelope_max_mm": [
+        305.93991375985536,
+        190,
+        582.3857862357725
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B23",
+      "joint": "upper cantilever to crossbar side -1",
+      "envelope_min_mm": [
+        -45,
+        160,
+        1017.3014379473084
+      ],
+      "envelope_max_mm": [
+        -15,
+        190,
+        1045.3014379473084
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    },
+    {
+      "id": "B24",
+      "joint": "upper cantilever to crossbar side 1",
+      "envelope_min_mm": [
+        15,
+        160,
+        1017.3014379473084
+      ],
+      "envelope_max_mm": [
+        45,
+        190,
+        1045.3014379473084
+      ],
+      "contact_faces": "Crossbar front Y face and cantilever side X face",
+      "kit": "BP-020903.02.08.000",
+      "quantity": 1,
+      "status": "Provisional 30 x 30 x 28 mm clearance envelope, supplier dimensions unverified"
+    }
+  ],
+  "kit_quantity": 24,
+  "included_M6x14_screws": 48,
+  "included_slot8_M6_nuts": 48,
+  "not_included": "Existing adjustable mast lock plates; M5 fixture locks; station M4 hardware; divider M4 collar bolts; tightening torque; joint strength validation"
+}

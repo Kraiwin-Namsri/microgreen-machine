@@ -1,0 +1,376 @@
+[
+  {
+    "component": "01 Bucket and weighed frame - PLA",
+    "file": "01_01_Bucket_and_weighed_frame.stl",
+    "rotation_deg": [
+      180,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "14 Front bearing and guide plate - PLA",
+    "file": "02_14_Front_bearing_and_guide_plate.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "15 Flat guide cover - PLA",
+    "file": "03_15_Flat_guide_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "16 Rear bearing and load bridge - PLA",
+    "file": "04_16_Rear_bearing_and_load_bridge.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "02 Shell Left - PLA",
+    "file": "05_02_Shell_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "17 Removable front cheek Left - PLA",
+    "file": "06_17_Removable_front_cheek_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "18 Removable crank Left - PLA",
+    "file": "07_18_Removable_crank_Left.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "02 Shell Right - PLA",
+    "file": "08_02_Shell_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "17 Removable front cheek Right - PLA",
+    "file": "09_17_Removable_front_cheek_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "18 Removable crank Right - PLA",
+    "file": "10_18_Removable_crank_Right.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "03 Synchronising rod Left - PLA",
+    "file": "11_03_Synchronising_rod_Left.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "03 Synchronising rod Right - PLA",
+    "file": "12_03_Synchronising_rod_Right.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "04 Guided synchronising slider - PLA",
+    "file": "13_04_Guided_synchronising_slider.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "19 Keyed servo drive shaft - PLA",
+    "file": "14_19_Keyed_servo_drive_shaft.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "08 Fixed support base - PLA",
+    "file": "15_08_Fixed_support_base.stl",
+    "rotation_deg": [
+      0,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Left rear bearing cover - PLA",
+    "file": "16_V2_Left_rear_bearing_cover.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Left front bearing cover - PLA",
+    "file": "17_V2_Left_front_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Right rear bearing cover - PLA",
+    "file": "18_V2_Right_rear_bearing_cover.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Right front bearing cover - PLA",
+    "file": "19_V2_Right_front_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Left crank link bearing cover - PLA",
+    "file": "20_V2_Left_crank_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Left slider link bearing cover - PLA",
+    "file": "21_V2_Left_slider_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Right crank link bearing cover - PLA",
+    "file": "22_V2_Right_crank_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Right slider link bearing cover - PLA",
+    "file": "23_V2_Right_slider_link_bearing_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Left hinge front - PROVISIONAL PLA",
+    "file": "24_V2_Collar_Left_hinge_front.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Right hinge front - PROVISIONAL PLA",
+    "file": "25_V2_Collar_Right_hinge_front.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Left hinge rear - PROVISIONAL PLA",
+    "file": "26_V2_Collar_Left_hinge_rear.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Right hinge rear - PROVISIONAL PLA",
+    "file": "27_V2_Collar_Right_hinge_rear.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Left outer in - PROVISIONAL PLA",
+    "file": "28_V2_Collar_Left_outer_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Left outer out - PROVISIONAL PLA",
+    "file": "29_V2_Collar_Left_outer_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Right outer in - PROVISIONAL PLA",
+    "file": "30_V2_Collar_Right_outer_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Right outer out - PROVISIONAL PLA",
+    "file": "31_V2_Collar_Right_outer_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Centre in - PROVISIONAL PLA",
+    "file": "32_V2_Collar_Centre_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Centre middle - PROVISIONAL PLA",
+    "file": "33_V2_Collar_Centre_middle.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  },
+  {
+    "component": "V2 Collar Centre out - PROVISIONAL PLA",
+    "file": "34_V2_Collar_Centre_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "status": "engineering preview, physical fit tests pending"
+  }
+]

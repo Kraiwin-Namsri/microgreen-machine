@@ -1,0 +1,41 @@
+File,Component,Quantity,Optional hardware-fit mount,Supports,Brim mm
+01_01_Bucket_and_weighed_frame.stl,01 Bucket and weighed frame - PLA,1,False,True,5
+02_14_Front_bearing_and_guide_plate.stl,14 Front bearing and guide plate - PLA,1,False,True,5
+03_15_Flat_guide_cover.stl,15 Flat guide cover - PLA,1,False,True,5
+04_16_Rear_bearing_and_load_bridge.stl,16 Rear bearing and load bridge - PLA,1,False,True,5
+05_02_Shell_Left.stl,02 Shell Left - PLA,1,False,True,5
+06_17_Removable_front_cheek_Left.stl,17 Removable front cheek Left - PLA,1,False,True,5
+07_18_Removable_crank_Left.stl,18 Removable crank Left - PLA,1,False,True,5
+08_02_Shell_Right.stl,02 Shell Right - PLA,1,False,True,5
+09_17_Removable_front_cheek_Right.stl,17 Removable front cheek Right - PLA,1,False,True,5
+10_18_Removable_crank_Right.stl,18 Removable crank Right - PLA,1,False,True,5
+11_03_Synchronising_rod_Left.stl,03 Synchronising rod Left - PLA,1,False,True,5
+12_03_Synchronising_rod_Right.stl,03 Synchronising rod Right - PLA,1,False,True,5
+13_04_Guided_synchronising_slider.stl,04 Guided synchronising slider - PLA,1,False,True,5
+14_19_Keyed_servo_drive_shaft.stl,19 Keyed servo drive shaft - PLA,1,False,True,5
+15_08_Fixed_support_base.stl,08 Fixed support base - PLA,1,False,True,5
+16_V2_Left_rear_bearing_cover.stl,V2 Left rear bearing cover - PLA,1,False,True,5
+17_V2_Left_front_bearing_cover.stl,V2 Left front bearing cover - PLA,1,False,True,5
+18_V2_Right_rear_bearing_cover.stl,V2 Right rear bearing cover - PLA,1,False,True,5
+19_V2_Right_front_bearing_cover.stl,V2 Right front bearing cover - PLA,1,False,True,5
+20_V2_Left_crank_link_bearing_cover.stl,V2 Left crank link bearing cover - PLA,1,False,True,5
+21_V2_Left_slider_link_bearing_cover.stl,V2 Left slider link bearing cover - PLA,1,False,True,5
+22_V2_Right_crank_link_bearing_cover.stl,V2 Right crank link bearing cover - PLA,1,False,True,5
+23_V2_Right_slider_link_bearing_cover.stl,V2 Right slider link bearing cover - PLA,1,False,True,5
+24_V2_Collar_Left_hinge_front.stl,V2 Collar Left hinge front - PROVISIONAL PLA,1,False,False,0
+25_V2_Collar_Right_hinge_front.stl,V2 Collar Right hinge front - PROVISIONAL PLA,1,False,False,0
+26_V2_Collar_Left_hinge_rear.stl,V2 Collar Left hinge rear - PROVISIONAL PLA,1,False,False,0
+27_V2_Collar_Right_hinge_rear.stl,V2 Collar Right hinge rear - PROVISIONAL PLA,1,False,False,0
+28_V2_Collar_Left_outer_in.stl,V2 Collar Left outer in - PROVISIONAL PLA,1,False,False,0
+29_V2_Collar_Left_outer_out.stl,V2 Collar Left outer out - PROVISIONAL PLA,1,False,False,0
+30_V2_Collar_Right_outer_in.stl,V2 Collar Right outer in - PROVISIONAL PLA,1,False,False,0
+31_V2_Collar_Right_outer_out.stl,V2 Collar Right outer out - PROVISIONAL PLA,1,False,False,0
+32_V2_Collar_Centre_neck.stl,V2 Collar Centre neck - PROVISIONAL PLA,1,False,False,0
+33_V2_Collar_Centre_in_boss.stl,V2 Collar Centre in boss - PROVISIONAL PLA,1,False,False,0
+34_V2_Collar_Centre_middle_near_half.stl,V2 Collar Centre middle near half - PROVISIONAL PLA,1,False,False,0
+35_V2_Collar_Centre_middle_far_half.stl,V2 Collar Centre middle far half - PROVISIONAL PLA,1,False,False,0
+36_V2_Collar_Centre_out.stl,V2 Collar Centre out - PROVISIONAL PLA,1,False,False,0
+37_11_Servo_horn_coupling.stl,11 Servo horn coupling - PROVISIONAL PLA,1,False,True,5
+38_05_Load_end_adapter.stl,05 Load end adapter - PROVISIONAL PLA,1,True,True,5
+39_07_Fixed_end_adapter.stl,07 Fixed end adapter - PROVISIONAL PLA,1,True,True,5
+40_09_Servo_mounting_adapter.stl,09 Servo mounting adapter - PROVISIONAL PLA,1,True,True,5

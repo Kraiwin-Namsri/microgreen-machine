@@ -1,0 +1,237 @@
+{
+  "slicer": "PrusaSlicer 2.9.1",
+  "layer_mm": 0.2,
+  "nozzle_mm": 0.4,
+  "perimeters": 4,
+  "infill_percent": 20,
+  "support_threshold_deg": 45,
+  "baseline_checked_support_cm3": 46.943514794331456,
+  "optimized_support_cm3": 3.043526620068195,
+  "reduction_percent": 93.51661963659417,
+  "parts": [
+    {
+      "part": "01_funnel.stl",
+      "support_cm3": 0.07376104747008479,
+      "extrusion_cm3": 36.59963056407174,
+      "types_cm3": {
+        "Skirt/Brim": 0.47079113714590387,
+        "Perimeter": 23.180104630675345,
+        "External perimeter": 11.452463108509756,
+        "Solid infill": 1.2241019449715322,
+        "Support material interface": 0.06501342213433801,
+        "Overhang perimeter": 0.008778701577577005,
+        "Internal infill": 0.17200978865728997,
+        "Top solid infill": 0.011323658171486433,
+        "Support material": 0.00874762533574677,
+        "Bridge infill": 0.006296546893434389
+      }
+    },
+    {
+      "part": "02_front_frame.stl",
+      "support_cm3": 0.05479544798815652,
+      "extrusion_cm3": 15.423817278201637,
+      "types_cm3": {
+        "Skirt/Brim": 0.44837821552168866,
+        "External perimeter": 2.50725502720634,
+        "Perimeter": 6.769611262480833,
+        "Solid infill": 3.2598911053600776,
+        "Internal infill": 1.6085279487222814,
+        "Top solid infill": 0.33373172972991977,
+        "Support material interface": 0.04733330149790106,
+        "Bridge infill": 0.4392539711498915,
+        "Support material": 0.007462146490255495,
+        "Overhang perimeter": 0.0023725700418991743
+      }
+    },
+    {
+      "part": "03_guide_cover.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 2.3705383724574816,
+      "types_cm3": {
+        "Skirt/Brim": 0.18271120040760977,
+        "External perimeter": 0.2962709557952538,
+        "Perimeter": 0.814832073363537,
+        "Solid infill": 0.7985193795260603,
+        "Internal infill": 0.04760182716647161,
+        "Bridge infill": 0.13481224877106981,
+        "Top solid infill": 0.09579068742745447
+      }
+    },
+    {
+      "part": "04_rear_frame.stl",
+      "support_cm3": 0.1463799227888158,
+      "extrusion_cm3": 13.151131617269703,
+      "types_cm3": {
+        "Skirt/Brim": 0.33526064715401893,
+        "Support material": 0.02402102092765399,
+        "Perimeter": 5.206990692002172,
+        "External perimeter": 1.8628516064063652,
+        "Solid infill": 2.6976154569282795,
+        "Internal infill": 2.1062704376519386,
+        "Top solid infill": 0.3291697759137507,
+        "Support material interface": 0.12235890186116123,
+        "Overhang perimeter": 0.005136671867476745,
+        "Bridge infill": 0.46145640655719145
+      }
+    },
+    {
+      "part": "05_left_shell.stl",
+      "support_cm3": 1.2509471516660193,
+      "extrusion_cm3": 29.91307760535498,
+      "types_cm3": {
+        "Skirt/Brim": 0.19153670877048204,
+        "Support material": 1.1361510813944171,
+        "Perimeter": 18.676583385432796,
+        "External perimeter": 7.979594539582774,
+        "Solid infill": 1.3374531864734094,
+        "Internal infill": 0.06578977496526288,
+        "Bridge infill": 0.23058451173935804,
+        "Top solid infill": 0.16346490453082155,
+        "Support material interface": 0.11479607027160134,
+        "Overhang perimeter": 0.017123442199193487
+      }
+    },
+    {
+      "part": "06_left_front_cheek.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 2.777851066203463,
+      "types_cm3": {
+        "Skirt/Brim": 0.18511881540643377,
+        "Perimeter": 0.5782229077939421,
+        "External perimeter": 0.21487778056477805,
+        "Solid infill": 1.3377326321216945,
+        "Internal infill": 0.06651208111244708,
+        "Bridge infill": 0.23178938958920411,
+        "Top solid infill": 0.163597459614975
+      }
+    },
+    {
+      "part": "07_left_crank.stl",
+      "support_cm3": 0.005684811554062715,
+      "extrusion_cm3": 1.9894712967400803,
+      "types_cm3": {
+        "Skirt/Brim": 0.10517862285125248,
+        "Perimeter": 0.9711289252190026,
+        "External perimeter": 0.5816372294688877,
+        "Solid infill": 0.20296071530181017,
+        "Support material interface": 0.005684811554062715,
+        "Internal infill": 0.06293217983318834,
+        "Overhang perimeter": 0.0004340090615980202,
+        "Bridge infill": 0.034967314425708204,
+        "Top solid infill": 0.02454748902454257
+      }
+    },
+    {
+      "part": "08_right_shell.stl",
+      "support_cm3": 1.5053781570801485,
+      "extrusion_cm3": 29.31139271225015,
+      "types_cm3": {
+        "Skirt/Brim": 0.18675601862056515,
+        "Support material": 1.390440487864539,
+        "Perimeter": 18.06590504718135,
+        "External perimeter": 7.738683888170815,
+        "Solid infill": 1.3390175577523586,
+        "Internal infill": 0.06372986751434775,
+        "Bridge infill": 0.23134994459056812,
+        "Top solid infill": 0.16342603517571475,
+        "Support material interface": 0.11493766921560639,
+        "Overhang perimeter": 0.01714619616573482
+      }
+    },
+    {
+      "part": "09_right_front_cheek.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 2.780352751776456,
+      "types_cm3": {
+        "Skirt/Brim": 0.1851198015720025,
+        "Perimeter": 0.5781446158688959,
+        "External perimeter": 0.21485781672521195,
+        "Solid infill": 1.338721130814033,
+        "Internal infill": 0.0671181399865928,
+        "Bridge infill": 0.2327565053256669,
+        "Top solid infill": 0.1636347414840438
+      }
+    },
+    {
+      "part": "10_right_crank.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 2.53993316271263,
+      "types_cm3": {
+        "Skirt/Brim": 0.0972290459889463,
+        "Perimeter": 1.1797897977732503,
+        "External perimeter": 0.8807272958862177,
+        "Solid infill": 0.24353543931083074,
+        "Internal infill": 0.06732006340003283,
+        "Bridge infill": 0.04192050327112806,
+        "Top solid infill": 0.029411017082248345
+      }
+    },
+    {
+      "part": "11_left_rod.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 1.6434938440317195,
+      "types_cm3": {
+        "Skirt/Brim": 0.17584921985090524,
+        "Perimeter": 0.8618549732354138,
+        "External perimeter": 0.2945353765524183,
+        "Solid infill": 0.20907162254010014,
+        "Internal infill": 0.07830712642587506,
+        "Top solid infill": 0.023875525427010717
+      }
+    },
+    {
+      "part": "12_right_rod.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 1.6455811957488302,
+      "types_cm3": {
+        "Skirt/Brim": 0.17585099975949312,
+        "Perimeter": 0.8615330743620352,
+        "External perimeter": 0.29453419796429936,
+        "Solid infill": 0.20920439409962252,
+        "Internal infill": 0.08058035832632002,
+        "Top solid infill": 0.023878171237073736
+      }
+    },
+    {
+      "part": "13_slider.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 0.6913747514283336,
+      "types_cm3": {
+        "Skirt/Brim": 0.06772896131885153,
+        "Perimeter": 0.2943304705894511,
+        "External perimeter": 0.09954415384684165,
+        "Solid infill": 0.21832909547497784,
+        "Top solid infill": 0.011442070198212615
+      }
+    },
+    {
+      "part": "14_keyed_drive.stl",
+      "support_cm3": 0.006580081520907094,
+      "extrusion_cm3": 3.101160733620128,
+      "types_cm3": {
+        "Skirt/Brim": 0.0721235075164909,
+        "Support material": 0.005089023233524975,
+        "Perimeter": 1.5261062268562564,
+        "External perimeter": 0.5219414285575209,
+        "Solid infill": 0.9531773444701289,
+        "Support material interface": 0.0014910582873821183,
+        "Top solid infill": 0.020503897505343503,
+        "Overhang perimeter": 0.0007282471934162782
+      }
+    },
+    {
+      "part": "15_fixed_base.stl",
+      "support_cm3": 0.0,
+      "extrusion_cm3": 10.516733317971378,
+      "types_cm3": {
+        "Skirt/Brim": 0.22570243895839295,
+        "Perimeter": 2.707813202653917,
+        "External perimeter": 0.8345344347367241,
+        "Solid infill": 3.4609233378127056,
+        "Internal infill": 2.2590179593609157,
+        "Bridge infill": 0.6007041875290559,
+        "Top solid infill": 0.4280377569197804
+      }
+    }
+  ]
+}

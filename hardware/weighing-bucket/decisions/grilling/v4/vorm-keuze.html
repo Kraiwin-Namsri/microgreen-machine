@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="nl" data-theme="corporate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighing Bucket - vorm van de bak, ronde 2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, li, td, th, h1, h2, h3, figcaption) { overflow-wrap: anywhere; }
+  svg { max-width: 100%; height: auto; display: block; }
+  .door { fill: var(--color-primary); fill-opacity: .55; stroke: var(--color-primary); stroke-width: 1.2; }
+  .door-open { fill: none; stroke: var(--color-primary); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .wall { fill: none; stroke: var(--color-base-content); stroke-opacity: .65; stroke-width: 3.5; stroke-linejoin: round; }
+  .pkg { fill: none; stroke: var(--color-base-content); stroke-opacity: .45; stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .greens { fill: #22a06b; fill-opacity: .18; }
+  .fall { stroke: #d9480f; stroke-width: 1.5; fill: none; }
+  .hinge { fill: var(--color-base-content); }
+  .lbl { fill: var(--color-base-content); font: 12px ui-sans-serif, system-ui, sans-serif; }
+  .lbl-s { fill: var(--color-base-content); fill-opacity: .7; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .warn { fill: #d9480f; font: 600 12px ui-sans-serif, system-ui, sans-serif; }
+</style>
+<script type="application/json" data-lavish-revisions>
+[{ "id": "r1", "label": "Ronde 3", "timestamp": "2026-11-18T14:00:00Z", "summary": "Antwoorden ronde 2 verwerkt, V-deur met hellingkeuze, vragen Q10-Q15" }, { "id": "r2", "label": "Ronde 4", "timestamp": "2026-11-18T15:00:00Z", "summary": "Scherpere vergelijking eindwanden, ontwerpgewicht" }, { "id": "r3", "label": "Ronde 5", "timestamp": "2026-11-18T16:00:00Z", "summary": "Uitleg overlap tussen wangen, samenvatting en bevestiging" }]
+</script>
+</head>
+<body class="bg-base-100 text-base-content">
+<main class="max-w-5xl mx-auto p-6 space-y-10">
+
+<header class="space-y-2">
+  <p class="text-sm opacity-70">Weighing Bucket · grilling ronde 2 tot en met 4 (de nieuwste ronde staat onderaan)</p>
+  <h1 class="text-3xl font-bold">Waar zit de vernauwing: in de body of in de deuren?</h1>
+  <p class="opacity-80 max-w-3xl">Je voorstel verandert de agreed architectuur.
+  Daarom zet ik het naast de huidige vorm en naast één alternatief.
+  Alle tekeningen zijn vooraanzichten (Y naar rechts, Z omhoog), op dezelfde schaal.
+  De verpakking staat op 50 mm onder de uitlaat, zoals nu in de spec.</p>
+  <div class="flex flex-wrap gap-2 text-sm">
+    <span class="badge badge-success">Q1: (a) lager in de deur - vastgelegd</span>
+    <span class="badge badge-success">Q2: stap 1, fallback stap 2 - vastgelegd</span>
+  </div>
+</header>
+
+<section id="concepts" class="space-y-4">
+  <h2 class="text-2xl font-semibold">Drie vormen</h2>
+  <div class="flex flex-wrap gap-4 text-sm opacity-90">
+    <span><svg width="14" height="14" class="inline"><rect width="14" height="14" class="door"/></svg> deur dicht</span>
+    <span><svg width="22" height="14" class="inline"><line x1="0" y1="7" x2="22" y2="7" class="door-open"/></svg> deur open</span>
+    <span><svg width="22" height="14" class="inline"><line x1="0" y1="7" x2="22" y2="7" class="wall"/></svg> vaste body</span>
+    <span><svg width="22" height="14" class="inline"><line x1="0" y1="7" x2="22" y2="7" class="fall"/></svg> valbreedte bij openen</span>
+    <span><svg width="22" height="14" class="inline"><line x1="0" y1="7" x2="22" y2="7" class="pkg"/></svg> verpakking 60 breed</span>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4">
+    <figure class="card card-border bg-base-200" id="c0"><div class="card-body p-3">
+      <h3 class="card-title text-base">C0 - Huidige spec</h3>
+      <div id="svg-c0"></div>
+      <figcaption class="text-sm opacity-85">De taper zit in de vaste body.
+      Twee kleine vlakke deuren onder een uitlaat van 45 mm.
+      Je kunt de uitlaat niet wijzigen zonder een nieuwe body.</figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200 ring-2 ring-primary" id="c1"><div class="card-body p-3">
+      <h3 class="card-title text-base">C1 - Jouw voorstel: taper in de deuren</h3>
+      <div id="svg-c1"></div>
+      <figcaption class="text-sm opacity-85">De body is alleen een rechte band.
+      Elke deur is een schuine wand, met een scharnier bovenaan op de buitenrand ("clamshell").
+      De holte is dicht gelijk aan C0.</figcaption>
+    </div></figure>
+    <figure class="card card-border bg-base-200" id="c2"><div class="card-body p-3">
+      <h3 class="card-title text-base">C2 - Rechte body, vlakke brede deuren</h3>
+      <div id="svg-c2"></div>
+      <figcaption class="text-sm opacity-85">Er is geen taper in de bak.
+      Twee vlakke deuren van 80 mm.
+      Daaronder komt een vaste trechter per verpakking.</figcaption>
+    </div></figure>
+  </div>
+</section>
+
+<section id="partial" class="space-y-3">
+  <h2 class="text-2xl font-semibold">Een extra eigenschap van C1: de openingshoek bepaalt de spleet</h2>
+  <p class="max-w-3xl opacity-85">Bij C1 draait de onderrand van de deur naar buiten.
+  Een kleine hoek geeft dus een smalle spleet, en een grote hoek geeft de volle opening.
+  Met de servohoek kies je dan een spleetbreedte per verpakking.
+  Dat werkt alleen als de greens niet over de spleet heen bruggen.
+  Dat is een test, geen belofte.</p>
+  <div class="card card-border bg-base-200"><div class="card-body p-4">
+    <div class="flex flex-wrap items-center gap-4">
+      <label class="text-sm">Openingshoek: <b id="ang-val">15°</b></label>
+      <input id="ang" type="range" min="0" max="45" value="15" class="range range-primary range-sm w-64">
+      <span class="text-sm">spleet onderaan: <b id="gap-val"></b></span>
+    </div>
+    <div id="svg-c1-slider"></div>
+  </div></div>
+</section>
+
+<section id="tradeoffs" class="space-y-3">
+  <h2 class="text-2xl font-semibold">Afwegingen</h2>
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table table-sm">
+      <thead><tr><th class="w-1/5">Aspect</th><th>C0 huidige spec</th><th>C1 taper in deuren</th><th>C2 rechte body</th></tr></thead>
+      <tbody>
+        <tr><td><b>Andere verpakking</b></td><td>Nieuwe body (grote print)</td><td>Andere servohoek of een andere trechter</td><td>Een andere trechter</td></tr>
+        <tr><td><b>Vastlopen bij veel volume</b></td><td>De taper loopt uit in 45 mm: risico op bruggen</td><td>Opent tot de volle 160 mm: laag risico</td><td>Opent tot de volle 160 mm: laag risico</td></tr>
+        <tr><td><b>Valt het in de verpakking van 60 mm?</b></td><td>Waarschijnlijk, zonder trechter</td><td class="text-error">Nee bij volle opening. Een trechter is dan nodig, of een gedeeltelijke opening (zie slider)</td><td class="text-error">Nee. Een trechter is nodig</td></tr>
+        <tr><td><b>Draaihoek deur</b></td><td>95° of meer</td><td>Ongeveer 35 tot 45°: kortere linkage, meer hefboom</td><td>95° of meer</td></tr>
+        <tr><td><b>Ruimte onder de bak</b></td><td>De deur zwaait ongeveer 30 mm omlaag</td><td>Klein: de onderrand gaat vooral naar buiten</td><td class="text-error">De deur zwaait 80 mm omlaag en botst met de verpakking op 50 mm</td></tr>
+        <tr><td><b>Scharnierplaats</b></td><td>Onderaan, dicht bij de verpakking</td><td>Bovenaan de taper (Z = 80), ver weg van product en verpakking</td><td>Onderaan, buiten de body</td></tr>
+        <tr><td><b>Eindwanden (X = ±80)</b></td><td>Vast in de body: eenvoudig</td><td class="text-warning">Open vraag: driehoekige wangen aan de deur, of vaste driehoeken aan de body. Beide geven een lange knijplijn voor stelen</td><td>Vast in de body: eenvoudig</td></tr>
+        <tr><td><b>Deurgrootte en printen</b></td><td>160 × 25: klein, plat</td><td>160 × ongeveer 100, plus een wang: past op de MK4. Met een vlakke bodemstrook is de deur niet meer helemaal plat</td><td>160 × 80: plat</td></tr>
+        <tr><td><b>Massa op de load cell</b></td><td>Laag</td><td>Ongeveer 2 × 60 g aan deuren: ruim binnen 1 kg</td><td>Ongeveer 2 × 40 g</td></tr>
+        <tr><td><b>Wijziging in de spec</b></td><td>Geen</td><td>Groot: §2, §3, §4, §6, en het agreed punt "geen trechter"</td><td>Groot, en dezelfde trechter-wijziging</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card bg-base-200 border-l-4 border-primary"><div class="card-body p-4">
+    <p><b>Mijn eerste inschatting:</b> C1 is sterker dan C0 voor jouw doel.
+    Het grootste open punt is niet de bak zelf.
+    Het is de vraag of een vaste trechter per verpakking nu al acceptabel is.
+    C2 valt af: de deuren zwaaien in de verpakking.
+    Ik kies nog niet. Eerst wil ik de twee vragen hieronder beantwoord hebben.</p>
+  </div></div>
+</section>
+
+<section id="round2" class="space-y-6">
+  <h2 class="text-2xl font-semibold">Ronde 2 - vragen</h2>
+  <p class="text-sm opacity-75 max-w-3xl">De keuze C0/C1 hangt af van Q8 en Q9.
+  Die keuze komt in ronde 3.
+  Q3 tot en met Q7 zijn onafhankelijk van de vorm. Je kunt ze hier ook beantwoorden.</p>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q8"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const t='Q8 verpakkingen: ' + (f.get('q8')||'').trim(); window.lavish.queuePrompt(t, {tag:'choice', text:t, element:event.currentTarget, data:{question:'q8', answer:f.get('q8')}});">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q8 - Welke verpakkingen moet de bak bedienen?</h3>
+      <p class="text-sm opacity-85">"Generieker" heeft een bereik nodig.
+      Geef de kleinste en de grootste opening (L × B), de diepte, en het gewicht per verpakking.
+      Je kunt ook "nog onbekend, ontwerp voor X tot Y" schrijven.
+      De bovenkant van de bak (160 × 160) en de grootte van de trechter hangen hiervan af.</p>
+      <p class="text-sm"><b>Advies:</b> leg nu een bereik vast, ook als het een schatting is.
+      Bijvoorbeeld: opening 100 tot 200 lang en 40 tot 100 breed, gewicht 11 tot 50 g.
+      Zonder bereik kunnen we "generiek" niet testen.</p>
+      <textarea name="q8" class="textarea textarea-sm w-full" rows="2" placeholder="bijv. opening 120×50 tot 200×100, 10-50 g"></textarea>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q8 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q9"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('q9'); const n=(f.get('n9')||'').trim(); if(c){const t='Q9 trechter: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q9',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q9 - Mag er nu al een vaste trechter onder de bak komen?</h3>
+      <p class="text-sm opacity-85">De spec zegt nu: "no separate downstream funnel initially" (agreed).
+      Bij C1 met volle opening valt het product ongeveer 140 mm breed.
+      Dat past niet in een opening van 60 mm.
+      De trechter hangt <b>niet</b> aan de load cell, net als de verpakking.
+      Hij is wel een extra onderdeel per verpakkingstype, en een extra plek waar greens kunnen blijven hangen.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="q9" value="ja, vaste trechter per verpakking, deel van dit prototype" class="radio radio-primary"> Ja, de trechter hoort bij dit prototype</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="q9" value="eerst zonder trechter testen, met gedeeltelijke opening als spleet" class="radio radio-primary"> Eerst zonder trechter, met de gedeeltelijke opening als spleet</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="q9" value="nee, geen trechter; dan blijft C0" class="radio radio-primary"> Nee, geen trechter (dan blijft C0)</label>
+      <p class="text-sm"><b>Advies:</b> ja, de trechter hoort bij dit prototype.
+      Ontwerp hem wel pas in Phase C.
+      De gedeeltelijke opening testen we als extra mogelijkheid, maar we bouwen er niet op.</p>
+      <input name="n9" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q9 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q3to7"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const parts=['q3','q4','q5','q6','q7'].map(k=>k.toUpperCase()+': '+((f.get(k)||'').trim()||'(leeg)')); const t='Antwoorden ronde 1:\n'+parts.join('\n'); window.lavish.queuePrompt(t,{tag:'choice',text:'Q3-Q7 beantwoord',element:event.currentTarget,data:{question:'q3to7'}});">
+    <div class="card-body p-4 space-y-3">
+      <h3 class="font-semibold">Q3 tot en met Q7 (uit ronde 1)</h3>
+      <div><p class="text-sm"><b>Q3 - Coupon met twee banken R1-H en R1-V?</b> Advies: ja. Uit Q2 volgt dit al grotendeels: R1-V levert de maat voor de fallback.</p>
+        <input name="q3" class="input input-sm w-full" value="ja, beide banken"></div>
+      <div><p class="text-sm"><b>Q4 - Welke M3-schroeven en ringen heb je?</b> Geef de lengtes, of de schroef deels gladde schacht heeft, het koptype en de kopdiameter, en welke ringen of moeren je hebt. Advies als je geen kleine ringen hebt: geprinte binnenringspacers, en M3-shoulder-washers bestellen.</p>
+        <textarea name="q4" class="textarea textarea-sm w-full" rows="2" placeholder="bijv. M3×8/12/16/20 bolkop ISO 7380, volledig gedraaid, geen ringen"></textarea></div>
+      <div><p class="text-sm"><b>Q5 - Welk type insert?</b> Heat-set (geribbeld messing), press-fit of zelftappend? Heb je een insert-tip voor je soldeerbout? Een merk of een link helpt.</p>
+        <input name="q5" class="input input-sm w-full" placeholder="bijv. heat-set, Ruthex, met insert-tip"></div>
+      <div><p class="text-sm"><b>Q6 - Printer vastleggen?</b> Advies: Prusa MK4 voor coupons en productieonderdelen. Eén filamentrol, 0,2 mm layer height, 3 perimeters, geen hole compensation.</p>
+        <input name="q6" class="input input-sm w-full" value="MK4, advies volgen"></div>
+      <div><p class="text-sm"><b>Q7 - Fusion MCP:</b> eerst de grilling afmaken en Revision 5 schrijven, en daarna de MCP koppelen voor Phase A in een nieuwe sessie?</p>
+        <input name="q7" class="input input-sm w-full" value="ja, eerst Revision 5"></div>
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoorden Q3-Q7 versturen</button>
+    </div>
+  </form>
+</section>
+
+<section id="round3" class="space-y-6" data-lavish-revision="r1">
+  <div class="divider"></div>
+  <h2 class="text-2xl font-semibold">Ronde 3 - de V-deur</h2>
+  <div class="card card-border bg-base-200"><div class="card-body p-4 text-sm space-y-1">
+    <p class="font-semibold">Wat ik uit ronde 2 heb vastgelegd</p>
+    <ul class="list-disc ml-5 space-y-1">
+      <li><b>Q3:</b> de coupon krijgt twee banken, R1-H en R1-V.</li>
+      <li><b>Q4:</b> M3 socket head (kop 3 hoog, 5 diameter), volledig gedraaid, lengtes 6 tot 40, en moeren.
+      De ringen van 8,75 mm zijn groter dan het lager (8 mm). Ze raken dus de buitenring en de seals, en zijn <b>niet bruikbaar</b> in de stack.
+      Goed nieuws: bij Q1 (a) draait er niets op de schroef. De schroefdraad in de lagerboring is dan geen probleem.</li>
+      <li><b>Q5:</b> heat-set, met de hand geplaatst met een soldeerbout.</li>
+      <li><b>Q6:</b> MK4, met mijn advies over de instellingen. <b>Q7:</b> eerst Revision 5, de MCP komt in een latere sessie.</li>
+      <li><b>Q8:</b> de grootste bakvorm is 105 × 165 × 30 mm. De maximale spleet is dus ongeveer 105 mm.</li>
+      <li><b>Q9:</b> geen trechter. De software kiest per verpakking hoe ver de deuren opengaan.</li>
+    </ul>
+  </div></div>
+
+  <div class="alert alert-soft alert-warning"><span><b>Tegenstrijdigheid in Q9:</b> je koos de optie "dan blijft C0".
+  Maar je toelichting (de openingshoek kiezen in software) werkt alleen bij C1.
+  Bij C0 is de uitlaat vast 45 mm.
+  Ik lees je antwoord daarom als: <b>C1, zonder trechter, met de openingshoek als spleet</b>.
+  Dat vraag ik hieronder in Q10.</span></div>
+
+  <h3 class="text-xl font-semibold">Jouw idee: vlakke deuren die in een V samenkomen</h3>
+  <p class="max-w-3xl opacity-85">Je hebt gelijk: de vlakke bodemstrook is niet nodig.
+  Twee vlakke platen die in een punt samenkomen, printen helemaal plat.
+  Dat is beter dan de geknikte deur uit ronde 2.
+  Het gevolg: zonder bodemstrook wordt de V dieper, of de wand wordt minder steil.
+  Met de knoppen kies je de helling. De slider geeft de openingshoek.</p>
+  <div class="card card-border bg-base-200"><div class="card-body p-4 space-y-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="join">
+        <button type="button" class="btn btn-sm join-item" data-slope="45">45°</button>
+        <button type="button" class="btn btn-sm join-item btn-primary" data-slope="54.3">54° (huidige taper)</button>
+        <button type="button" class="btn btn-sm join-item" data-slope="60">60°</button>
+      </div>
+      <label class="text-sm">Openingshoek: <b id="v-ang-val"></b></label>
+      <input id="v-ang" type="range" min="0" max="45" step="0.5" value="0" class="range range-primary range-sm w-56">
+      <span class="text-sm">spleet: <b id="v-gap"></b></span>
+    </div>
+    <div class="grid gap-4 items-start">
+      <div id="svg-v" style="max-width:480px;margin:auto;width:100%"></div>
+      <div class="overflow-x-auto"><table class="table table-sm" id="v-table">
+        <thead><tr><th>Helling</th><th>Hoogte V</th><th>Volume (V + band 20)</th><th>Losse tuinkers</th><th>Hoek voor 60</th><th>Hoek voor 105</th><th>Volledig open</th></tr></thead>
+        <tbody>
+          <tr><td>45°</td><td>80</td><td>1,54 L</td><td>≈ 32 g</td><td>19°</td><td>31°</td><td>45°</td></tr>
+          <tr class="bg-base-300"><td>54°</td><td>111</td><td>1,94 L</td><td>≈ 41 g</td><td>14°</td><td>24°</td><td>36°</td></tr>
+          <tr><td>60°</td><td>139</td><td>2,29 L</td><td>≈ 48 g</td><td>12°</td><td>20°</td><td>30°</td></tr>
+        </tbody></table>
+        <p class="text-xs opacity-75 mt-2">"Losse tuinkers" gebruikt jouw meting: 13 g in ongeveer 620 mL.
+        Dat is de bak tot de rand vol, dus een bovengrens.
+        "Volledig open" betekent dat de deuren verticaal hangen.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="card bg-base-200 border-l-4 border-primary"><div class="card-body p-4 text-sm space-y-2">
+    <p><b>Volume (je vraag bij Q8):</b> de bakvorm van 105 × 165 × 30 heeft een bovengrens van ongeveer 520 mL.
+    Dat is iets meer dan de huidige verpakking (472 mL).
+    Of de bak groot genoeg is, hangt af van het <b>gewicht</b> dat in die bakvorm gaat.
+    Dat weet ik nog niet (Q12).
+    Bij 54° past ongeveer 41 g losse tuinkers.
+    Daarmee is er ruimte voor ongeveer 25 tot 30 g, met marge voor klonten.</p>
+    <p><b>Lengte:</b> de bakvorm is 165 lang, en de V is 160 lang.
+    Dat geeft 2,5 mm marge per kant. Dat is krap, maar het is net als nu.</p>
+  </div></div>
+</section>
+
+<section id="round3-q" class="space-y-5" data-lavish-revision="r1">
+  <h2 class="text-2xl font-semibold">Ronde 3 - vragen</h2>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q10"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q10 architectuur: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q10',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q10 - Architectuur vastleggen</h3>
+      <p class="text-sm opacity-85">C1 vervangt de agreed vorm.
+      De body is een rechte band met vaste eindwanden.
+      Twee vlakke deuren vormen de V, met de scharnieren bovenaan.
+      Er komt geen trechter.
+      De servohoek bepaalt per verpakking de spleet.
+      Volledig open (de deuren verticaal) is ook een stand, om de bak helemaal leeg te maken.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="C1 met vlakke V-deuren, geen trechter, spleet via servohoek" class="radio radio-primary"> Ja, C1 met vlakke V-deuren</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="C0 blijft" class="radio radio-primary"> Nee, C0 blijft</label>
+      <p class="text-sm"><b>Advies:</b> ja, C1.
+      De vlakke V-deur is je beste idee tot nu toe: hij print plat, heeft een korte slag en past bij verschillende verpakkingen.</p>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q10 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q11"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q11 helling: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q11',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q11 - Welke helling voor de V-deuren?</h3>
+      <p class="text-sm opacity-85">Een steilere wand laat de greens beter glijden, en dan gaat de spleet al bij een kleinere hoek open.
+      Maar de bak wordt hoger en de deuren groter.
+      Een deur bij 54° is ongeveer 160 × 137 mm. Die past op de MK4 (250 × 210).
+      Bij 60° is de deur 160 × 160 mm.
+      Hoe goed greens op PLA glijden, is nog niet gemeten.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="45 graden" class="radio radio-primary"> 45°</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="54 graden (huidige taperhelling)" class="radio radio-primary"> 54° (huidige taperhelling)</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="60 graden" class="radio radio-primary"> 60°</label>
+      <p class="text-sm"><b>Advies:</b> 54°, als parameter.
+      Dat is de helling die we al hadden, en 45° is te vlak voor plakkerige greens.
+      Test de glijhoek vroeg: leg greens op een geprinte PLA-plaat en kantel die langzaam.
+      Zo weet je de helling vóór Phase C.</p>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q11 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q12"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const t='Q12 verpakkingsbereik: '+(f.get('a')||'').trim(); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q12'}});">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q12 - Bereik en gewicht van de verpakkingen</h3>
+      <p class="text-sm opacity-85">Is de huidige verpakking (175 × 60 × 45) de kleinste?
+      Welk gewicht gaat er in de bakvorm van 105 × 165 × 30?
+      Een bakvorm die langer is dan 165, of een gewicht boven ongeveer 30 g, verandert de afmetingen van de bak.</p>
+      <p class="text-sm"><b>Advies:</b> gebruik 175 × 60 × 45 als kleinste en 105 × 165 × 30 als grootste.
+      Ontwerp voor het hoogste gewicht van de twee.</p>
+      <input name="a" class="input input-sm w-full" placeholder="bijv. kleinste = 175×60×45; bakvorm 105×165×30 = 25 g">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q12 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q13"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q13 eindwanden: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q13',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q13 - Hoe sluit je de driehoekige uiteinden (X = ±80)?</h3>
+      <svg viewBox="0 0 640 170" id="ends-fig">
+        <title>Twee manieren om de uiteinden te sluiten</title>
+        <g transform="translate(20,10)">
+          <text class="lbl" x="0" y="12">(a) vaste driehoeken aan de body</text>
+          <polygon points="40,30 280,30 160,150" fill="var(--color-base-300)" stroke="var(--color-base-content)" stroke-opacity=".6"/>
+          <line x1="40" y1="30" x2="160" y2="150" stroke="var(--color-primary)" stroke-width="5"/>
+          <line x1="280" y1="30" x2="160" y2="150" stroke="var(--color-primary)" stroke-width="5"/>
+          <text class="lbl-s" x="160" y="80" text-anchor="middle">vast, deel van de body</text>
+          <text class="lbl-s" x="160" y="96" text-anchor="middle">deurrand schuift langs</text>
+          <text class="lbl-s" x="160" y="112" text-anchor="middle">met 0,5 mm speling</text>
+        </g>
+        <g transform="translate(340,10)">
+          <text class="lbl" x="0" y="12">(b) wangen aan de deuren</text>
+          <polygon points="40,30 160,30 160,150" class="door"/>
+          <polygon points="160,30 280,30 160,150" class="door"/>
+          <line x1="40" y1="30" x2="280" y2="30" stroke="#d9480f" stroke-width="3"/>
+          <line x1="160" y1="30" x2="160" y2="150" stroke="#d9480f" stroke-width="3"/>
+          <text class="lbl-s" x="160" y="24" text-anchor="middle" fill="#d9480f">knijplijn tegen de band</text>
+          <text class="lbl-s" x="170" y="120" fill="#d9480f">knijplijn tussen de wangen</text>
+        </g>
+      </svg>
+      <p class="text-sm opacity-85">Bij (a) draait de deur in zijn eigen vlak langs een vaste wand.
+      De speling blijft gelijk, dus de rand knijpt niet dicht.
+      Bij (b) slaan de wangen dicht tegen de band en tegen elkaar.
+      Dat geeft twee lange lijnen waar stelen kunnen knellen.
+      Bij (a) dragen de vaste driehoeken ook de scharnierbosses.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="(a) vaste driehoeken aan de body" class="radio radio-primary"> (a) vaste driehoeken aan de body</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="(b) wangen aan de deuren" class="radio radio-primary"> (b) wangen aan de deuren</label>
+      <p class="text-sm"><b>Advies:</b> (a).</p>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q13 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q14"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q14 pilotreeks insert: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q14',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q14 - Pilotreeks voor de heat-set inserts aanpassen?</h3>
+      <p class="text-sm opacity-85">De spec test 4,40 / 4,60 / 4,80 mm.
+      Voor een heat-set M3 met 5 mm OD adviseren fabrikanten vaak ongeveer 4,0 mm.
+      Ik heb het merk van jouw inserts niet gecontroleerd.
+      Bij 4,6 tot 4,8 mm grijpen de ribbels weinig plastic, en het insert kan dan meedraaien bij het aandraaien.
+      Je plaatst met de hand, dus een korte invoerschuinte en een klein geprint hulpstuk helpen om het insert recht te houden.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="nieuwe reeks 3,9 / 4,0 / 4,1 / 4,2 / 4,4" class="radio radio-primary"> Nieuwe reeks 3,9 / 4,0 / 4,1 / 4,2 / 4,4</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="huidige reeks 4,4 / 4,6 / 4,8 houden" class="radio radio-primary"> Huidige reeks houden</label>
+      <p class="text-sm"><b>Advies:</b> de nieuwe reeks.
+      Weet je het merk, zet het in de toelichting. Dan controleer ik de pilotmaat.</p>
+      <input name="n" class="input input-sm w-full" placeholder="Merk / link (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q14 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q15"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q15 spacers: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q15',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q15 - Spacers op de binnenring</h3>
+      <p class="text-sm opacity-85">Je ringen (OD 8,75) zijn te groot.
+      Een geprinte PLA-spacer werkt voor de coupon.
+      Maar in de definitieve stack staat de spacer permanent onder klemkracht.
+      PLA kruipt dan, en de klemming wordt los.
+      Metalen opties zijn M3-ringen met kleine OD (bijv. DIN 433, OD 6, of 3 × 5 × 0,5 shims).</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="geprint voor coupon, metalen shims bestellen voor definitief" class="radio radio-primary"> Geprint voor de coupon, metalen shims bestellen voor de definitieve versie</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="alleen geprint" class="radio radio-primary"> Alleen geprint</label>
+      <p class="text-sm"><b>Advies:</b> de eerste optie.
+      De coupon test dan de geprinte spacer, en we noteren de shim als definitieve hardware.</p>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q15 versturen</button>
+    </div>
+  </form>
+</section>
+
+<section id="round4" class="space-y-6" data-lavish-revision="r2">
+  <div class="divider"></div>
+  <h2 class="text-2xl font-semibold">Ronde 4 - eindwanden en ontwerpgewicht</h2>
+  <div class="flex flex-wrap gap-2 text-sm">
+    <span class="badge badge-success">Q10: C1, vlakke V-deuren, geen trechter</span>
+    <span class="badge badge-success">Q11: 45°, als Fusion-parameter, testen</span>
+    <span class="badge badge-success">Q14: pilots 3,9 / 4,0 / 4,1 / 4,2 / 4,4</span>
+    <span class="badge badge-success">Q15: geprint voor coupon, shims voor definitief</span>
+  </div>
+
+  <h3 class="text-xl font-semibold">Q13 opnieuw: vaste driehoeken of wangen?</h3>
+  <p class="max-w-3xl opacity-85">Je punt is terecht: ik had de wangen te zwak beoordeeld.
+  Hieronder staat een scherpere vergelijking.
+  Voor (b) neem ik de beste vorm: de wang loopt boven Z = 80 een stuk door, <b>buiten</b> langs de eindwand van de band.
+  Dan schuift de wang langs de band, en slaat hij er niet tegenaan.</p>
+
+  <svg viewBox="0 0 640 210" id="ends-fig2">
+    <title>Vaste driehoek versus wang met overlap</title>
+    <g transform="translate(10,10)">
+      <text class="lbl" x="0" y="12">(a) vaste driehoek, deur schuift erlangs</text>
+      <rect x="40" y="25" width="240" height="25" fill="var(--color-base-300)" stroke="var(--color-base-content)" stroke-opacity=".6"/>
+      <polygon points="40,50 280,50 160,170" fill="var(--color-base-300)" stroke="var(--color-base-content)" stroke-opacity=".6"/>
+      <line x1="40" y1="50" x2="160" y2="170" stroke="var(--color-primary)" stroke-width="5"/>
+      <line x1="280" y1="50" x2="160" y2="170" stroke="var(--color-primary)" stroke-width="5"/>
+      <line x1="40" y1="50" x2="2" y2="140" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="4 3"/>
+      <text class="lbl-s" x="160" y="44" text-anchor="middle">band</text>
+      <text class="lbl-s" x="160" y="100" text-anchor="middle">vaste driehoek</text>
+      <text class="lbl-s" x="160" y="195" text-anchor="middle">geen sluitlijn aan de uiteinden</text>
+    </g>
+    <g transform="translate(330,10)">
+      <text class="lbl" x="0" y="12">(b) wangen met overlap langs de band</text>
+      <rect x="40" y="25" width="240" height="25" fill="var(--color-base-300)" stroke="var(--color-base-content)" stroke-opacity=".6"/>
+      <polygon points="40,40 160,40 160,170" class="door"/>
+      <polygon points="160,40 280,40 160,170" class="door"/>
+      <line x1="160" y1="40" x2="160" y2="170" stroke="#d9480f" stroke-width="3"/>
+      <line x1="40" y1="40" x2="280" y2="40" stroke="#d9480f" stroke-width="2" stroke-dasharray="3 3"/>
+      <text class="lbl-s" x="160" y="34" text-anchor="middle" fill="#d9480f">overlap: schuiven langs de band</text>
+      <text class="lbl-s" x="168" y="150" fill="#d9480f">sluitlijn tussen wangen</text>
+      <text class="lbl-s" x="160" y="195" text-anchor="middle">alles onder de band beweegt weg</text>
+    </g>
+  </svg>
+
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table table-sm">
+      <thead><tr><th class="w-1/4">Criterium (gewicht)</th><th>(a) vaste driehoeken</th><th>(b) wangen aan de deuren</th><th>Beter</th></tr></thead>
+      <tbody>
+        <tr><td><b>Knellen van stelen</b> (hoog: fragiel product)</td><td>Aan de uiteinden is er geen sluitlijn. De deurrand schuift over een doorlopend vlak.</td><td>De wangen slaan in het midden tegen elkaar, op 2 × 80 mm extra sluitlijn. Ze schuiven ook langs de band.</td><td><span class="badge badge-primary">a</span></td></tr>
+        <tr><td><b>Product langs vaste delen</b> (hoog: vastlopen)</td><td>Het product glijdt langs vaste verticale driehoeken naar beneden. Er is weinig wrijving, maar wel contact.</td><td>Onder de band beweegt alles weg. Het product heeft geen vast vlak om tegen te blijven hangen.</td><td><span class="badge badge-secondary">b</span></td></tr>
+        <tr><td><b>Stijfheid van de deur</b> (hoog: de servo drijft alleen aan de achterkant)</td><td>Een vlakke plaat van 2,4 mm torseert. De voorkant blijft dan achter, en de naad gaat voor open. Een buis of rib langs de scharnierrand is nodig.</td><td>De plaat met twee wangen is een bakvorm, en die is van nature stijf in torsie.</td><td><span class="badge badge-secondary">b</span></td></tr>
+        <tr><td><b>Speling aan de uiteinden</b> (midden)</td><td>De speling hangt af van de deurlengte en de axiale speling in de lagerstack.</td><td>De overlap hangt af van dezelfde stack. Er is ook een sluitlijn tussen de wangen.</td><td>gelijk</td></tr>
+        <tr><td><b>Printen</b> (midden)</td><td>De deur is een vlakke plaat: ideaal. De body met driehoeken print ondersteboven, zonder support.</td><td>De deur is plat met verticale wangen: dat print ook zonder support. De body is alleen een band, en is daardoor eenvoudiger.</td><td>gelijk</td></tr>
+        <tr><td><b>Scharnier en bosses</b> (midden)</td><td>De bosses zitten op de vaste driehoeken.</td><td>Het lager zit in de wang. Dat is de klassieke clamshell-opbouw, en de wang is een natuurlijke drager.</td><td><span class="badge badge-secondary">b</span> licht</td></tr>
+        <tr><td><b>Massa</b> (laag)</td><td>Lichter</td><td>Ongeveer 20 g extra per deur</td><td><span class="badge badge-primary">a</span> licht</td></tr>
+        <tr><td><b>Gebruik in bestaande machines</b> (laag)</td><td>Bij weegschalen komen vaste zijwanden met kleppen veel voor.</td><td>Bij clamshell-grijpers zijn wangen de standaard.</td><td>beide bestaan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs opacity-70">"Bestaande machines" is algemene kennis. Ik heb geen specifieke weger nagezocht.</p>
+
+  <div class="card bg-base-200 border-l-4 border-primary"><div class="card-body p-4 text-sm space-y-2">
+    <p><b>Mijn advies nu: (b), wangen met overlap.</b>
+    Dat is een wijziging ten opzichte van ronde 3.
+    Het argument over knellen is zwakker dan ik dacht.
+    Door de continue toevoer valt er altijd product in de V-naad als de deuren sluiten.
+    De naad onderaan is dus toch de grootste knijplijn, bij (a) en (b) gelijk.
+    Twee punten wegen dan zwaarder: de stijfheid bij aandrijving aan één kant, en dat er geen vaste delen onder de band zijn.</p>
+    <p><b>Wat het advies kan omdraaien:</b> als stelen in de praktijk vast komen te zitten tussen de wangen.
+    Dat zien we pas bij de producttest.
+    Een middenweg is een kleine overlap tussen de twee wangen, met de ene wang net binnen de andere.
+    Dan zijn de deuren wel geen identieke onderdelen meer.</p>
+  </div></div>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q13b"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q13 eindwanden (herzien): '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q13',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q13 - Keuze eindwanden</h3>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="(b) wangen aan de deuren, met overlap buiten langs de band; identieke deuren, wangen stuiten in het midden" class="radio radio-primary"> (b) wangen met overlap langs de band, identieke deuren</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="(b) wangen, met overlap tussen de wangen onderling (deuren niet identiek)" class="radio radio-primary"> (b) wangen, ook overlap tussen de wangen (de deuren zijn niet identiek)</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="(a) vaste driehoeken aan de body, met torsiebuis langs de scharnierrand" class="radio radio-primary"> (a) vaste driehoeken, met een torsiebuis op de deur</label>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q13 versturen</button>
+    </div>
+  </form>
+
+  <form class="card card-border bg-base-200" data-lavish-question="q16"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Q16 ontwerpgewicht: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'q16',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Q16 - Ontwerpgewicht (mijn gok voor de grote bakvorm)</h3>
+      <p class="text-sm opacity-85">Je vroeg om een gok.
+      De bakvorm (520 mL) is ongeveer 10% groter dan de huidige verpakking (472 mL), en daar gaat 11 tot 15 g in.
+      Naar volume geschaald is dat ongeveer 16,5 g.
+      Ik stel <b>20 g als ontwerpgewicht</b> voor, met marge.
+      Losse tuinkers van 20 g nemen ongeveer 950 mL in.
+      De bak bij 45° heeft 1,54 L, dus 20 g vult ongeveer 62%.
+      Dat geeft ruimte voor klonten.
+      In de spec staat dit als <b>Suggested</b>: een gok, geen meting.</p>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="20 g ontwerpgewicht (gok), status Suggested" class="radio radio-primary"> 20 g, status Suggested</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="ander gewicht" class="radio radio-primary"> Ander gewicht (zet het in de toelichting)</label>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Antwoord Q16 versturen</button>
+    </div>
+  </form>
+</section>
+
+<section id="round5" class="space-y-6" data-lavish-revision="r3">
+  <div class="divider"></div>
+  <h2 class="text-2xl font-semibold">Ronde 5 - wat is "overlap tussen de wangen"?</h2>
+  <p class="max-w-3xl opacity-85">Kijk van boven op één uiteinde van de bak, in een horizontale snede halverwege de V.
+  Elke deur heeft daar een wang, een dunne plaat in de Y-richting.
+  Bij het sluiten bewegen de twee wangen naar elkaar toe (de pijlen).
+  De vraag is: wat gebeurt er in het midden, waar ze elkaar ontmoeten?</p>
+  <svg viewBox="0 0 640 230" id="cheek-overlap">
+    <title>Stuik versus overlap tussen de wangen, bovenaanzicht</title>
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--color-base-content)"/></marker></defs>
+    <g transform="translate(10,0)">
+      <text class="lbl" x="0" y="18">1. Stuik (jouw keuze): identieke deuren</text>
+      <rect x="20" y="40" width="270" height="70" fill="#22a06b" fill-opacity=".12"/>
+      <text class="lbl-s" x="155" y="80" text-anchor="middle">product (binnen de bak)</text>
+      <rect x="20" y="112" width="132" height="8" class="door"/>
+      <rect x="158" y="112" width="132" height="8" class="door"/>
+      <line x1="110" y1="140" x2="145" y2="140" stroke="var(--color-base-content)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="200" y1="140" x2="165" y2="140" stroke="var(--color-base-content)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <text class="lbl-s" x="60" y="134">wang deur Y−</text><text class="lbl-s" x="210" y="134">wang deur Y+</text>
+      <line x1="155" y1="100" x2="155" y2="168" stroke="#d9480f" stroke-dasharray="3 2"/>
+      <text class="lbl-s" x="155" y="182" text-anchor="middle" fill="#d9480f">naad 0,5 mm: de randen raken elkaar nooit</text>
+      <text class="lbl-s" x="155" y="198" text-anchor="middle">stelen dikker dan de naad worden geknepen</text>
+      <text class="lbl-s" x="155" y="214" text-anchor="middle">zelfde principe als de V-naad onderaan</text>
+    </g>
+    <g transform="translate(330,0)">
+      <text class="lbl" x="0" y="18">2. Overlap: gespiegelde deuren</text>
+      <rect x="20" y="40" width="270" height="70" fill="#22a06b" fill-opacity=".12"/>
+      <text class="lbl-s" x="155" y="80" text-anchor="middle">product (binnen de bak)</text>
+      <rect x="20" y="112" width="150" height="8" class="door"/>
+      <rect x="140" y="123" width="150" height="8" class="door"/>
+      <line x1="110" y1="146" x2="145" y2="146" stroke="var(--color-base-content)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="230" y1="146" x2="195" y2="146" stroke="var(--color-base-content)" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="140" y="108" width="30" height="27" fill="none" stroke="#d9480f" stroke-width="1.5"/>
+      <text class="lbl-s" x="155" y="168" text-anchor="middle" fill="#d9480f">de wangen schuiven langs elkaar, zoals een schaar</text>
+      <text class="lbl-s" x="155" y="184" text-anchor="middle">geen doorgaande naad: kleine blaadjes lekken niet</text>
+      <text class="lbl-s" x="155" y="200" text-anchor="middle">maar een steel tussen de wangen wordt geknipt</text>
+      <text class="lbl-s" x="155" y="216" text-anchor="middle">de ene wang ligt binnen, de andere buiten</text>
+    </g>
+  </svg>
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table table-sm">
+      <thead><tr><th></th><th>1. Stuik</th><th>2. Overlap</th></tr></thead>
+      <tbody>
+        <tr><td><b>Wat gebeurt er met een steel in de naad?</b></td><td>Hij wordt geknepen, maar niet geknipt. De naad blijft open.</td><td>Hij wordt geknipt, als een schaar</td></tr>
+        <tr><td><b>Lekken van kleine delen</b></td><td>Door de naad van 0,5 mm kan iets lekken</td><td>Er lekt niets</td></tr>
+        <tr><td><b>Onderdelen</b></td><td>Twee identieke deuren: één ontwerp, en elke deur is een reserve voor de andere</td><td>Twee gespiegelde deuren: twee ontwerpen</td></tr>
+        <tr><td><b>Uitlijnen</b></td><td>De randen moeten recht tegenover elkaar staan</td><td>Dat is minder kritisch, want de overlap vangt een fout op</td></tr>
+        <tr><td><b>Past bij de agreed V-naad</b></td><td>Ja: "simple meeting line, no overlapping lip"</td><td>Nee: aan de uiteinden wel een overlap, in het midden niet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card bg-base-200 border-l-4 border-primary"><div class="card-body p-4 text-sm">
+    <p><b>Advies: 1, stuik.</b> Dat is ook jouw keuze.
+    Een fragiele steel kan beter geknepen worden dan geknipt.
+    De wangen volgen dan hetzelfde principe als de V-naad, en beide deuren zijn identiek.
+    Lekken door de naad is een test in de producttest, net als bij de V-naad.</p>
+  </div></div>
+</section>
+
+<section id="summary" class="space-y-4" data-lavish-revision="r3">
+  <h2 class="text-2xl font-semibold">Samenvatting: wat er in Revision 5 komt</h2>
+  <div class="overflow-x-auto rounded-box border border-base-content/10">
+    <table class="table table-sm">
+      <thead><tr><th>Onderwerp</th><th>Beslissing</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Architectuur</td><td>C1 "clamshell": rechte band als body. Twee vlakke V-deuren met de scharnieren bovenaan (Z = 80). Geen trechter. Vervangt de taper in de body en de vaste uitlaat van 45 mm</td><td>Agreed (gewijzigd)</td></tr>
+        <tr><td>Helling V</td><td>45°, Fusion-parameter <code>door_slope</code>. De V is 80 hoog en de band 20</td><td>Provisional, glijtest nodig</td></tr>
+        <tr><td>Spleet</td><td>De servohoek kiest de spleet per verpakking: ongeveer 19° voor 60 mm en 31° voor 105 mm. Volledig open is 45°</td><td>Agreed concept, de brugvorming is niet getest</td></tr>
+        <tr><td>Eindwanden</td><td>Wangen aan de deuren. Ze lopen boven Z = 80 buiten langs de band. In het midden een stuik met een naad. Identieke deuren</td><td>Agreed</td></tr>
+        <tr><td>Verpakkingen</td><td>175 × 60 × 45 en de bakvorm 105 × 165 × 30. Maximale spleet ongeveer 105</td><td>Agreed (gebruiker)</td></tr>
+        <tr><td>Ontwerpgewicht</td><td>20 g voor de bakvorm. Het gewicht is onbekend, dit is een gok</td><td>Suggested</td></tr>
+        <tr><td>Lagers</td><td>(a) in de deur, buitenring draait mee. De stilstaande M3-schroef klemt de binnenring in een insert in de body</td><td>Agreed</td></tr>
+        <tr><td>Lagerzitting</td><td>Flat-top en flat-top + crush ribs in de H-bank. Fallback: een aparte, verticaal geprinte lagerdrager</td><td>Agreed</td></tr>
+        <tr><td>Coupon</td><td>Banken R1-H en R1-V. Inserts 3,9 / 4,0 / 4,1 / 4,2 / 4,4. Spacers geprint, metalen shims 3 × 5 × 0,5 voor definitief</td><td>Agreed</td></tr>
+        <tr><td>Hardware</td><td>M3 socket head 6 tot 40, volledig gedraaid, moeren. Ringen OD 8,75: niet in de lagerstack. Heat-set inserts met de hand plaatsen</td><td>Gebruiker</td></tr>
+        <tr><td>Servo</td><td>Datasheet van een reseller: gaten 48,6 × 9,8, over de oren 54,44, as op 9,9 van de rand. Oordikte en spline-hoogte nog meten</td><td>Gedeeltelijk geverifieerd</td></tr>
+        <tr><td>Load cell</td><td>Typisch 5 / 15 / 40, doorgetapte gaten. Nog meten op het eigen exemplaar</td><td>Onbevestigd</td></tr>
+        <tr><td>Printer</td><td>MK4, 0,4 mm nozzle, 0,2 mm layers, 3 perimeters, geen hole compensation, één rol</td><td>Agreed</td></tr>
+        <tr><td>Werkwijze</td><td>Eerst Revision 5 schrijven. Phase A (de coupon) komt in een nieuwe sessie met de Fusion MCP</td><td>Agreed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm opacity-80 max-w-3xl"><b>Nieuwe risico's, voor Phase C:</b>
+  de punt van de deur zakt bij het openen ongeveer 30 mm. Bij een tussenruimte van 50 mm blijft er ongeveer 20 mm over boven de verpakking.
+  Een deur aangedreven aan één kant moet je controleren op torsie.
+  De linkage moet tussenstanden vasthouden, niet alleen dicht en open.</p>
+
+  <form class="card card-border bg-base-200" data-lavish-question="confirm"
+    onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const c=f.get('a'); const n=(f.get('n')||'').trim(); if(c){const t='Bevestiging: '+c+(n?' - '+n:''); window.lavish.queuePrompt(t,{tag:'choice',text:t,element:event.currentTarget,data:{question:'confirm',answer:c,note:n}});}">
+    <div class="card-body p-4 space-y-2">
+      <h3 class="font-semibold">Hebben we een gedeeld beeld?</h3>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="ja, schrijf Revision 5" class="radio radio-primary"> Ja, schrijf Revision 5</label>
+      <label class="label cursor-pointer gap-2"><input type="radio" name="a" value="nee, eerst iets aanpassen" class="radio radio-primary"> Nee, ik wil eerst iets aanpassen (zie toelichting)</label>
+      <input name="n" class="input input-sm w-full" placeholder="Toelichting (optioneel)">
+      <button class="btn btn-primary btn-sm w-fit" type="submit">Versturen</button>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<script>
+const s = 1.15, CX = 150, CZ = 128;
+const P = (y, z) => [(CX + y * s).toFixed(1), (CZ - z * s).toFixed(1)];
+const pts = a => a.map(p => P(p[0], p[1]).join(',')).join(' ');
+const rot = (p, c, deg) => { const t = deg * Math.PI / 180, dy = p[0] - c[0], dz = p[1] - c[1];
+  return [c[0] + dy * Math.cos(t) - dz * Math.sin(t), c[1] + dy * Math.sin(t) + dz * Math.cos(t)]; };
+const mirror = a => a.map(([y, z]) => [-y, z]);
+function pkg() { return `<polyline class="pkg" points="${pts([[-30, -50], [-24, -95], [24, -95], [30, -50]])}"><title>Verpakking: opening 60 breed, 45 diep, bodem onbekend</title></polyline>`; }
+function fall(w, z) { const [x1, y] = P(-w / 2, z), [x2] = P(w / 2, z);
+  return `<line class="fall" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><text class="lbl-s" x="${CX}" y="${+y + 13}" text-anchor="middle">${Math.round(w)} mm</text>`; }
+function svgOpen(t) { return `<svg viewBox="0 0 300 250" role="img"><title>${t}</title>`; }
+
+// ---------- C0 ----------
+(function () {
+  let g = svgOpen('C0 huidige spec');
+  g += `<polygon class="greens" points="${pts([[-80, 60], [-80, 80], [-22.5, 0], [22.5, 0], [80, 80], [80, 60]])}"/>`;
+  g += `<polyline class="wall" points="${pts([[-80, 100], [-80, 80], [-22.5, 0]])}"/><polyline class="wall" points="${pts([[80, 100], [80, 80], [22.5, 0]])}"/>`;
+  const dl = [[-0.25, 0], [-25, 0], [-25, -2.4], [-0.25, -2.4]];
+  for (const sg of [-1, 1]) {
+    const d = dl.map(([y, z]) => [sg < 0 ? y : -y, z]);
+    const h = [sg * 28, -6];
+    g += `<polygon class="door" points="${pts(d)}"/><circle class="door" cx="${P(...h)[0]}" cy="${P(...h)[1]}" r="${6.5 * s}"/>`;
+    g += `<polygon class="door-open" points="${pts(d.map(p => rot(p, h, sg * 95)))}"/>`;
+    g += `<circle class="hinge" cx="${P(...h)[0]}" cy="${P(...h)[1]}" r="2"/>`;
+  }
+  g += pkg() + fall(45, -12);
+  g += `<text class="lbl-s" x="${CX}" y="${+P(0, 0)[1] - 5}" text-anchor="middle">45</text>`;
+  g += `</svg>`;
+  document.getElementById('svg-c0').innerHTML = g;
+})();
+
+// ---------- C1 ----------
+const C1door = [[-80, 80], [-22.5, 0], [-0.25, 0]]; // left door, product side line
+function C1(angle, opts = {}) {
+  let g = svgOpen('C1 taper in de deuren');
+  g += `<polygon class="greens" points="${pts([[-80, 60], [-80, 80], [-22.5, 0], [22.5, 0], [80, 80], [80, 60]])}"/>`;
+  g += `<polyline class="wall" points="${pts([[-80, 100], [-80, 80]])}"/><polyline class="wall" points="${pts([[80, 100], [80, 80]])}"/>`;
+  const thick = a => { // build a 2.4 mm shell polygon below the product line
+    const off = a.map(([y, z], i) => {
+      if (i === 0) return [y - 1.9, z - 1.4];
+      if (i === 1) return [y - 1.1, z - 2.4];
+      return [y, z - 2.4]; });
+    return a.concat(off.reverse()); };
+  let edgeY = null;
+  for (const sg of [-1, 1]) {
+    const base = thick(C1door).map(([y, z]) => [sg < 0 ? y : -y, z]);
+    const h = [sg * 80, 80];
+    if (!opts.hideClosed) g += `<polygon class="door" points="${pts(base)}"><title>Deur ${sg < 0 ? 'Y−' : 'Y+'} dicht</title></polygon>`;
+    if (angle > 0) {
+      const o = base.map(p => rot(p, h, sg * angle));
+      g += `<polygon class="${opts.hideClosed ? 'door' : 'door-open'}" points="${pts(o)}"/>`;
+      // innermost bottom edge position after rotation
+      const tip = rot([sg < 0 ? -0.25 : 0.25, 0], h, sg * angle);
+      edgeY = Math.abs(tip[0]);
+      if (sg < 0) var tipZ = tip[1];
+    }
+    g += `<circle class="hinge" cx="${P(...h)[0]}" cy="${P(...h)[1]}" r="3"/>`;
+  }
+  g += pkg();
+  if (angle > 0) g += fall(2 * edgeY, Math.min(tipZ, -5) - 8);
+  g += `<text class="lbl-s" x="${P(-80, 80)[0] - 4}" y="${+P(-80, 80)[1] + 4}" text-anchor="end">as</text>`;
+  g += `</svg>`;
+  return { svg: g, gap: angle > 0 ? 2 * edgeY : 0.5 };
+}
+document.getElementById('svg-c1').innerHTML = C1(40).svg;
+
+// ---------- C2 ----------
+(function () {
+  let g = svgOpen('C2 rechte body, vlakke deuren');
+  g += `<polygon class="greens" points="${pts([[-80, 25], [-80, 0], [80, 0], [80, 25]])}"/>`;
+  g += `<polyline class="wall" points="${pts([[-80, 100], [-80, 0]])}"/><polyline class="wall" points="${pts([[80, 100], [80, 0]])}"/>`;
+  for (const sg of [-1, 1]) {
+    const d = [[-80, 0], [-0.25, 0], [-0.25, -2.4], [-80, -2.4]].map(([y, z]) => [sg < 0 ? y : -y, z]);
+    const h = [sg * 84, -6];
+    g += `<polygon class="door" points="${pts(d)}"/>`;
+    g += `<polygon class="door-open" points="${pts(d.map(p => rot(p, h, sg * 95)))}"/>`;
+    g += `<circle class="hinge" cx="${P(...h)[0]}" cy="${P(...h)[1]}" r="2"/>`;
+  }
+  g += pkg() + fall(160, -12);
+  g += `<text class="warn" x="${CX}" y="${+P(0, -62)[1]}" text-anchor="middle">deur in verpakking</text>`;
+  g += `</svg>`;
+  document.getElementById('svg-c2').innerHTML = g;
+})();
+
+// ---------- slider ----------
+const ang = document.getElementById('ang');
+function upd() {
+  const a = +ang.value, r = C1(a, { hideClosed: false });
+  document.getElementById('svg-c1-slider').innerHTML = r.svg.replace('viewBox="0 0 300 250"', 'viewBox="0 0 300 250" style="max-width:520px;margin:auto"');
+  document.getElementById('ang-val').textContent = a + '°';
+  document.getElementById('gap-val').textContent = a === 0 ? 'dicht' : Math.round(r.gap) + ' mm';
+}
+ang.addEventListener('input', upd); upd();
+</script>
+
+<script>
+(function(){
+  const s=1.0, CX=150, CZ=150;
+  const P=(y,z)=>[(CX+y*s).toFixed(1),(CZ-z*s).toFixed(1)];
+  const pts=a=>a.map(p=>P(p[0],p[1]).join(',')).join(' ');
+  const rot=(p,c,deg)=>{const t=deg*Math.PI/180,dy=p[0]-c[0],dz=p[1]-c[1];return [c[0]+dy*Math.cos(t)-dz*Math.sin(t),c[1]+dy*Math.sin(t)+dz*Math.cos(t)];};
+  let slope=54.3;
+  function draw(){
+    const a=+document.getElementById('v-ang').value;
+    const H=80*Math.tan(slope*Math.PI/180);
+    let g=`<svg viewBox="0 0 300 260" role="img"><title>V-deur, helling ${slope}°</title>`;
+    // fixed end triangle (behind)
+    g+=`<polygon points="${pts([[-80,H],[80,H],[0,0]])}" fill="var(--color-base-300)" fill-opacity=".7"><title>Vaste eindwand (driehoek)</title></polygon>`;
+    g+=`<polyline class="wall" points="${pts([[-80,H+20],[-80,H]])}"/><polyline class="wall" points="${pts([[80,H+20],[80,H]])}"/>`;
+    let tipY=0;
+    for(const sg of [-1,1]){
+      const h=[sg*80,H];
+      const n=[-Math.sin(slope*Math.PI/180)*2.4, -Math.cos(slope*Math.PI/180)*2.4];
+      const base=[[ -80,H],[ -0.25,0],[ -0.25+n[0]*0, -2.9],[ -80-2.0,H-1.3]].map(([y,z])=>[sg<0?y:-y,z]);
+      const o=base.map(p=>rot(p,h,sg*a));
+      g+=`<polygon class="door" points="${pts(o)}"/>`;
+      if(a>0) g+=`<polygon class="door-open" points="${pts(base)}"/>`;
+      g+=`<circle class="hinge" cx="${P(...h)[0]}" cy="${P(...h)[1]}" r="3"/>`;
+      const t=rot([sg<0?-0.25:0.25,0],h,sg*a); if(sg<0) tipY=t;
+    }
+    const gap=a===0?0.5:2*Math.abs(tipY[0]);
+    // packages: 60 mouth and 105 mouth at Z=-50 (relative to closed tip)
+    g+=`<polyline class="pkg" points="${pts([[-30,-50],[-24,-95],[24,-95],[30,-50]])}"><title>Verpakking 175 × 60 × 45</title></polyline>`;
+    g+=`<polyline points="${pts([[-52.5,-50],[-48,-80],[48,-80],[52.5,-50]])}" fill="none" stroke="#7048e8" stroke-dasharray="2 3" stroke-width="1.4"><title>Bakvorm 105 × 165 × 30</title></polyline>`;
+    g+=`<text class="lbl-s" x="${P(56,-58)[0]}" y="${P(56,-58)[1]}" fill="#7048e8">105</text><text class="lbl-s" x="${P(33,-90)[0]}" y="${P(33,-90)[1]}">60</text>`;
+    if(a>0){const z=tipY[1]-6; g+=`<line class="fall" x1="${P(-gap/2,z)[0]}" y1="${P(0,z)[1]}" x2="${P(gap/2,z)[0]}" y2="${P(0,z)[1]}"/>`;}
+    g+=`</svg>`;
+    document.getElementById('svg-v').innerHTML=g;
+    document.getElementById('v-ang-val').textContent=a+'°';
+    document.getElementById('v-gap').textContent=a===0?'dicht':Math.round(gap)+' mm';
+  }
+  document.getElementById('v-ang').addEventListener('input',draw);
+  document.querySelectorAll('[data-slope]').forEach(b=>b.addEventListener('click',()=>{
+    slope=+b.dataset.slope; document.querySelectorAll('[data-slope]').forEach(x=>x.classList.toggle('btn-primary',x===b)); draw();}));
+  draw();
+})();
+</script>
+</body>
+</html>

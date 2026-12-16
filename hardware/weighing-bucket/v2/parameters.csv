@@ -1,0 +1,77 @@
+Name,Expression,Units,Comment
+capacityMl,410,,Usable volume in ml. Includes the lower moving shells.
+headroom,0.2,,Extra volume divided by usable volume.
+opening,100 mm,mm,Square fixed-wall bottom opening.
+wall,2.4 mm,mm,PLA wall thickness.
+taper,5 deg,deg,Fixed walls flare outward.
+doorT,3 mm,mm,Shell bottom thickness normal to slope.
+hingeX,opening / 2 + 7 mm,mm,Opposed pivot locations.
+hingeZ,-doorT / 2,mm,Pivot centre elevation.
+closedSlope,25 deg,deg,Closed bottom slope below horizontal.
+seam,0.4 mm,mm,Gap between the main bottom-panel edges.
+seamOverlap,1.2 mm,mm,Underlap extends beyond the opposite panel edge. No hook.
+seamClearance,0.5 mm,mm,Minimum vertical gap between underlap and opposite rebate.
+rebateT,1.2 mm,mm,Remaining right-panel thickness at seam.
+lipT,1.5 mm,mm,Underlap lip thickness.
+edgeR,0.6 mm,mm,Product-facing bottom seam edge radius.
+cheekClearance,1.6 mm,mm,Side-cheek inner face beyond outer fixed wall at z=0.
+cheekGap,2 mm,mm,Gap between cheek leading edges. Rounded and outside fixed wall.
+shellWidth,opening + 2 * wall + 2 * cheekClearance,mm,Internal width between moving side cheeks.
+lowerCapacityMl,shellWidth * ( opening * ( -hingeZ - doorT / ( 2 * cos(closedSlope) ) + ( hingeX - opening / 4 ) * tan(closedSlope) ) + seam * ( rebateT / cos(closedSlope) + seamClearance ) - seam ^ 2 / 4 * tan(closedSlope) + 2 * edgeR ^ 2 * ( 1 / tan(( 90 deg + closedSlope ) / 2) - ( 90 deg - closedSlope ) / ( 2 rad ) ) ) / ( 1000 mm^3 ),,"Usable lower-shell volume, including rounded seam edges and gap above underlap. Excludes thin assembly clearances."
+fillHeight,opening * ( ( 1 + 6 * tan(taper) * ( ( capacityMl - lowerCapacityMl ) * 1000 mm^3 ) / opening ^ 3 ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) ),mm,Fill height above fixed-wall datum z=0.
+bucketHeight,opening * ( ( 1 + 6 * tan(taper) * ( ( capacityMl * ( 1 + headroom ) - lowerCapacityMl ) * 1000 mm^3 ) / opening ^ 3 ) ^ ( 1 / 3 ) - 1 ) / ( 2 * tan(taper) ),mm,Top height including headroom.
+pinD,3 mm,mm,Metal hinge/link pins.
+pinBore,3.2 mm,mm,Ream and verify on a fit coupon.
+barrelD,8 mm,mm,Hinge outside diameter.
+crankR,20 mm,mm,External door crank radius.
+rodL,65 mm,mm,Equal synchronising rod centre distances.
+sliderClosed,hingeZ + sqrt(rodL ^ 2 - ( hingeX - crankR ) ^ 2),mm,Closed slider pin elevation.
+linkT,4 mm,mm,External rod thickness.
+linkW,9 mm,mm,External rod width.
+openAngle,90 deg - closedSlope,deg,Editable shell opening travel. Native hinge limits follow this parameter. Default makes bottom panels vertical.
+bridgeZ,bucketHeight - 12 mm,mm,Weighed bridge underside.
+cellZ,bridgeZ - 7.3 mm - 12.7 mm,mm,Provisional beam bottom elevation.
+cellL,80 mm,mm,Supplier may instead deliver 75 mm.
+cellW,12.7 mm,mm,Supplier nominal width.
+cellLoadY,75 mm,mm,PROVISIONAL loaded end centre.
+cellFixedY,135 mm,mm,PROVISIONAL fixed end centre.
+cellPitch,10 mm,mm,UNVERIFIED hole pitch. Measure delivered cell.
+cellHole,4.5 mm,mm,UNVERIFIED M4 clearance; mixed M5 version requires changes.
+cellHeadD,8 mm,mm,UNVERIFIED screw-head recess diameter.
+cellHeadDepth,4.5 mm,mm,UNVERIFIED screw-head recess depth.
+servoBodyX,23 mm,mm,"SG90 comparison envelope, pending torque check."
+servoBodyZ,12.2 mm,mm,Published SG90 body envelope.
+servoDepth,29 mm,mm,Published SG90 body envelope.
+servoOffsetX,6 mm,mm,UNVERIFIED shaft offset.
+servoPitch,28 mm,mm,UNVERIFIED ear spacing.
+servoHole,2.2 mm,mm,UNVERIFIED ear fixing clearance.
+adapterBolt,3.4 mm,mm,M3 interface clearance.
+hornPitch,12 mm,mm,Custom door-to-coupler interface. Actual horn pattern still needs measurement.
+hornBore,2.2 mm,mm,M2 custom flange clearance.
+upperWallClearance,1.5 mm,mm,Open clearance below fixed outer wall. Keeps the moving upstand away from a close shearing edge.
+frameJoinY,58 mm,mm,Planar bucket/frame joint faces.
+frameJoinZ,12 mm,mm,M3 bucket/frame interface centres.
+framePlateT,6 mm,mm,Flat front/rear frame thickness.
+linkageShift,8 mm,mm,Linkage is moved toward bucket for compact printed guide.
+guideShoeT,4 mm,mm,Flat guide shoe thickness.
+guideClearance,0.3 mm,mm,Guide clearance per face.
+driveKeyAF,8 mm,mm,Hex drive key across flats.
+driveKeyFit,0.2 mm,mm,Total hex socket clearance across flats.
+upperWallExtension,20 mm,mm,Prototype containment extension. Support datums stay at V1.
+upperWallHeight,bucketHeight + upperWallExtension,mm,Actual V2 top. Capacity target no longer controls extension.
+bearingOD,8 mm,mm,"User stated, approximately 8.01 mm in photo."
+bearingWidth,4 mm,mm,User stated. Verify physically.
+bearingSeat,8.15 mm,mm,Provisional slip fit. Use seat coupons first.
+bearingRelief,6.5 mm,mm,Shoulder and cover opening. Verify outer ring land.
+bearingHousing,21 mm,mm,21 mm outside envelope supports M3 countersunk heads with edge material.
+movingBore,4.2 mm,mm,Relieved printed bores around stationary 3 mm rods.
+ringContactOD,measuredInnerRingOD - 0.2 mm,mm,3.8 mm contact lip inside measured 4 mm inner ring. Physical contact check required.
+collarBore,3.15 mm,mm,Provisional slip bore on smooth M3 shank.
+coverT,1.8 mm,mm,1.8 mm removable cover for flush 90 degree M3 countersunk screws. Verify actual head fit.
+measuredInnerRingOD,4 mm,mm,User measured exposed inner ring outside diameter on 5 November 2026.
+hornHoleRadius,7 mm,mm,User supplied centre-to-arm-hole distance. Physical fit check required.
+hornHubOD,6.85 mm,mm,User measured hub outside diameter.
+hornArmT,1.35 mm,mm,User measured arm thickness.
+hornHubT,3.75 mm,mm,User measured hub thickness. Projection direction requires fit test.
+hornHubClearance,0.3 mm,mm,Provisional diametral print clearance.
+shellBearingHousing,18 mm,mm,Shell housing clears fixed corner bosses. Wider removable covers support countersunk heads.

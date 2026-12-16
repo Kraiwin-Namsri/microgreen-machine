@@ -1,0 +1,436 @@
+[
+  {
+    "component": "TEST seat 8.05 mm",
+    "file": "01_seat_8.05_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        17.99870204925537,
+        17.999351501464844,
+        6.000000000000002
+      ]
+    ],
+    "extents_mm": [
+      17.99870204925537,
+      17.999351501464844,
+      6.000000000000002
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.1943286369979849
+  },
+  {
+    "component": "TEST seat 8.15 mm",
+    "file": "02_seat_8.15_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        17.998703002929688,
+        17.999351501464844,
+        6.000000000000002
+      ]
+    ],
+    "extents_mm": [
+      17.998703002929688,
+      17.999351501464844,
+      6.000000000000002
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.1889870903449564
+  },
+  {
+    "component": "TEST seat 8.25 mm",
+    "file": "03_seat_8.25_mm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        17.998703002929688,
+        17.999351501464844,
+        6.000000000000002
+      ]
+    ],
+    "extents_mm": [
+      17.998703002929688,
+      17.999351501464844,
+      6.000000000000002
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.1835780872716932
+  },
+  {
+    "component": "TEST common seat cover",
+    "file": "04_common_seat_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.99925994873047,
+        1.800000190734865
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.99925994873047,
+      1.800000190734865
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.4906632711167701
+  },
+  {
+    "component": "TEST joint near bearing arm",
+    "file": "05_joint_near_bearing_arm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        21.0,
+        35.5,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      21.0,
+      35.5,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.2126770206954123
+  },
+  {
+    "component": "TEST joint near cover",
+    "file": "06_joint_near_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.99925994873047,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.99925994873047,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.49066391699703266
+  },
+  {
+    "component": "TEST joint far bearing arm",
+    "file": "07_joint_far_bearing_arm.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        21.0,
+        35.5,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      21.0,
+      35.5,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.2126770206954123
+  },
+  {
+    "component": "TEST joint far cover",
+    "file": "08_joint_far_cover.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.998517990112305,
+        20.99925994873047,
+        1.8000030517578125
+      ]
+    ],
+    "extents_mm": [
+      20.998517990112305,
+      20.99925994873047,
+      1.8000030517578125
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.49066391699703266
+  },
+  {
+    "component": "TEST joint slider block",
+    "file": "09_joint_slider_block.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        10.0,
+        16.0,
+        4.0
+      ]
+    ],
+    "extents_mm": [
+      10.0,
+      16.0,
+      4.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.607855645899504
+  },
+  {
+    "component": "TEST guide slot gauge",
+    "file": "10_guide_slot_gauge.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        18.0,
+        19.0,
+        2.4000015258789062
+      ]
+    ],
+    "extents_mm": [
+      18.0,
+      19.0,
+      2.4000015258789062
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.6595204266357468
+  },
+  {
+    "component": "TEST joint collar in",
+    "file": "11_joint_collar_in.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        6.0,
+        5.999022006988525,
+        5.0
+      ]
+    ],
+    "extents_mm": [
+      6.0,
+      5.999022006988525,
+      5.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.04651944319135516
+  },
+  {
+    "component": "TEST joint collar middle",
+    "file": "12_joint_collar_middle.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        5.999481678009033,
+        5.9997406005859375,
+        6.0
+      ]
+    ],
+    "extents_mm": [
+      5.999481678009033,
+      5.9997406005859375,
+      6.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.10932404226124733
+  },
+  {
+    "component": "TEST joint collar out",
+    "file": "13_joint_collar_out.stl",
+    "rotation_deg": [
+      90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        8.999322414398193,
+        8.999661445617676,
+        5.0
+      ]
+    ],
+    "extents_mm": [
+      8.999322414398193,
+      8.999661445617676,
+      5.0
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 0.16371960424990412
+  },
+  {
+    "component": "TEST horn fit plate",
+    "file": "14_horn_fit_plate.stl",
+    "rotation_deg": [
+      -90,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        36.0,
+        24.0,
+        3.0000000000000018
+      ]
+    ],
+    "extents_mm": [
+      36.0,
+      24.0,
+      3.0000000000000018
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 2.3945081979934666
+  }
+]

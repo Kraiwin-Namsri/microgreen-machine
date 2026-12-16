@@ -1,0 +1,177 @@
+[
+  {
+    "file": "01_bucket_frame.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 59.46616857384127,
+    "bounds_mm": [
+      [
+        -78.0,
+        -89.0,
+        -5.4888153076171875
+      ],
+      [
+        61.0,
+        90.0,
+        63.94155502319336
+      ]
+    ],
+    "extents_mm": [
+      139.0,
+      179.0,
+      69.43037033081055
+    ],
+    "triangles": 2758
+  },
+  {
+    "file": "02_left_shell.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 31.878086172849187,
+    "bounds_mm": [
+      [
+        -66.0,
+        -100.19999694824219,
+        -29.655261993408203
+      ],
+      [
+        1.399999976158142,
+        58.0,
+        7.49779748916626
+      ]
+    ],
+    "extents_mm": [
+      67.39999997615814,
+      158.1999969482422,
+      37.15305948257446
+    ],
+    "triangles": 7092
+  },
+  {
+    "file": "03_right_shell.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 29.824630472294217,
+    "bounds_mm": [
+      [
+        0.20000000298023224,
+        -89.0,
+        -28.28904914855957
+      ],
+      [
+        61.0,
+        58.0,
+        3.0
+      ]
+    ],
+    "extents_mm": [
+      60.79999999701977,
+      147.0,
+      31.28904914855957
+    ],
+    "triangles": 5068
+  },
+  {
+    "file": "04_left_rod.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.6024052686330144,
+    "bounds_mm": [
+      [
+        -41.49981689453125,
+        -83.5,
+        -5.999267578125
+      ],
+      [
+        4.49981689453125,
+        -79.5,
+        56.44082260131836
+      ]
+    ],
+    "extents_mm": [
+      45.9996337890625,
+      4.0,
+      62.44009017944336
+    ],
+    "triangles": 868
+  },
+  {
+    "file": "05_right_rod.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.6024052686330148,
+    "bounds_mm": [
+      [
+        -4.49981689453125,
+        -93.5,
+        -5.999267578125
+      ],
+      [
+        41.49981689453125,
+        -89.5,
+        56.44082260131836
+      ]
+    ],
+    "extents_mm": [
+      45.9996337890625,
+      4.0,
+      62.44009017944336
+    ],
+    "triangles": 868
+  },
+  {
+    "file": "06_slider.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 1.3262162229834238,
+    "bounds_mm": [
+      [
+        -5.0,
+        -89.0,
+        43.94155502319336
+      ],
+      [
+        5.0,
+        -72.30000305175781,
+        61.94155502319336
+      ]
+    ],
+    "extents_mm": [
+      10.0,
+      16.699996948242188,
+      18.0
+    ],
+    "triangles": 1336
+  },
+  {
+    "file": "07_fixed_base.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_solids": 1,
+    "volume_ml": 18.32890098743423,
+    "bounds_mm": [
+      [
+        -30.0,
+        115.0,
+        -15.521965980529785
+      ],
+      [
+        30.0,
+        160.0,
+        -8.521965980529785
+      ]
+    ],
+    "extents_mm": [
+      60.0,
+      45.0,
+      7.0
+    ],
+    "triangles": 1932
+  }
+]
