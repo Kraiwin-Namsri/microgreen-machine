@@ -13,6 +13,8 @@ Hand-packed trays vary in weight and need rework.
 
 ![Microgreens clumping in a harvest crate](docs/assets/crate-clump-still.jpg)
 
+[Watch the full clip (7 s, no sound)](docs/assets/crate-clump.mp4).
+
 ## How it works
 
 1. **Crate on a load cell** - the operator places a full crate in the machine.
